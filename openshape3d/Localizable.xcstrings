@@ -180,6 +180,30 @@
             "state" : "translated",
             "value" : "공차 이내 %.0f%% · 부족 %.0f%% · 초과 %.0f%%"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%.0f %% dans la tolérance · %.0f %% manquant · %.0f %% en excès"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%.0f%% 在公差范围内 · %.0f%% 缺失 · %.0f%% 多余"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%.0f %% dentro de la tolerancia · %.0f %% falta · %.0f %% exceso"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "公差内 %.0f%% · 不足 %.0f%% · 過剰 %.0f%%"
+          }
         }
       }
     },
@@ -197,6 +221,30 @@
             "state" : "translated",
             "value" : "%.1f%% (점 %d개 중)"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%.1f %% des %d points"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%.1f%%（共 %d 个点）"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%.1f %% de %d puntos"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%.1f%% (%d点中)"
+          }
         }
       }
     },
@@ -213,6 +261,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%.1f%%가 %.2f mm 이내 · 편향 %+.2f mm"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%.1f %% à moins de %.2f mm · biais %+.2f mm"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%.1f%% 在 %.2f mm 以内 · 系统偏差 %+.2f mm"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%.1f %% dentro de %.2f mm · sesgo %+.2f mm"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%.1f%%が%.2f mm以内 · 偏り %+.2f mm"
           }
         }
       }
@@ -1461,6 +1533,30 @@
             "state" : "translated",
             "value" : "이 프로젝트의 항목 %@개를 현재 버전의 앱에서 읽을 수 없습니다. 해당 항목은 안전하게 보관되며 편집기에서만 숨겨집니다. 삭제된 항목은 없습니다."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ élément(s) de ce projet n’ont pas pu être lus par cette version de l’app. Ils restent stockés en sécurité et sont masqués dans l’éditeur ; rien n’a été supprimé."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此项目中有 %@ 个对象无法由此版本的 App 读取。它们仍被安全存储，只是在编辑器中隐藏；未删除任何内容。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta versión de la app no pudo leer %@ elemento(s) de este proyecto. Siguen almacenados de forma segura y están ocultos en el editor; no se ha eliminado nada."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このプロジェクトの%@個の項目は、このバージョンのアプリでは読み込めませんでした。データは安全に保存されており、エディタには表示されません。削除されたものはありません。"
+          }
         }
       }
     },
@@ -1765,6 +1861,30 @@
             "state" : "translated",
             "value" : "%@ 직사각형"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rectangle (%@)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@矩形"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rectángulo: %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@長方形"
+          }
         }
       }
     },
@@ -1986,6 +2106,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "형상 %@개가 현재 버전에서 읽을 수 없는 일부 세부 정보 없이 열렸습니다. 저장된 데이터는 그대로 유지되므로 손실되는 내용은 없습니다."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ forme(s) ouverte(s) sans certains détails que cette version n’a pas pu lire. Les données stockées restent intactes : rien n’est perdu."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 个形状在打开时缺少部分此版本无法读取的细节。已存储的数据保持原样，因此不会丢失任何内容。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ forma(s) se abrieron sin algunos detalles que esta versión no pudo leer. Los datos almacenados se conservan intactos, así que no se pierde nada."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@個の形状は、このバージョンで読み込めない一部の情報を除いて開かれました。保存されているデータは変更されないため、失われるものはありません。"
           }
         }
       }
@@ -2662,6 +2806,30 @@
             "state" : "translated",
             "value" : "+%.0f mm · 모델에 부족한 부분"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+%.0f mm · le modèle manque de matière"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+%.0f mm · 模型此处缺少材料"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+%.0f mm · al modelo le falta material"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+%.0f mm · モデルに不足"
+          }
         }
       }
     },
@@ -3088,6 +3256,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "95%%가 %.2f mm 이내 · 최대 %.2f mm"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "95 %% à moins de %.2f mm · max. %.2f mm"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "95%% 在 %.2f mm 以内 · 最大 %.2f mm"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "95 %% dentro de %.2f mm · máx. %.2f mm"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "95%%が%.2f mm以内 · 最大 %.2f mm"
           }
         }
       }
@@ -6038,6 +6230,30 @@
             "state" : "translated",
             "value" : "Anthropic에서 이 API 키를 받아들이지 않았습니다. 어시스턴트 설정에서 키를 확인하세요."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anthropic n’a pas accepté cette clé API. Vérifiez la clé dans les réglages de l’assistant."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anthropic 未接受此 API 密钥。请在助手设置中检查密钥。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anthropic no aceptó esta clave de API. Comprueba la clave en los ajustes del asistente."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AnthropicがこのAPIキーを受け付けませんでした。アシスタントの設定でキーを確認してください。"
+          }
         }
       }
     },
@@ -6055,6 +6271,30 @@
             "state" : "translated",
             "value" : "Anthropic에서 이 키의 계정에 결제 문제가 있다고 알려 왔습니다."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anthropic signale un problème de facturation sur le compte associé à cette clé."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anthropic 报告此密钥所属的账户存在账单问题。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anthropic informa de un problema de facturación en la cuenta de esta clave."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anthropicから、このキーのアカウントに請求上の問題があると報告されました。"
+          }
         }
       }
     },
@@ -6071,6 +6311,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Anthropic 서비스가 혼잡하거나 문제가 발생했습니다. 잠시 후 다시 시도하세요."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le service d’Anthropic est surchargé ou a rencontré un problème. Réessayez dans un instant."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anthropic 的服务繁忙或出现了问题。请稍后再试。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El servicio de Anthropic está saturado o ha tenido un problema. Vuelve a intentarlo en un momento."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anthropicのサービスが混み合っているか、問題が発生しました。しばらくしてからもう一度お試しください。"
           }
         }
       }
@@ -7387,6 +7651,30 @@
             "state" : "translated",
             "value" : "뒤로"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retour"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "返回"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atrás"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "戻る"
+          }
         }
       }
     },
@@ -7810,6 +8098,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "부울"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opérations booléennes"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "布尔运算"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Booleanas"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ブール演算"
           }
         }
       }
@@ -9214,6 +9526,30 @@
             "state" : "translated",
             "value" : "뷰 변경"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Changement de vue"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更改视图"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambiar la vista"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ビューを変更中"
+          }
         }
       }
     },
@@ -9230,6 +9566,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "검도"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VÉRIFIÉ PAR"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "审核"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "COMPROBADO POR"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "検図"
           }
         }
       }
@@ -9289,6 +9649,30 @@
             "state" : "translated",
             "value" : "앱 확인 중"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérification de l’app"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在检查 App"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprobando la app"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アプリを確認中"
+          }
         }
       }
     },
@@ -9305,6 +9689,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "솔리드 검사 중"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérification du solide"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在检查实体"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprobando el sólido"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ソリッドを確認中"
           }
         }
       }
@@ -10380,6 +10788,30 @@
             "state" : "translated",
             "value" : "결합"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Combiner"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "组合"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Combinar"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "組み合わせ"
+          }
         }
       }
     },
@@ -10397,6 +10829,30 @@
             "state" : "translated",
             "value" : "명령"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commande"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "命令"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comando"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "コマンド"
+          }
         }
       }
     },
@@ -10413,6 +10869,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "명령 %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commande %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "命令 %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comando %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "コマンド: %@"
           }
         }
       }
@@ -10512,6 +10992,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "회사명"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SOCIÉTÉ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "单位名称"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EMPRESA"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "会社名"
           }
         }
       }
@@ -10650,6 +11154,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "참조와 비교하는 중"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comparaison avec la référence"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在与参考对象比较"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comparando con la referencia"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "参照と比較中"
           }
         }
       }
@@ -12871,6 +13399,30 @@
             "state" : "translated",
             "value" : "해당 면을 대치할 수 없습니다 — %@."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de remplacer cette face — %@."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法替换该面——%@。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo reemplazar esa cara: %@."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "その面を置換できませんでした: %@。"
+          }
         }
       }
     },
@@ -13526,7 +14078,45 @@
       }
     },
     "Cut [extrude that removes material]" : {
-      "extractionState" : "manual"
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ausschneiden"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corte"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enlèvement de matière"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カット"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "컷"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "切除"
+          }
+        }
+      }
     },
     "Cut On" : {
       "localizations" : {
@@ -14886,6 +15476,30 @@
             "state" : "translated",
             "value" : "상세도 %@"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DÉTAIL %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "局部放大图 %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DETALLE %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "詳細 %@"
+          }
         }
       }
     },
@@ -15146,6 +15760,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "편차 미리보기"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aperçu des écarts"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "偏差预览"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vista previa de desviación"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "偏差プレビュー"
           }
         }
       }
@@ -16833,6 +17471,30 @@
             "state" : "translated",
             "value" : "스케치에 그리는 중"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dessin dans l’esquisse"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在草图中绘制"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dibujando en el boceto"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スケッチに描画中"
+          }
         }
       }
     },
@@ -16929,6 +17591,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "제도"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DESSINÉ PAR"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "制图"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DIBUJADO POR"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "製図"
           }
         }
       }
@@ -17392,6 +18078,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "편집"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Édition"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "编辑"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edición"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "編集"
           }
         }
       }
@@ -18755,6 +19465,30 @@
             "state" : "translated",
             "value" : "%@ 내보내기"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportation %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "导出 %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportar %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@をエクスポート"
+          }
         }
       }
     },
@@ -19547,6 +20281,30 @@
             "state" : "translated",
             "value" : "더 빠름, 더 낮은 비용"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus rapide, coût réduit"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "速度更快，费用更低"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Más rápido y más económico"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "より高速、より低コスト"
+          }
         }
       }
     },
@@ -19563,6 +20321,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "가장 빠름, 가장 낮은 비용"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le plus rapide, coût le plus bas"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "速度最快，费用最低"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El más rápido y el más económico"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最も高速、最も低コスト"
           }
         }
       }
@@ -20190,6 +20972,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "뷰 맞춤"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustement de la vue"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "调整视图以适合"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustar la vista"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ビューをフィット中"
           }
         }
       }
@@ -21138,6 +21944,30 @@
             "state" : "translated",
             "value" : "Gemini가 한 번에 너무 많은 도구 호출을 요청했습니다. 메시지 하나에 요청하는 작업을 줄여 보세요."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gemini a demandé trop d’appels d’outils à la fois. Essayez d’en demander moins dans un même message."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gemini 一次请求了过多的工具调用。请尝试在一条信息中少提一些要求。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gemini solicitó demasiadas llamadas a herramientas a la vez. Prueba a pedir menos en un solo mensaje."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geminiが一度に要求したツール呼び出しが多すぎます。1回のメッセージで依頼する内容を減らしてみてください。"
+          }
         }
       }
     },
@@ -21154,6 +21984,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gemini가 여기에 없는 도구를 호출하려고 했습니다. 메시지를 다시 보내 보세요."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gemini a tenté d’appeler un outil qui n’existe pas ici. Essayez de renvoyer le message."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gemini 尝试调用此处不存在的工具。请尝试重新发送信息。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gemini intentó llamar a una herramienta que no existe aquí. Prueba a enviar el mensaje de nuevo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geminiが、ここには存在しないツールを呼び出そうとしました。メッセージをもう一度送信してみてください。"
           }
         }
       }
@@ -21172,6 +22026,30 @@
             "state" : "translated",
             "value" : "Gemini가 작성한 도구 호출을 읽을 수 없습니다. 메시지를 다시 보내 보세요."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gemini a produit un appel d’outil qui n’a pas pu être lu. Essayez de renvoyer le message."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gemini 写出的工具调用无法读取。请尝试重新发送信息。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gemini escribió una llamada a una herramienta que no se pudo leer. Prueba a enviar el mensaje de nuevo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geminiが出力したツール呼び出しを読み取れませんでした。メッセージをもう一度送信してみてください。"
+          }
         }
       }
     },
@@ -21188,6 +22066,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gemini의 응답을 읽을 수 없습니다. 메시지를 다시 보내 보세요."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La réponse de Gemini n’a pas pu être lue. Essayez de renvoyer le message."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法读取 Gemini 的回复。请尝试重新发送信息。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo leer la respuesta de Gemini. Prueba a enviar el mensaje de nuevo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geminiの返信を読み取れませんでした。メッセージをもう一度送信してみてください。"
           }
         }
       }
@@ -21573,6 +22475,30 @@
             "state" : "translated",
             "value" : "Google에서 이 API 키를 받아들이지 않았습니다. 어시스턴트 설정에서 키를 확인하세요."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Google n’a pas accepté cette clé API. Vérifiez la clé dans les réglages de l’assistant."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Google 未接受此 API 密钥。请在助手设置中检查密钥。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Google no aceptó esta clave de API. Comprueba la clave en los ajustes del asistente."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GoogleがこのAPIキーを受け付けませんでした。アシスタントの設定でキーを確認してください。"
+          }
         }
       }
     },
@@ -21590,6 +22516,30 @@
             "state" : "translated",
             "value" : "Google에서 이 대화를 보낸 그대로는 받아들이지 않았습니다. 새 채팅을 시작하세요."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Google a refusé la conversation telle qu’elle a été envoyée. Démarrez une nouvelle conversation."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Google 拒绝了所发送的对话。请开始新对话。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Google rechazó la conversación tal como se envió. Inicia un nuevo chat."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Googleが、送信された会話の受け付けを拒否しました。新規チャットを開始してください。"
+          }
         }
       }
     },
@@ -21606,6 +22556,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Google 서비스가 혼잡하거나 문제가 발생했습니다. 잠시 후 다시 시도하세요."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le service de Google est surchargé ou a rencontré un problème. Réessayez dans un instant."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Google 的服务繁忙或出现了问题。请稍后再试。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El servicio de Google está saturado o ha tenido un problema. Vuelve a intentarlo en un momento."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Googleのサービスが混み合っているか、問題が発生しました。しばらくしてからもう一度お試しください。"
           }
         }
       }
@@ -21704,6 +22678,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "±%.1f mm 이내는 회색으로 표시됩니다. 스캔 → 모델, 모든 꼭짓점: 평균 %.1f mm, 95%%가 %.1f mm 이내."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gris à ±%.1f mm près. Scan vers modèle, tous les sommets : moyenne %.1f mm, 95 %% à moins de %.1f mm."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "±%.1f mm 以内为灰色。扫描到模型（每个顶点）：平均 %.1f mm，95%% 在 %.1f mm 以内。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gris dentro de ±%.1f mm. Del escaneo al modelo, todos los vértices: media %.1f mm, el 95 %% dentro de %.1f mm."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "±%.1f mm以内はグレーで表示されます。スキャンからモデルまで（全頂点）: 平均%.1f mm、95%%が%.1f mm以内。"
           }
         }
       }
@@ -23386,6 +24384,30 @@
             "state" : "translated",
             "value" : "파트 %@개를 가져왔습니다(%@개는 텍스처 포함)."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ pièce importée, dont %@ avec texture."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已导入 %@ 个零件，其中 %@ 个带纹理。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se importó %@ pieza, %@ con textura."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@個のパーツをインポートしました（うちテクスチャ付き%@個）。"
+          }
         }
       }
     },
@@ -23402,6 +24424,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "파트 %@개를 가져왔습니다."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ pièce importée."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已导入 %@ 个零件。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se importó %@ pieza."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@個のパーツをインポートしました。"
           }
         }
       }
@@ -23420,6 +24466,30 @@
             "state" : "translated",
             "value" : "파트 %@개를 가져왔습니다(%@개는 텍스처 포함)."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ pièces importées, dont %@ avec texture."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已导入 %@ 个零件，其中 %@ 个带纹理。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se importaron %@ piezas, %@ con textura."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@個のパーツをインポートしました（うちテクスチャ付き%@個）。"
+          }
         }
       }
     },
@@ -23436,6 +24506,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "파트 %@개를 가져왔습니다."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ pièces importées."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已导入 %@ 个零件。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se importaron %@ piezas."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@個のパーツをインポートしました。"
           }
         }
       }
@@ -25851,6 +26945,30 @@
             "state" : "translated",
             "value" : "모서리 나열 중"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Énumération des arêtes"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在列出边"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listando aristas"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "エッジを列挙中"
+          }
         }
       }
     },
@@ -25867,6 +26985,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "면 나열 중"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Énumération des faces"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在列出面"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listando caras"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "面を列挙中"
           }
         }
       }
@@ -26332,6 +27474,30 @@
             "state" : "translated",
             "value" : "뷰포트 확인 중"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Observation de la vue 3D"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在查看视口"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Observando la ventana gráfica"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ビューポートを確認中"
+          }
         }
       }
     },
@@ -26715,6 +27881,30 @@
             "state" : "translated",
             "value" : "재질"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MATIÈRE"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "材料"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MATERIAL"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "材質"
+          }
         }
       }
     },
@@ -26760,7 +27950,45 @@
       }
     },
     "Material [title block field]" : {
-      "extractionState" : "manual"
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Werkstoff"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Material"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Matière"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "材質"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "재질"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "材料"
+          }
+        }
+      }
     },
     "Materials" : {
       "extractionState" : "manual",
@@ -26857,6 +28085,30 @@
             "state" : "translated",
             "value" : "평균 %.2f mm · RMS %.2f mm"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "moyenne %.2f mm · RMS %.2f mm"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "平均 %.2f mm · RMS %.2f mm"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "media %.2f mm · RMS %.2f mm"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "平均 %.2f mm · RMS %.2f mm"
+          }
         }
       }
     },
@@ -26873,6 +28125,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "평균 %.2f · 95%% %.2f · 최대 %.2f mm"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "moyenne %.2f · 95 %% %.2f · max. %.2f mm"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "平均 %.2f · 95%% %.2f · 最大 %.2f mm"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "media %.2f · 95 %% %.2f · máx. %.2f mm"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "平均 %.2f · 95%% %.2f · 最大 %.2f mm"
           }
         }
       }
@@ -27868,6 +29144,30 @@
             "state" : "translated",
             "value" : "모델링"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modélisation"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "建模"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modelado"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "モデリング"
+          }
         }
       }
     },
@@ -28005,6 +29305,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "가장 뛰어난 성능, 가장 높은 비용"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le plus performant, coût le plus élevé"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "能力最强，费用最高"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El más capaz y el más caro"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最も高性能、最も高コスト"
           }
         }
       }
@@ -29522,6 +30846,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "새 스케치"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouvelle esquisse"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新建草图"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nuevo boceto"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新規スケッチ"
           }
         }
       }
@@ -32671,6 +34019,30 @@
             "state" : "translated",
             "value" : "OpenAI에서 이 API 키를 받아들이지 않았습니다. 어시스턴트 설정에서 키를 확인하세요."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenAI n’a pas accepté cette clé API. Vérifiez la clé dans les réglages de l’assistant."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenAI 未接受此 API 密钥。请在助手设置中检查密钥。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenAI no aceptó esta clave de API. Comprueba la clave en los ajustes del asistente."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenAIがこのAPIキーを受け付けませんでした。アシスタントの設定でキーを確認してください。"
+          }
         }
       }
     },
@@ -32687,6 +34059,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "OpenAI 서비스가 혼잡하거나 문제가 발생했습니다. 잠시 후 다시 시도하세요."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le service d’OpenAI est surchargé ou a rencontré un problème. Réessayez dans un instant."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenAI 的服务繁忙或出现了问题。请稍后再试。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El servicio de OpenAI está saturado o ha tenido un problema. Vuelve a intentarlo en un momento."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenAIのサービスが混み合っているか、問題が発生しました。しばらくしてからもう一度お試しください。"
           }
         }
       }
@@ -33028,6 +34424,30 @@
             "state" : "translated",
             "value" : "겹침 %.1f%%   윤곽선 평균 %.2f mm   95%%가 %.2f mm 이내"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "recouvrement %.1f %%   écart moyen des contours %.2f mm   95 %% à moins de %.2f mm"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重叠率 %.1f%%   轮廓线平均 %.2f mm   95%% 在 %.2f mm 以内"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "solapamiento %.1f %%   media del contorno %.2f mm   95 %% dentro de %.2f mm"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重なり %.1f%%   輪郭の平均 %.2f mm   95%%が%.2f mm以内"
+          }
         }
       }
     },
@@ -33045,6 +34465,30 @@
             "state" : "translated",
             "value" : "겹침 %.1f%% · %@ 뷰"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recouvrement %.1f %% · vue %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重叠率 %.1f%% · %@视图"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solapamiento %.1f %% · vista %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重なり %.1f%% · %@ビュー"
+          }
         }
       }
     },
@@ -33061,6 +34505,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "겹침 %.1f%% · 윤곽선 평균 %.2f mm"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "recouvrement %.1f %% · écart moyen des contours %.2f mm"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重叠率 %.1f%% · 轮廓线平均 %.2f mm"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "solapamiento %.1f %% · media del contorno %.2f mm"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重なり %.1f%% · 輪郭の平均 %.2f mm"
           }
         }
       }
@@ -33484,6 +34952,30 @@
             "state" : "translated",
             "value" : "품번"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "N° DE PIÈCE"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "图样代号"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "N.º DE PIEZA"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "部品番号"
+          }
         }
       }
     },
@@ -33623,6 +35115,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "무늬"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Motif"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "图案"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Motivo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "模様"
           }
         }
       }
@@ -35315,6 +36831,30 @@
             "state" : "translated",
             "value" : "프로젝트"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projet"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "项目"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proyecto"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プロジェクト"
+          }
         }
       }
     },
@@ -35697,6 +37237,30 @@
             "state" : "translated",
             "value" : "디자인 읽는 중"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lecture de la conception"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在读取设计"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leyendo el diseño"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "デザインを読み取り中"
+          }
         }
       }
     },
@@ -35714,6 +37278,30 @@
             "state" : "translated",
             "value" : "모델링 가이드 읽는 중"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lecture du guide de modélisation"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在阅读建模指南"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leyendo la guía de modelado"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "モデリングガイドを読み取り中"
+          }
         }
       }
     },
@@ -35730,6 +37318,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "스케치 읽는 중"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lecture des esquisses"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在读取草图"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leyendo los bocetos"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スケッチを読み取り中"
           }
         }
       }
@@ -35869,6 +37481,30 @@
             "state" : "translated",
             "value" : "추천"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recommandé"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "推荐"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recomendado"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "推奨"
+          }
         }
       }
     },
@@ -35926,6 +37562,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "직사각형"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rect"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "矩形"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rect"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "長方形"
           }
         }
       }
@@ -37808,6 +39468,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "개정"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RÉV."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "版次"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "REV."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "改訂"
           }
         }
       }
@@ -39899,6 +41583,30 @@
             "state" : "translated",
             "value" : "축척"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Échelle"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "比例"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escala"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "尺度"
+          }
         }
       }
     },
@@ -40401,6 +42109,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "단면 %@-%@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "COUPE %@-%@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "剖视图 %@-%@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SECCIÓN %@-%@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "断面 %@-%@"
           }
         }
       }
@@ -41645,6 +43377,30 @@
             "state" : "translated",
             "value" : "선택"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sélection"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "所选内容"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selección"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選択"
+          }
         }
       }
     },
@@ -42836,6 +44592,30 @@
             "state" : "translated",
             "value" : "표시 또는 숨기기"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Affichage ou masquage"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "显示或隐藏"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar u ocultar"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "表示/非表示"
+          }
         }
       }
     },
@@ -43300,6 +45080,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "스케치"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esquisse"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "草图"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boceto"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スケッチ"
           }
         }
       }
@@ -45142,6 +46946,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "가장 강력한 추론, 가장 높은 비용"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Raisonnement le plus poussé, coût le plus élevé"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "推理能力最强，费用最高"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El mejor razonamiento y el más caro"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最も高度な推論、最も高コスト"
           }
         }
       }
@@ -49615,6 +51443,30 @@
             "state" : "translated",
             "value" : "대화가 너무 길어져 보낼 수 없습니다. 새 채팅을 시작하세요."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La conversation est devenue trop volumineuse pour être envoyée. Démarrez une nouvelle conversation."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "对话内容过长，无法发送。请开始新对话。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La conversación ha crecido demasiado para poder enviarla. Inicia un nuevo chat."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "会話が大きくなりすぎたため、送信できません。新規チャットを開始してください。"
+          }
         }
       }
     },
@@ -49713,6 +51565,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "디자인 크기가 %.1f MB입니다. 첨부 파일은 %d MB로 제한됩니다. 디자인 없이 신고를 보내거나, 아카이브를 내보내 다른 방법으로 공유하세요."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La conception pèse %.1f Mo ; les pièces jointes sont limitées à %d Mo. Envoyez le rapport sans elle, ou exportez l’archive et partagez-la autrement."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此设计为 %.1f MB；附件大小上限为 %d MB。请发送不带设计的报告，或导出归档并通过其他方式共享。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El diseño ocupa %.1f MB; los archivos adjuntos están limitados a %d MB. Envía el informe sin él, o exporta el archivo y compártelo de otra forma."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "デザインのサイズは%.1f MBですが、添付ファイルは%d MBまでです。デザインを添付せずにレポートを送信するか、アーカイブをエクスポートして別の方法で共有してください。"
           }
         }
       }
@@ -50018,6 +51894,30 @@
             "state" : "translated",
             "value" : "이 키의 속도 제한 또는 할당량에 도달했습니다."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La limite de débit ou le quota de la clé a été atteint."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已达到此密钥的速率限制或配额。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se alcanzó el límite de solicitudes o la cuota de la clave."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このキーのレート制限または割り当て量の上限に達しました。"
+          }
         }
       }
     },
@@ -50034,6 +51934,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이 키의 속도 제한 또는 할당량에 도달했습니다. 잠시 기다렸다가 다시 보내세요."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La limite de débit ou le quota de la clé a été atteint. Patientez un instant, puis renvoyez le message."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已达到此密钥的速率限制或配额。请稍候再重新发送。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se alcanzó el límite de solicitudes o la cuota de la clave. Espera un momento y vuelve a enviar."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このキーのレート制限または割り当て量の上限に達しました。しばらく待ってから、もう一度送信してください。"
           }
         }
       }
@@ -50052,6 +51976,30 @@
             "state" : "translated",
             "value" : "이 키의 속도 제한에 도달했습니다. 잠시 기다렸다가 다시 보내세요."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La limite de débit de la clé a été atteinte. Patientez un instant, puis renvoyez le message."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已达到此密钥的速率限制。请稍候再重新发送。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se alcanzó el límite de solicitudes de la clave. Espera un momento y vuelve a enviar."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このキーのレート制限に達しました。しばらく待ってから、もう一度送信してください。"
+          }
         }
       }
     },
@@ -50068,6 +52016,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이 키의 속도 제한 또는 지출 한도에 도달했습니다. 잠시 기다렸다가 다시 보내세요."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La limite de débit ou de dépenses de la clé a été atteinte. Patientez un instant, puis renvoyez le message."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已达到此密钥的速率限制或支出限额。请稍候再重新发送。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se alcanzó el límite de solicitudes o de gasto de la clave. Espera un momento y vuelve a enviar."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このキーのレート制限または利用限度額に達しました。しばらく待ってから、もう一度送信してください。"
           }
         }
       }
@@ -50659,6 +52631,30 @@
             "state" : "translated",
             "value" : "응답에 실패했습니다."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La réponse a échoué."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "回复失败。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La respuesta falló."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "返信に失敗しました。"
+          }
         }
       }
     },
@@ -50717,6 +52713,30 @@
             "state" : "translated",
             "value" : "응답이 중단되었습니다."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La réponse a été interrompue."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "回复被中断。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La respuesta se interrumpió."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "返信が中断されました。"
+          }
         }
       }
     },
@@ -50774,6 +52794,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "요청에 실패했습니다(HTTP %@)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La requête a échoué (HTTP %@)."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请求失败（HTTP %@）。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La solicitud falló (HTTP %@)."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リクエストに失敗しました（HTTP %@）。"
           }
         }
       }
@@ -51815,6 +53859,30 @@
             "state" : "translated",
             "value" : "이 키에는 해당 작업을 수행할 권한이 없습니다."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette clé n’est pas autorisée à effectuer cette action."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此密钥无权执行该操作。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta clave no tiene permiso para hacer eso."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このキーには、その操作が許可されていません。"
+          }
         }
       }
     },
@@ -51831,6 +53899,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이 키의 OpenAI 계정에 크레딧이 없거나 지출 한도를 초과했습니다."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le compte OpenAI associé à cette clé n’a plus de crédit ou a dépassé sa limite de dépenses."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此密钥所属的 OpenAI 账户余额不足或已超出支出限额。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La cuenta de OpenAI de esta clave se ha quedado sin crédito o ha superado su límite de gasto."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このキーのOpenAIアカウントは、クレジット残高がないか、利用限度額を超えています。"
           }
         }
       }
@@ -51849,6 +53941,30 @@
             "state" : "translated",
             "value" : "이 키로는 이 모델을 사용할 수 없습니다. 어시스턴트 설정에서 다른 모델을 선택하세요."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce modèle n’est pas disponible avec cette clé. Choisissez un autre modèle dans les réglages de l’assistant."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此密钥无法使用该模型。请在助手设置中选取其他模型。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este modelo no está disponible para esta clave. Elige otro modelo en los ajustes del asistente."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このキーではこのモデルを使用できません。アシスタントの設定で別のモデルを選択してください。"
+          }
         }
       }
     },
@@ -51866,6 +53982,30 @@
             "state" : "translated",
             "value" : "폴더와 그 안의 모든 항목이 영구적으로 삭제됩니다: %@, %@."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette action supprime définitivement le dossier et tout son contenu : %@ et %@."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这将永久删除该文件夹及其中的所有内容：%@和 %@。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se eliminarán de forma permanente la carpeta y todo su contenido: %@ y %@."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フォルダとその中身がすべて完全に削除されます: %@と%@。"
+          }
         }
       }
     },
@@ -51882,6 +54022,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "폴더와 그 안의 모든 항목이 영구적으로 삭제됩니다: %@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette action supprime définitivement le dossier et tout son contenu : %@."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这将永久删除该文件夹及其中的所有内容：%@。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se eliminarán de forma permanente la carpeta y todo su contenido: %@."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フォルダとその中身がすべて完全に削除されます: %@。"
           }
         }
       }
@@ -52751,6 +54915,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "변환"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transformer"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "变换"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transformar"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "トランスフォーム"
           }
         }
       }
@@ -54679,6 +56867,30 @@
             "state" : "translated",
             "value" : "보기"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vue"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "视图"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vista"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ビュー"
+          }
         }
       }
     },
@@ -55547,6 +57759,30 @@
             "state" : "translated",
             "value" : "%.2f mm 이내"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À moins de %.2f mm"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%.2f mm 以内"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dentro de %.2f mm"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%.2f mm以内"
+          }
         }
       }
     },
@@ -55645,6 +57881,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "작업 중"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Travail en cours"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在处理"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trabajando"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "作業中"
           }
         }
       }
@@ -56601,6 +58861,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "−%.0f mm · 모델이 초과한 부분"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "−%.0f mm · le modèle a trop de matière"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "−%.0f mm · 模型此处材料过多"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "−%.0f mm · al modelo le sobra material"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "−%.0f mm · モデルが過剰"
           }
         }
       }
