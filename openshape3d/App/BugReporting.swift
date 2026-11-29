@@ -165,7 +165,7 @@ nonisolated enum BugReportError: LocalizedError, Equatable {
             return "Bug reporting isn't configured in this build (GoogleService-Info.plist is missing)."
         case .attachmentTooLarge(let bytes):
             let mb = Double(bytes) / 1_048_576
-            return String(format: "The design is %.1f MB; attachments are limited to %d MB. Send the report without it, or export the archive and share it another way.", mb, BugAttachment.maxBytes / 1_048_576)
+            return String(format: LFormat("The design is %.1f MB; attachments are limited to %d MB. Send the report without it, or export the archive and share it another way."), mb, BugAttachment.maxBytes / 1_048_576)
         case .badURL:
             return "Couldn't build the upload address."
         case .http(let status, let message):

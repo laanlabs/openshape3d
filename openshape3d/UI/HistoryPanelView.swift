@@ -18,7 +18,7 @@ struct HistoryPanelView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 2) {
                 HStack {
-                    sectionHeader("History")
+                    sectionHeader(L("History"))
                     Spacer()
                     Menu {
                         Section("Filter by") {
@@ -37,7 +37,7 @@ struct HistoryPanelView: View {
                     .accessibilityIdentifier("HistoryFilterMenu")
                 }
                 if viewModel.historyRows.isEmpty {
-                    emptyRow("No features yet")
+                    emptyRow(L("No features yet"))
                 }
                 ForEach(Array(viewModel.historyRows.enumerated()), id: \.element.id) { index, row in
                   if row.matchesFilter {
@@ -276,7 +276,7 @@ private struct HistoryRowView: View {
                     Image(systemName: "exclamationmark.triangle")
                         .font(.system(size: 14))
                         .foregroundStyle(.orange)
-                        .help(row.errorText ?? "Error")
+                        .help(row.errorText ?? L("Error"))
                         .accessibilityIdentifier("HistoryError-\(row.name)")
                 }
                 Button(action: onToggleSuppressed) {

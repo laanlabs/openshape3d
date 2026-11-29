@@ -73,6 +73,14 @@ CAD experience, no terminal. Switch it on in Settings ▸ AI Assistant and click
 **[docs/CLAUDE_DESKTOP_TUTORIAL.md](docs/CLAUDE_DESKTOP_TUTORIAL.md)**
 (developers and other assistants: [docs/AI_MODELING_SETUP.md](docs/AI_MODELING_SETUP.md)).
 
+## Languages
+
+English, German, Spanish, French, Japanese, Korean and Simplified Chinese.
+The app follows the system language (or the per-app language in Settings).
+The translations were made by machine and have not yet been reviewed by
+native speakers; corrections are welcome. How text is written so it can be
+translated: [docs/LOCALIZATION.md](docs/LOCALIZATION.md).
+
 ## Getting started
 
 First launch opens a welcome screen; **Add Sample Designs** puts four

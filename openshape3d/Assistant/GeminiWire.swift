@@ -21,10 +21,10 @@ import Foundation
 nonisolated enum GeminiWire {
 
     static let models: [AssistantModel] = [
-        AssistantModel(id: "gemini-4-hydrogen", name: "Gemini 4 Hydrogen", note: "Recommended", retriesDeclines: false),
-        AssistantModel(id: "gemini-4-carbon", name: "Gemini 4 Carbon", note: "Strongest reasoning, highest cost", retriesDeclines: false),
-        AssistantModel(id: "gemini-3.8-flash", name: "Gemini 3.8 Flash", note: "Faster, lower cost", retriesDeclines: false),
-        AssistantModel(id: "gemini-3.5-flash-lite", name: "Gemini 3.5 Flash-Lite", note: "Fastest, lowest cost", retriesDeclines: false),
+        AssistantModel(id: "gemini-4-hydrogen", name: "Gemini 4 Hydrogen", note: L("Recommended"), retriesDeclines: false),
+        AssistantModel(id: "gemini-4-carbon", name: "Gemini 4 Carbon", note: L("Strongest reasoning, highest cost"), retriesDeclines: false),
+        AssistantModel(id: "gemini-3.8-flash", name: "Gemini 3.8 Flash", note: L("Faster, lower cost"), retriesDeclines: false),
+        AssistantModel(id: "gemini-3.5-flash-lite", name: "Gemini 3.5 Flash-Lite", note: L("Fastest, lowest cost"), retriesDeclines: false),
     ]
     static let defaultModelID = "gemini-4-hydrogen"
 
@@ -150,22 +150,22 @@ nonisolated enum GeminiWire {
         let state = error["status"] as? String ?? ""
         func with(_ lead: String) -> String { detail.isEmpty ? lead : lead + " (" + detail + ")" }
         if reasons.contains("API_KEY_INVALID") || status == 401 {
-            return "Google did not accept this API key. Check the key in the assistant's settings."
+            return L("Google did not accept this API key. Check the key in the assistant's settings.")
         }
         switch status {
         case 403:
-            return with("This key is not allowed to do that.")
+            return with(L("This key is not allowed to do that."))
         case 404:
-            return with("This model is not available to this key. Pick another model in the assistant's settings.")
+            return with(L("This model is not available to this key. Pick another model in the assistant's settings."))
         case 413:
-            return "The conversation has grown too large to send. Start a new chat."
+            return L("The conversation has grown too large to send. Start a new chat.")
         case 429:
-            return with("The key's rate limit or quota was reached. Wait a moment and send again.")
+            return with(L("The key's rate limit or quota was reached. Wait a moment and send again."))
         case 500...599:
-            return with("Google's service is busy or had a problem. Try again in a moment.")
+            return with(L("Google's service is busy or had a problem. Try again in a moment."))
         default:
-            if state == "RESOURCE_EXHAUSTED" { return with("The key's rate limit or quota was reached.") }
-            return detail.isEmpty ? "The request failed (HTTP \(status))." : detail
+            if state == "RESOURCE_EXHAUSTED" { return with(L("The key's rate limit or quota was reached.")) }
+            return detail.isEmpty ? L("The request failed (HTTP \(status)).") : detail
         }
     }
 
@@ -216,11 +216,11 @@ nonisolated struct GeminiStream {
         "IMAGE_SAFETY", "IMAGE_PROHIBITED_CONTENT",
     ]
     private static let brokenReasons: [String: String] = [
-        "MALFORMED_FUNCTION_CALL": "Gemini wrote a tool call that could not be read. Try sending the message again.",
-        "UNEXPECTED_TOOL_CALL": "Gemini tried to call a tool that does not exist here. Try sending the message again.",
-        "TOO_MANY_TOOL_CALLS": "Gemini asked for too many tool calls at once. Try asking for less in one message.",
-        "MISSING_THOUGHT_SIGNATURE": "Google refused the conversation as sent. Start a new chat.",
-        "MALFORMED_RESPONSE": "Gemini's reply could not be read. Try sending the message again.",
+        "MALFORMED_FUNCTION_CALL": L("Gemini wrote a tool call that could not be read. Try sending the message again."),
+        "UNEXPECTED_TOOL_CALL": L("Gemini tried to call a tool that does not exist here. Try sending the message again."),
+        "TOO_MANY_TOOL_CALLS": L("Gemini asked for too many tool calls at once. Try asking for less in one message."),
+        "MISSING_THOUGHT_SIGNATURE": L("Google refused the conversation as sent. Start a new chat."),
+        "MALFORMED_RESPONSE": L("Gemini's reply could not be read. Try sending the message again."),
     ]
 
     mutating func consume(data payload: String) -> AssistantStreamUpdate {
@@ -228,7 +228,7 @@ nonisolated struct GeminiStream {
               let chunk = try? JSONSerialization.jsonObject(with: bytes) as? [String: Any] else { return .nothing }
 
         if let error = chunk["error"] as? [String: Any] {
-            let message = error["message"] as? String ?? "The reply was interrupted."
+            let message = error["message"] as? String ?? L("The reply was interrupted.")
             failure = message
             return .failed(message)
         }

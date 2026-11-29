@@ -55,7 +55,7 @@ struct DrawingSheetView: View {
             ) { result in
                 document = nil
                 if case .failure = result {
-                    viewModel.errorMessage = "Export failed — please try again."
+                    viewModel.errorMessage = L("Export failed — please try again.")
                 }
             }
             .confirmationDialog("Delete “\(viewModel.drawingOptions.title)”?", isPresented: $confirmDelete,
@@ -350,7 +350,7 @@ struct DrawingSheetView: View {
                     ForEach(DrawingStandard.allCases, id: \.self) { Text($0.title).tag($0) }
                 }
                 .accessibilityIdentifier("DrawingStandardPicker")
-                Picker("Scale", selection: $viewModel.drawingOptions.scale) {
+                Picker(L("Scale", context: "drawing scale"), selection: $viewModel.drawingOptions.scale) {
                     Text("Automatic").tag(Double?.none)
                     ForEach(DrawingSheet.standardScales, id: \.self) { scale in
                         Text(DrawingSheet.scaleLabel(scale)).tag(Double?.some(scale))
@@ -472,13 +472,13 @@ struct DrawingSheetView: View {
                         .accessibilityIdentifier("DrawingLogoPreview")
                 }
                 Spacer()
-                logoMenu("Replace")
+                logoMenu(L("Replace"))
                 Button("Remove", role: .destructive) { viewModel.removeDrawingLogo() }
                     .buttonStyle(.borderless)
                     .accessibilityIdentifier("DrawingRemoveLogo")
             }
         } else {
-            logoMenu("Add Logo…")
+            logoMenu(L("Add Logo…"))
         }
     }
 
@@ -504,7 +504,7 @@ struct DrawingSheetView: View {
 
     private func setLogo(_ data: Data?) {
         guard let data, let jpeg = DrawingLogoImage.prepare(data), viewModel.setDrawingLogo(jpeg: jpeg) else {
-            viewModel.errorMessage = "Couldn't read the selected image."
+            viewModel.errorMessage = L("Couldn't read the selected image.")
             return
         }
     }
@@ -623,7 +623,7 @@ struct DrawingSheetView: View {
             Button {
                 viewModel.drawingBodyIDs = []
             } label: {
-                checkRow("All Visible Bodies", checked: chosen.isEmpty)
+                checkRow(L("All Visible Bodies"), checked: chosen.isEmpty)
             }
             .accessibilityIdentifier("DrawingAllBodies")
             ForEach(viewModel.session.document.bodies) { body in

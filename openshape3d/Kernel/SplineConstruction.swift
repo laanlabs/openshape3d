@@ -23,8 +23,8 @@ nonisolated enum SplineType: String, CaseIterable, Sendable {
 
     var title: String {
         switch self {
-        case .fit: return "Fit Point"
-        case .control: return "Control Point"
+        case .fit: return L("Fit Point")
+        case .control: return L("Control Point")
         }
     }
 }

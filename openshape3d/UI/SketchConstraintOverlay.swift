@@ -106,7 +106,7 @@ struct SketchConstraintOverlay: View {
             .position(position)
             .accessibilityIdentifier(
                 conflicting ? "ConstraintGlyphConflict" : "ConstraintGlyph")
-            .accessibilityLabel(glyph.isCircleCenterConnection ? "Connected circle centers" : glyph.code)
+            .accessibilityLabel(glyph.isCircleCenterConnection ? L("Connected circle centers") : glyph.code)
         }
     }
 

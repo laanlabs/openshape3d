@@ -35,7 +35,7 @@ nonisolated struct InsertedImage: Identifiable, Codable, Equatable, Sendable {
 
     init(
         id: InsertedImageID = InsertedImageID(),
-        name: String = "Image",
+        name: String = L("Image"),
         plane: SketchPlane,
         width: Double,
         height: Double,

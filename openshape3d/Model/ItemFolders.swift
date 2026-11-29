@@ -149,7 +149,7 @@ nonisolated struct ItemFolderTree: Sendable {
 
     /// "Folder 1", "Folder 2", … across the whole document (Shapr3D numbers
     /// items globally, like sketches).
-    func uniqueName(base: String = "Folder") -> String {
+    func uniqueName(base: String = L("Folder")) -> String {
         let existing = Set(folders.map(\.name))
         var n = 1
         while existing.contains("\(base) \(n)") { n += 1 }

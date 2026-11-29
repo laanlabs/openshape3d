@@ -24,13 +24,13 @@ nonisolated enum PlaneConstruction: String, CaseIterable, Codable, Sendable {
 
     var title: String {
         switch self {
-        case .offset: return "Offset Plane"
-        case .midplane: return "Midplane"
-        case .threePoints: return "Plane Through 3 Points"
-        case .onCurveAtPoint: return "Plane on Curve at Point"
-        case .perpendicularToEdgeAtPoint: return "Plane Perpendicular to Edge at Point"
-        case .throughEdgeAtAngle: return "Plane Through Edge at Angle"
-        case .parallelToFaceAtPoint: return "Plane Parallel to Face at Point"
+        case .offset: return L("Offset Plane")
+        case .midplane: return L("Midplane")
+        case .threePoints: return L("Plane Through 3 Points")
+        case .onCurveAtPoint: return L("Plane on Curve at Point")
+        case .perpendicularToEdgeAtPoint: return L("Plane Perpendicular to Edge at Point")
+        case .throughEdgeAtAngle: return L("Plane Through Edge at Angle")
+        case .parallelToFaceAtPoint: return L("Plane Parallel to Face at Point")
         }
     }
 
@@ -71,10 +71,10 @@ nonisolated enum ConstructionPickKind: String, Codable, Sendable {
     /// The bar's prompt while this slot is the next one to fill.
     var prompt: String {
         switch self {
-        case .point: return "Tap a point"
-        case .face: return "Tap a flat face or plane"
-        case .edge: return "Tap a straight edge"
-        case .curve: return "Tap an edge or curve"
+        case .point: return L("Tap a point")
+        case .face: return L("Tap a flat face or plane")
+        case .edge: return L("Tap a straight edge")
+        case .curve: return L("Tap an edge or curve")
         }
     }
 }

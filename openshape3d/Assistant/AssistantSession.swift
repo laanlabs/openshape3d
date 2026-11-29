@@ -133,10 +133,10 @@ final class AssistantSession {
     func saveKey(_ pasted: String) -> String? {
         let key = AssistantKeyStore.tidy(pasted)
         guard AssistantKeyStore.isPlausible(key) else {
-            return "That does not look like an API key. Paste the whole key from \(provider.company)."
+            return L("That does not look like an API key. Paste the whole key from \(provider.company).")
         }
         guard AssistantKeyStore.save(key, for: provider) else {
-            return "The key could not be saved to this device's keychain."
+            return L("The key could not be saved to this device's keychain.")
         }
         hasKey = true
         return nil
@@ -188,7 +188,7 @@ final class AssistantSession {
         // A row still spinning belongs to a call that never came back.
         for index in entries.indices {
             if case .activity(let label, .running) = entries[index].kind {
-                entries[index].kind = .activity(label, .failed("Stopped."))
+                entries[index].kind = .activity(label, .failed(L("Stopped.")))
             }
         }
     }
@@ -227,8 +227,8 @@ final class AssistantSession {
                 // Nothing of a declined reply is kept, and the request that
                 // drew it is taken back so the next message starts clean.
                 provider.removePendingUserText(from: &conversation)
-                entries.append(Entry(kind: .problem("\(provider.name) declined this request, so nothing was changed. "
-                                                    + "Try asking in a different way.")))
+                entries.append(Entry(kind: .problem(L("\(provider.name) declined this request, so nothing was changed. "
+                                                    + "Try asking in a different way."))))
                 return
             }
 
@@ -266,21 +266,21 @@ final class AssistantSession {
                 continue   // the API paused its own work; the same conversation resumes it
 
             case .cutOff:
-                entries.append(Entry(kind: .notice("The reply reached its length limit and was cut short.")))
+                entries.append(Entry(kind: .notice(L("The reply reached its length limit and was cut short."))))
                 return
 
             case .toolCalls, .done, .declined:
                 if reply.history.isEmpty {
-                    entries.append(Entry(kind: .notice("\(provider.name) sent an empty reply. Try sending the message again.")))
+                    entries.append(Entry(kind: .notice(L("\(provider.name) sent an empty reply. Try sending the message again."))))
                 }
                 return
             }
         }
-        entries.append(Entry(kind: .notice("Paused after \(Self.maxRequestsPerTurn) steps. Send “continue” to carry on.")))
+        entries.append(Entry(kind: .notice(L("Paused after \(Self.maxRequestsPerTurn) steps. Send “continue” to carry on."))))
     }
 
     private func noteStopped() {
-        entries.append(Entry(kind: .notice("Stopped.")))
+        entries.append(Entry(kind: .notice(L("Stopped."))))
     }
 
     // MARK: One request
@@ -297,7 +297,7 @@ final class AssistantSession {
         while true {
             attempt += 1
             let mark = entries.count
-            status = "Thinking…"
+            status = L("Thinking…")
             do {
                 return try await requestOnce(provider: provider, key: key, system: system)
             } catch let failure as HTTPFailure {
@@ -316,14 +316,14 @@ final class AssistantSession {
                 guard attempt < 3, let wait else {
                     throw Failure(message: provider.errorMessage(status: failure.status, body: failure.body))
                 }
-                status = "Waiting to try again…"
+                status = L("Waiting to try again…")
                 try await Task.sleep(nanoseconds: UInt64(wait * 1_000_000_000))
             } catch let dropped as Dropped {
                 // The connection went away. Nothing of the reply is kept, so
                 // sending again repeats no tool call; text already shown is withdrawn.
                 entries.removeSubrange(mark...)
                 guard attempt < 3 else { throw Failure(message: dropped.message) }
-                status = "Reconnecting…"
+                status = L("Reconnecting…")
                 try await Task.sleep(nanoseconds: UInt64(attempt) * 2_000_000_000)
             }
         }
@@ -372,14 +372,14 @@ final class AssistantSession {
                         entries.append(Entry(kind: .reply(piece)))
                     }
                 case .thinking:
-                    status = "Thinking…"
+                    status = L("Thinking…")
                 case .toolStarted:
-                    status = "Working…"
+                    status = L("Working…")
                     replyRow = nil   // text after a call starts a new paragraph of its own
                 case .switchedModel(let name):
                     entries.append(Entry(kind: .notice(name.isEmpty
-                        ? "The model declined; another model is answering."
-                        : "The model declined; \(name) is answering instead.")))
+                        ? L("The model declined; another model is answering.")
+                        : L("The model declined; \(name) is answering instead."))))
                     replyRow = nil
                 case .failed, .nothing:
                     break
@@ -389,10 +389,10 @@ final class AssistantSession {
             throw Dropped(message: Self.describe(error, provider: provider))
         }
         if let failure = stream.failure {
-            throw Dropped(message: "\(provider.company)'s service stopped the reply: \(failure)")
+            throw Dropped(message: L("\(provider.company)'s service stopped the reply: \(failure)"))
         }
         if stream.endedMidReply {
-            throw Dropped(message: "The connection closed before the reply was complete.")
+            throw Dropped(message: L("The connection closed before the reply was complete."))
         }
         return stream.reply
     }
@@ -403,16 +403,16 @@ final class AssistantSession {
         if let url = error as? URLError {
             switch url.code {
             case .notConnectedToInternet, .dataNotAllowed:
-                return "This device is offline. The assistant needs an internet connection."
+                return L("This device is offline. The assistant needs an internet connection.")
             case .timedOut:
-                return "\(provider.company) did not answer in time. Try again."
+                return L("\(provider.company) did not answer in time. Try again.")
             case .cannotFindHost, .cannotConnectToHost, .dnsLookupFailed, .networkConnectionLost:
-                return "Could not reach \(provider.company). Check the connection and try again."
+                return L("Could not reach \(provider.company). Check the connection and try again.")
             default:
-                return "Could not reach \(provider.company) (\(url.localizedDescription))."
+                return L("Could not reach \(provider.company) (\(url.localizedDescription)).")
             }
         }
-        return "Something went wrong: \(error.localizedDescription)"
+        return L("Something went wrong: \(error.localizedDescription)")
     }
 
     /// The start of a failed call's answer, for the row's detail line.
@@ -428,6 +428,6 @@ final class AssistantSession {
                 return String(text.prefix(300))
             }
         }
-        return "It did not work."
+        return L("It did not work.")
     }
 }

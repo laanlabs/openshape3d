@@ -72,7 +72,7 @@ struct ProjectVersionsView: View {
             thumbnail(version)
             VStack(alignment: .leading, spacing: 2) {
                 HStack(spacing: 6) {
-                    Text(version.name ?? "Version \(version.number)").font(.headline)
+                    Text(version.name ?? L("Version \(version.number)")).font(.headline)
                         .accessibilityIdentifier("ProjectVersionTitle_\(version.number)")
                     if isLatest {
                         Text("Latest")
@@ -85,8 +85,8 @@ struct ProjectVersionsView: View {
                 Text(version.created.formatted(date: .abbreviated, time: .shortened))
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
-                Text([version.name == nil ? nil : "Version \(version.number)", version.note,
-                      "\(version.bodies) \(version.bodies == 1 ? "body" : "bodies")"]
+                Text([version.name == nil ? nil : L("Version \(version.number)"), version.note,
+                      LCount(version.bodies, one: "\(version.bodies) body", other: "\(version.bodies) bodies")]
                     .compactMap { $0 }.joined(separator: " · "))
                     .font(.caption)
                     .foregroundStyle(.secondary)
@@ -107,7 +107,7 @@ struct ProjectVersionsView: View {
                 }
                 .buttonStyle(.borderless)
                 .accessibilityIdentifier("ProjectVersionCopy_\(version.number)")
-                Button(version.name == nil ? "Name…" : "Rename…") {
+                Button(version.name == nil ? L("Name…") : L("Rename…")) {
                     nameDraft = version.name ?? ""
                     naming = version
                 }

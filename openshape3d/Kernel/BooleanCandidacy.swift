@@ -29,7 +29,7 @@ nonisolated enum BooleanCandidacy {
 
     static func refusalMessage(for body: Body) -> String {
         let count = body.render.triangleCount.formatted()
-        return "“\(body.name)” is an imported mesh with \(count) triangles — too heavy for a "
-            + "boolean. Choose New Body to build next to it, or simplify the mesh before importing."
+        return L("“\(body.name)” is an imported mesh with \(count) triangles — too heavy for a "
+            + "boolean. Choose New Body to build next to it, or simplify the mesh before importing.")
     }
 }

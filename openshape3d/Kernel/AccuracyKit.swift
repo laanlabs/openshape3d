@@ -128,9 +128,9 @@ nonisolated enum AccuracyAlignment: String, Codable, CaseIterable, Sendable {
 
     var title: String {
         switch self {
-        case .none: "As placed"
-        case .boundsCenter: "Centre the bounds"
-        case .base: "Stand on the same base"
+        case .none: L("As placed")
+        case .boundsCenter: L("Centre the bounds")
+        case .base: L("Stand on the same base")
         }
     }
 }
@@ -888,25 +888,25 @@ nonisolated extension AccuracyReport {
         func mm(_ x: Double) -> String { String(format: "%.2f mm", x) }
         var parts: [String] = []
         let views = overlays.map { "\($0.view.title.lowercased()) \(pct($0.iou))" }.joined(separator: ", ")
-        parts.append("Silhouette overlap (IoU): \(views); mean \(pct(overallIoU)).")
+        parts.append(L("Silhouette overlap (IoU): \(views); mean \(pct(overallIoU))."))
         if let worst = overlays.max(by: { $0.boundaryP95MM < $1.boundaryP95MM }) {
-            parts.append("Outlines sit \(mm(overlays.map(\.boundaryMeanMM).reduce(0, +) / Double(max(overlays.count, 1)))) "
-                         + "apart on average, 95% within \(mm(worst.boundaryP95MM)) (\(worst.view.title.lowercased()) view is the widest).")
+            parts.append(L("Outlines sit \(mm(overlays.map(\.boundaryMeanMM).reduce(0, +) / Double(max(overlays.count, 1)))) "
+                         + "apart on average, 95% within \(mm(worst.boundaryP95MM)) (\(worst.view.title.lowercased()) view is the widest)."))
         }
         let r = referenceToModel
-        parts.append("Reference surface to model: mean \(mm(r.meanMM)), 95% within \(mm(r.p95MM)), max \(mm(r.maxMM)); "
+        parts.append(L("Reference surface to model: mean \(mm(r.meanMM)), 95% within \(mm(r.p95MM)), max \(mm(r.maxMM)); "
                      + "\(pct(r.withinTolerance)) of \(r.samples) points within \(mm(options.toleranceMM)); "
-                     + "bias \(String(format: "%+.2f mm", r.meanSignedMM)) "
-                     + (r.meanSignedMM > 0 ? "(the model is slightly undersized)." : "(the model is slightly oversized)."))
+                     + "bias \(String(format: "%+.2f mm", r.meanSignedMM)) ")
+                     + (r.meanSignedMM > 0 ? L("(the model is slightly undersized).") : L("(the model is slightly oversized).")))
         let m = modelToReference
-        parts.append("Model surface to reference: mean \(mm(m.meanMM)), 95% within \(mm(m.p95MM)), max \(mm(m.maxMM)).")
+        parts.append(L("Model surface to reference: mean \(mm(m.meanMM)), 95% within \(mm(m.p95MM)), max \(mm(m.maxMM))."))
         let d = extentDeltaMM
-        parts.append("Size (model − reference): \(String(format: "%+.1f × %+.1f × %+.1f mm", d.x, d.y, d.z)) "
-                     + "(W × H × D).")
+        parts.append(L("Size (model − reference): \(String(format: "%+.1f × %+.1f × %+.1f mm", d.x, d.y, d.z)) "
+                     + "(W × H × D)."))
         if referenceWatertight && modelWatertight {
-            parts.append("Volume: model is \(pct(referenceVolumeMM3 > 0 ? modelVolumeMM3 / referenceVolumeMM3 : 0)) of the reference.")
+            parts.append(L("Volume: model is \(pct(referenceVolumeMM3 > 0 ? modelVolumeMM3 / referenceVolumeMM3 : 0)) of the reference."))
         } else if !referenceWatertight {
-            parts.append("The reference mesh is open (a scan with holes), so its volume is not compared.")
+            parts.append(L("The reference mesh is open (a scan with holes), so its volume is not compared."))
         }
         return parts.joined(separator: " ")
     }

@@ -21,8 +21,8 @@ nonisolated enum DrawingSheetSize: String, CaseIterable, Codable, Sendable {
         switch self {
         case .a4: "A4"
         case .a3: "A3"
-        case .letter: "Letter"
-        case .tabloid: "Tabloid"
+        case .letter: L("Letter")
+        case .tabloid: L("Tabloid")
         }
     }
 
@@ -43,7 +43,7 @@ nonisolated enum DrawingStandard: String, CaseIterable, Codable, Sendable {
     /// First-angle projection (Europe and most of the world).
     case iso
 
-    var title: String { self == .ansi ? "ANSI (third angle)" : "ISO (first angle)" }
+    var title: String { self == .ansi ? L("ANSI (third angle)") : L("ISO (first angle)") }
 }
 
 /// The title block in the sheet's bottom-right corner.
@@ -57,9 +57,9 @@ nonisolated enum DrawingTitleBlock: String, CaseIterable, Codable, Sendable {
 
     var title: String {
         switch self {
-        case .simple: "Simple"
-        case .detailed: "Detailed"
-        case .none: "None"
+        case .simple: L("Simple")
+        case .detailed: L("Detailed")
+        case .none: L("None")
         }
     }
 
@@ -79,24 +79,24 @@ nonisolated enum DrawingTitleBlock: String, CaseIterable, Codable, Sendable {
 
         var title: String {
             switch self {
-            case .company: "Company"
-            case .partNumber: "Part Number"
-            case .revision: "Revision"
-            case .material: "Material"
-            case .drawnBy: "Drawn By"
-            case .checkedBy: "Checked By"
+            case .company: L("Company")
+            case .partNumber: L("Part Number")
+            case .revision: L("Revision")
+            case .material: L("Material", context: "title block field")
+            case .drawnBy: L("Drawn By")
+            case .checkedBy: L("Checked By")
             }
         }
 
         /// As the block heads its cell.
         var label: String {
             switch self {
-            case .company: "COMPANY"
-            case .partNumber: "PART NO."
-            case .revision: "REV"
-            case .material: "MATERIAL"
-            case .drawnBy: "DRAWN BY"
-            case .checkedBy: "CHECKED BY"
+            case .company: L("COMPANY")
+            case .partNumber: L("PART NO.")
+            case .revision: L("REV")
+            case .material: L("MATERIAL")
+            case .drawnBy: L("DRAWN BY")
+            case .checkedBy: L("CHECKED BY")
             }
         }
     }
@@ -215,7 +215,7 @@ nonisolated struct DrawingTitleTemplate: Codable, Equatable, Sendable {
 }
 
 nonisolated struct DrawingOptions: Equatable, Codable, Sendable {
-    var title = "Drawing"
+    var title = L("Drawing")
     var sheet: DrawingSheetSize = .a4
     var standard: DrawingStandard = .iso
     var includeIsometric = true
@@ -235,7 +235,7 @@ nonisolated struct DrawingOptions: Equatable, Codable, Sendable {
     /// A logo by the title (Simple) or the company name (Detailed).
     var titleLogo: DrawingTitleLogo?
 
-    init(title: String = "Drawing") { self.title = title }
+    init(title: String = L("Drawing")) { self.title = title }
 
     /// Custom fields per row, and the 11 mm rows they take.
     static let customFieldsPerRow = 4
@@ -452,6 +452,19 @@ nonisolated enum DrawingSheet {
         formatFixed: (Double, Int) -> String = DrawingAnnotationKit.fixedNumber,
         date: String = "", cache: DrawingViewCache = DrawingViewCache()
     ) -> DrawingLayout {
+        // What is drawn on the sheet is written in English: the PDF's font is
+        // Latin only, so a translated caption would come out as "?".
+        Localization.inEnglish {
+            layoutSheet(bodies: bodies, drawing: whole, sheet: sheetIndex, formatLength: formatLength,
+                        formatFixed: formatFixed, date: date, cache: cache)
+        }
+    }
+
+    private static func layoutSheet(
+        bodies: [DrawingBodyInput], drawing whole: SavedDrawing, sheet sheetIndex: Int,
+        formatLength: (Double) -> String, formatFixed: (Double, Int) -> String,
+        date: String, cache: DrawingViewCache
+    ) -> DrawingLayout {
         let drawing = whole.onSheet(sheetIndex)
         let options = drawing.options
         let sheetLabel = whole.sheetCount > 1
@@ -496,7 +509,7 @@ nonisolated enum DrawingSheet {
             let view = cache.view(cutKey) { DrawingViewKit.section(bodies, cut: cut) }
             guard !view.isEmpty else { continue }
             extras.append(ExtraView(key: viewKey(section: section.id),
-                                    label: "SECTION \(section.label)-\(section.label)", view: view,
+                                    label: L("SECTION \(section.label)-\(section.label)"), view: view,
                                     magnification: 1, isSection: true, showHidden: false))
         }
         var circles: [(detail: DrawingDetailView, center: SIMD2<Double>, radius: Double)] = []
@@ -506,7 +519,7 @@ nonisolated enum DrawingSheet {
             let circle = DrawingViewKit.detailCircle(detail, baseView: base)
             circles.append((detail, circle.center, circle.radius))
             let magnification = Swift.max(1, detail.magnification)
-            extras.append(ExtraView(key: viewKey(detail: detail.id), label: "DETAIL \(detail.label)",
+            extras.append(ExtraView(key: viewKey(detail: detail.id), label: L("DETAIL \(detail.label)"),
                                     view: DrawingViewKit.detail(detail, baseView: base),
                                     magnification: magnification, isSection: false,
                                     showHidden: options.showHiddenLines && detail.base != .isometric,

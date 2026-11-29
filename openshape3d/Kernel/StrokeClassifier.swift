@@ -22,9 +22,9 @@ nonisolated enum LineType: String, Codable, Sendable, CaseIterable {
 
     var label: String {
         switch self {
-        case .automatic: "Automatic"
-        case .line: "Line"
-        case .arc: "Arc"
+        case .automatic: L("Automatic")
+        case .line: L("Line")
+        case .arc: L("Arc")
         }
     }
 }

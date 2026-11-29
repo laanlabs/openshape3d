@@ -30,7 +30,7 @@ import simd
 nonisolated enum ExchangeFormat: String, Sendable {
     case step, iges
 
-    var title: String { self == .step ? "STEP" : "IGES" }
+    var title: String { self == .step ? L("STEP") : L("IGES") }
     var fileExtension: String { self == .step ? "step" : "igs" }
 }
 
@@ -50,17 +50,26 @@ nonisolated struct STEPReadSummary: Sendable, Equatable {
     var notice: String {
         var notes: [String] = []
         if sewnSolids > 0 {
-            notes.append("Stitched \(freeFaces) loose face\(freeFaces == 1 ? "" : "s") into "
-                         + "\(sewnSolids) solid\(sewnSolids == 1 ? "" : "s") the file had not declared.")
+            notes.append(sewnSolids == 1
+                ? LCount(freeFaces,
+                         one: "Stitched \(freeFaces) loose face into 1 solid the file had not declared.",
+                         other: "Stitched \(freeFaces) loose faces into 1 solid the file had not declared.")
+                : LCount(freeFaces,
+                         one: "Stitched \(freeFaces) loose face into \(sewnSolids) solids the file had not declared.",
+                         other: "Stitched \(freeFaces) loose faces into \(sewnSolids) solids the file had not declared."))
         }
         if openShells > 0 {
-            notes.append("\(openShells) open surface\(openShells == 1 ? "" : "s") imported as "
-                         + "\(openShells == 1 ? "a sheet" : "sheets"), not \(openShells == 1 ? "a solid" : "solids") — "
-                         + "booleans and STEP export need closed solids.")
+            notes.append(LCount(
+                openShells,
+                one: "\(openShells) open surface imported as a sheet, not a solid — "
+                    + "booleans and STEP export need closed solids.",
+                other: "\(openShells) open surfaces imported as sheets, not solids — "
+                    + "booleans and STEP export need closed solids."))
         }
         if dropped > 0 {
-            notes.append("\(dropped) shape\(dropped == 1 ? "" : "s") could not be healed and "
-                         + "\(dropped == 1 ? "was" : "were") left out.")
+            notes.append(LCount(dropped,
+                                one: "\(dropped) shape could not be healed and was left out.",
+                                other: "\(dropped) shapes could not be healed and were left out."))
         }
         return notes.joined(separator: " ")
     }

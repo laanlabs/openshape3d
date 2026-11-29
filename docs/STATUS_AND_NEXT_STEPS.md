@@ -2,7 +2,7 @@
 
 > **Current unfinished-work register:** [Sketch parity open status](SKETCH_PARITY_OPEN_STATUS.md). Maintained at every meaningful checkpoint; older mission logs below are historical.
 
-Last updated: 2026-11-29 (THE THREE OPEN ISSUES — newest mission log: STEP writes faces painted on their own and reads names and colours back, #133 (`STEPPart`, `STEPKit.paintedFaces`; gotchas 67 and 68); an arrow drag no longer rebuilds the tool palette and the bottom bar on every step, #139 (`EditorViewModel.ToolOutline`; gotcha 66); build 1.5 (7). Before that: 2026-11-26 (IN-HOUSE REBUILD, SECOND BATCH — newest mission log: sheets on the Mac close from Done and Cancel, #117 (`dismissibleSheet`; gotchas 64 and 65); Blender 5 `.blend` files, zstd-compressed ones (`ZstdDecoder`, written here) and Principled BSDF materials import; OBJ export writes its `.mtl`, STEP carries body names and colours, both OBJ importers ear-clip concave faces; extruding a large closed spline no longer freezes (`SignatureNaming.capPair`); a refused command says why and `/v1/commands` marks what can run (`CommandAvailability`); an input-latency recorder (`Diagnostics/`, `/v1/latency`). Version 1.5 (build 6). Earlier the same day: the assistant panel takes an API key for Claude, OpenAI or Gemini, and offers the no-key MCP route to Claude Desktop / ChatGPT from the same panel: `AssistantProvider`, `OpenAIWire`, `GeminiWire` — newest mission log; none of it run against a real API yet. Same day: outside pull requests reverted and their fixes REBUILT IN-HOUSE, first batch: two-tap circle/ellipse/polygon #142, coplanar z-fighting #141, the gesture double-draw #139, 3MF import #137, names and materials in GLB/3MF/USDZ plus a direct USDZ writer and `item.rename` #133, OBJ as welded polygons — its own mission log, which also lists what is NOT rebuilt yet. Also the BUILT-IN ASSISTANT, #119: a panel beside the viewport where a person types and Claude builds in the open design on their own API key, on iPad, iPhone, Mac and the web; a notice before a key is saved; `Assistant/`, `UI/AssistantPanelView.swift`, `docs/BUILT_IN_ASSISTANT.md`; tool calls share one path with outside assistants through `AgentLocalCall`, and the bridge's device-only routes moved to `AgentBridgeDevice.swift` so the web engine compiles the rest unchanged; Mac sandbox may now make outgoing connections (#118); bundled modelling guide regenerated (#140) — newest mission log. Before that, 2026-10-27: scan-to-CAD: SECTIONS — every band's 36 sector medians fitted as an off-axis ellipse (`profile["sections"]`, `profile["roundness"]`), and a body one revolved profile cannot carry built as two-section `feature.loft`s through those ellipses, its cavity lofted into its own body and subtracted once; in the app the barrel 96.5 → 98.0 % (scan→model 7.14 → 2.98 mm) and the pail 95.9 → 97.1 %, the eight round parts unchanged to the digit; build/take limits an hour; 95 tests — newest mission log. Before that, 2026-10-26, later: PASSAGES — a branch's bore that the union filled where the parent is solid is read over the whole scan (`passage_depth` / `passage_record`, to its floor, capped a wall before the parent's far skin; record `bores[j].passage` {depthMM, rMM, floor, capped, seenMM, intoParentMM}) and cut AFTER every union by the build, the film, the reel and the preview (`passage_sections` / `cut_passage`); the valve's largest missing patch 1 015 → 550 mm², scan→model 1.13 → 1.00 mm, the nine other parts unchanged; films and reels re-taken; 78 tests — newest mission log. Earlier the same day: open pipe ends are BORED (`detect_bores` on the main body and every secondary body, folded into the revolve loop by `body_section`; a container's cavity and a collar with a nut in it are not bores), hex/octagon/square NUTS on any axis are built as prisms (`find_nuts` / `nut_sections`), a flat bar that bends is one SWEEP of a designed section along two or three legs (`corner_spine` / `bar_along`, a lever), the CO₂ horn is refitted on its own points and cut hollow; valve scan→model 1.99 → 1.13 mm with its four bores, CO₂ extinguisher 95 → 96 %, the other eight unchanged; films and reels re-taken; 70 tests — newest mission log bullet. Before that, 2026-10-25: the model is painted the scan's own colour (`scanColor` from the texture; spec `"color": "scan"`), the inspection gates on the LARGEST unexplained patch and rings it on the review sheet (`largest_missing_patch` / `largest_excess_patch`), and `fit_features.py` fits designed parts instead of blobs — stadium / rectangle / hexagon / circle outlines, one tube per piece with its horn as a cone, hoops, and part names (hose, horn, lever, nut, lug…) in the captions; a wheel's rim dish no longer reads as an open container (the dish test runs before the open end); CO₂ extinguisher 92 → 95 %, bucket 77 → 96 %, films and reels re-taken. Before that, 2026-10-24: every axis of revolution: `fit_axes.py` finds a scan's axes from its normals and the tracer builds each body on its own axis — the valve goes from 65 % to 95 %, the hydrant's nozzles to 1 mm, the wheel's stand as bars, no more spikes to the apex, a hand-wheel's openings cut; `preview_model.py` rebuilds the model offline; all ten films and both reels re-taken — newest mission log bullet under 2026-10-20. Before that, 2026-10-22, the fidelity pass: the scan trace reads the surface finely, containers get a subtracted cavity, dished parts a traced half-section, and `fit_features.py` / `build_features.py` add the handles, hoses, levers and chains a revolve cannot make — can and bollard PASS, the rest 88–97 % except the out-of-round pail and drum and the two-axis valve; the film and the reel revolve the build's own half-section — all ten corpus films and both reels re-taken on the rebuilt models; scan-to-CAD builds are now inspected both ways with depth maps and a review sheet — `inspect_fit.py`, gating the films and the reel; arcs and hollow revolves in the scan pipeline; a C-clamp rebuilt from recipes to 0.05 mm — the newest mission log bullet under 2026-10-20; a corpus of ten Sketchfab scans built over MCP, graded and filmed; CAD import over MCP: STEP and IGES sew loose faces into solids and sheet bodies, exact bounds, DXF units and ellipses, an open-mesh notice, and agents import STEP / IGES / DXF / FCStd; an OCCT oracle, a live MCP runner and offline XCTests behind it; test pack 36 / 36, FreeCAD IDF + NIST corpus 32 / 32, IGES twins 4 / 4 — newest mission log. Also today: Deviation Preview — the Accuracy Report's colours on the part; the scan's profile straightened; `item.select`) — **Accuracy Report** (one body measured against
+Last updated: 2026-11-29 (LOCALIZATION — newest mission log: the app, the web app and the website in German, Spanish, French, Japanese, Korean and Simplified Chinese; plain-`String` text goes through `L("...")` (`Model/Localization.swift`, `Localizable.xcstrings`, `scripts/l10n/`, `docs/LOCALIZATION.md`; gotchas 69 to 71); not in a store build yet. Earlier the same day: THE THREE OPEN ISSUES — its own mission log: STEP writes faces painted on their own and reads names and colours back, #133 (`STEPPart`, `STEPKit.paintedFaces`; gotchas 67 and 68); an arrow drag no longer rebuilds the tool palette and the bottom bar on every step, #139 (`EditorViewModel.ToolOutline`; gotcha 66); build 1.5 (7). Before that: 2026-11-26 (IN-HOUSE REBUILD, SECOND BATCH — newest mission log: sheets on the Mac close from Done and Cancel, #117 (`dismissibleSheet`; gotchas 64 and 65); Blender 5 `.blend` files, zstd-compressed ones (`ZstdDecoder`, written here) and Principled BSDF materials import; OBJ export writes its `.mtl`, STEP carries body names and colours, both OBJ importers ear-clip concave faces; extruding a large closed spline no longer freezes (`SignatureNaming.capPair`); a refused command says why and `/v1/commands` marks what can run (`CommandAvailability`); an input-latency recorder (`Diagnostics/`, `/v1/latency`). Version 1.5 (build 6). Earlier the same day: the assistant panel takes an API key for Claude, OpenAI or Gemini, and offers the no-key MCP route to Claude Desktop / ChatGPT from the same panel: `AssistantProvider`, `OpenAIWire`, `GeminiWire` — newest mission log; none of it run against a real API yet. Same day: outside pull requests reverted and their fixes REBUILT IN-HOUSE, first batch: two-tap circle/ellipse/polygon #142, coplanar z-fighting #141, the gesture double-draw #139, 3MF import #137, names and materials in GLB/3MF/USDZ plus a direct USDZ writer and `item.rename` #133, OBJ as welded polygons — its own mission log, which also lists what is NOT rebuilt yet. Also the BUILT-IN ASSISTANT, #119: a panel beside the viewport where a person types and Claude builds in the open design on their own API key, on iPad, iPhone, Mac and the web; a notice before a key is saved; `Assistant/`, `UI/AssistantPanelView.swift`, `docs/BUILT_IN_ASSISTANT.md`; tool calls share one path with outside assistants through `AgentLocalCall`, and the bridge's device-only routes moved to `AgentBridgeDevice.swift` so the web engine compiles the rest unchanged; Mac sandbox may now make outgoing connections (#118); bundled modelling guide regenerated (#140) — newest mission log. Before that, 2026-10-27: scan-to-CAD: SECTIONS — every band's 36 sector medians fitted as an off-axis ellipse (`profile["sections"]`, `profile["roundness"]`), and a body one revolved profile cannot carry built as two-section `feature.loft`s through those ellipses, its cavity lofted into its own body and subtracted once; in the app the barrel 96.5 → 98.0 % (scan→model 7.14 → 2.98 mm) and the pail 95.9 → 97.1 %, the eight round parts unchanged to the digit; build/take limits an hour; 95 tests — newest mission log. Before that, 2026-10-26, later: PASSAGES — a branch's bore that the union filled where the parent is solid is read over the whole scan (`passage_depth` / `passage_record`, to its floor, capped a wall before the parent's far skin; record `bores[j].passage` {depthMM, rMM, floor, capped, seenMM, intoParentMM}) and cut AFTER every union by the build, the film, the reel and the preview (`passage_sections` / `cut_passage`); the valve's largest missing patch 1 015 → 550 mm², scan→model 1.13 → 1.00 mm, the nine other parts unchanged; films and reels re-taken; 78 tests — newest mission log. Earlier the same day: open pipe ends are BORED (`detect_bores` on the main body and every secondary body, folded into the revolve loop by `body_section`; a container's cavity and a collar with a nut in it are not bores), hex/octagon/square NUTS on any axis are built as prisms (`find_nuts` / `nut_sections`), a flat bar that bends is one SWEEP of a designed section along two or three legs (`corner_spine` / `bar_along`, a lever), the CO₂ horn is refitted on its own points and cut hollow; valve scan→model 1.99 → 1.13 mm with its four bores, CO₂ extinguisher 95 → 96 %, the other eight unchanged; films and reels re-taken; 70 tests — newest mission log bullet. Before that, 2026-10-25: the model is painted the scan's own colour (`scanColor` from the texture; spec `"color": "scan"`), the inspection gates on the LARGEST unexplained patch and rings it on the review sheet (`largest_missing_patch` / `largest_excess_patch`), and `fit_features.py` fits designed parts instead of blobs — stadium / rectangle / hexagon / circle outlines, one tube per piece with its horn as a cone, hoops, and part names (hose, horn, lever, nut, lug…) in the captions; a wheel's rim dish no longer reads as an open container (the dish test runs before the open end); CO₂ extinguisher 92 → 95 %, bucket 77 → 96 %, films and reels re-taken. Before that, 2026-10-24: every axis of revolution: `fit_axes.py` finds a scan's axes from its normals and the tracer builds each body on its own axis — the valve goes from 65 % to 95 %, the hydrant's nozzles to 1 mm, the wheel's stand as bars, no more spikes to the apex, a hand-wheel's openings cut; `preview_model.py` rebuilds the model offline; all ten films and both reels re-taken — newest mission log bullet under 2026-10-20. Before that, 2026-10-22, the fidelity pass: the scan trace reads the surface finely, containers get a subtracted cavity, dished parts a traced half-section, and `fit_features.py` / `build_features.py` add the handles, hoses, levers and chains a revolve cannot make — can and bollard PASS, the rest 88–97 % except the out-of-round pail and drum and the two-axis valve; the film and the reel revolve the build's own half-section — all ten corpus films and both reels re-taken on the rebuilt models; scan-to-CAD builds are now inspected both ways with depth maps and a review sheet — `inspect_fit.py`, gating the films and the reel; arcs and hollow revolves in the scan pipeline; a C-clamp rebuilt from recipes to 0.05 mm — the newest mission log bullet under 2026-10-20; a corpus of ten Sketchfab scans built over MCP, graded and filmed; CAD import over MCP: STEP and IGES sew loose faces into solids and sheet bodies, exact bounds, DXF units and ellipses, an open-mesh notice, and agents import STEP / IGES / DXF / FCStd; an OCCT oracle, a live MCP runner and offline XCTests behind it; test pack 36 / 36, FreeCAD IDF + NIST corpus 32 / 32, IGES twins 4 / 4 — newest mission log. Also today: Deviation Preview — the Accuracy Report's colours on the part; the scan's profile straightened; `item.select`) — **Accuracy Report** (one body measured against
 another: orthographic silhouette overlays per view, outline and surface
 deviation both ways; `Kernel/AccuracyKit.swift`, Views ▸ Accuracy Report…,
 `/v1/accuracy` + `/v1/accuracy/image`, MCP ops `accuracy` /
@@ -74,6 +74,76 @@ passes alone.
   every B-rep body's bounds with `BRepBndLib::AddOptimal` on exact geometry
   on every call, which a dense STEP import could make slow — cache on the
   body's mesh revision if an agent loop ever feels it.
+
+## Mission log — 2026-11-29, localization: six languages in the app, the web app and the website
+
+Asked for: "localize the apps and websites into Chinese, German, French,
+Korean, and Japanese. And Spanish." Chinese is Simplified (`zh-Hans`).
+How to add or change text from now on is in `docs/LOCALIZATION.md`; this is
+what was done and what was found.
+
+**What changed**
+
+- **`Model/Localization.swift`**: `L("...")` for any text built as a plain
+  `String`, `LCount` for one-or-many, `LFormat` for `printf` formats with
+  words, `LMark` / `LKey` for names whose English is an identity (material
+  and environment presets, enum raw values), `L(_:context:)` for an English
+  word with two meanings. The English sentence is the key and interpolated
+  values are kept apart from it, so English output is byte for byte what it
+  was: the 2,143 existing unit tests passed unchanged.
+- **About 1,440 literals wrapped** in 75 files by `scripts/l10n/wrap.py`,
+  from an audit of all 7,865 string literals (`classify.py`, `rules.py`):
+  766 were already translated by SwiftUI, 5,700 are identifiers, formats and
+  protocol text. Thirty sentences that built a plural with an "s" were
+  rewritten as two sentences.
+- **`Localizable.xcstrings`**: 1,461 keys in six languages.
+  `scripts/l10n/catalog.py` keeps it in step with the source (`sync`), hands
+  out and takes back translations (`missing`, `merge`) and verifies it
+  (`check`).
+- **Project**: the six languages in `knownRegions`;
+  `STRING_CATALOG_GENERATE_SYMBOLS = NO` (see gotcha 69).
+- **Tests**: `LocalizationTests` (17): English identical to the plain
+  literal, placeholder filling, the catalog carrying every name shown through
+  `LKey`, every language answering for a sample.
+- **Web app (openshape-cloud)**: the same `L()` runs in the engine with a
+  table the page sends first (`"strings"`); the web bars and sheets (653
+  literals) and the page's own components (390 `t()` calls) are translatable;
+  Settings has a Language menu. **Website (openshape3d-www)**: `/de`, `/es`,
+  `/fr`, `/ja`, `/ko`, `/zh` with `hreflang`, translated UI text and the 17
+  articles.
+
+**Translation**: machine translation by one translator agent per language,
+each working from a glossary it wrote first from the terms of established CAD
+software and Apple's own interface wording. Nobody who speaks these languages
+natively has reviewed it. The glossaries are in `scripts/l10n/glossaries/`;
+give them to whoever translates new text so the terms stay the same.
+
+**Decisions worth knowing**
+
+- Text drawn ONTO a drawing sheet (title-block labels, view captions, sheet
+  size names) stays English in every language: `DrawingExport` writes PDF
+  with a Type 1 Helvetica in WinAnsi, and anything outside it becomes "?".
+  `DrawingSheet.layout` runs inside `Localization.inEnglish { }`.
+- Stored names stay English: material and environment presets (documents and
+  assistants refer to them by name), sample designs and the Demos folder
+  (found by name), enum raw values. They are shown through `LKey`.
+- The assistant protocol (`Agent/`, tool results, prompts) is not
+  translated; what a person reads in the assistant panel is.
+- A name put mid-sentence is lower-cased except in German
+  (`Localization.midSentence`).
+
+**Not done**
+
+- Numbers still use a decimal point everywhere, and lengths are typed with
+  one. A German or French user sees `12.5 mm`.
+- Not looked at by a native speaker; not checked screen by screen for
+  truncated labels. German and Japanese were opened on the simulator
+  (palette, toolbar, gallery title).
+- UI tests were not run in another language; they find controls by English
+  labels in places and are expected to need work before they could.
+- The App Store listing (description, keywords, screenshots) is English only.
+- Not in a store build: 1.5 (7) was already in review when this was written.
+- Traditional Chinese is not included.
 
 ## Mission log — 2026-11-29, the three open issues (#133, #139, #117)
 
@@ -5767,6 +5837,26 @@ first differing frame is the one you want.
     the body's own mesh, not on a mesh of the placed solid
     (`STEPKit.paintedFaces` does). A body modelled at an angle in its own
     space could still hit this in face picking; not looked into.
+
+69. **String catalog symbols** (2026-11-29). With
+    `STRING_CATALOG_GENERATE_SYMBOLS = YES` Xcode makes a Swift symbol for
+    every catalog key marked `manual`, and the build fails on keys that
+    differ only in case, spacing or punctuation ("Angle" / "Angle ",
+    "Detail %@" / "DETAIL %@"). The `L()` keys are all manual, so the
+    setting is `NO`.
+70. **A literal next to a `String` stops being translated** (2026-11-29).
+    `Text(flag ? "A" : "B")` is translated by SwiftUI; the moment one branch
+    is a `String` (`L(...)`, a variable, a `+`), the whole expression is a
+    `String` and the other literal is shown as written, with no warning.
+    After touching such an expression run
+    `scripts/l10n/classify.py <objects> --only wrap` and `--only review`.
+71. **What a translation cannot reach** (2026-11-29). A drawing's PDF has a
+    Latin-only font (drawn text is produced inside
+    `Localization.inEnglish`); a stored English name must be shown through
+    `LKey`, not replaced; `static let` text is built once, so the web app
+    reloads the page to change language; and a multi-line `"""` literal's
+    key is the text with its indentation and line continuations removed,
+    which `catalog.py` reproduces (`swift_strings.Literal.key`).
 
 ## 4. Next missions (prioritized)
 

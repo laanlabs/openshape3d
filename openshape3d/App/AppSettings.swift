@@ -128,20 +128,20 @@ nonisolated enum NavigationPreset: String, CaseIterable, Codable, Sendable {
 
     var title: String {
         switch self {
-        case .shapr3d: return "OpenShape3D"
-        case .solidworks: return "SOLIDWORKS"
-        case .fusion: return "Fusion"
-        case .onshape: return "Onshape"
+        case .shapr3d: return L("OpenShape3D")
+        case .solidworks: return L("SOLIDWORKS")
+        case .fusion: return L("Fusion")
+        case .onshape: return L("Onshape")
         }
     }
 
     /// One line for the settings footer.
     var summary: String {
         switch self {
-        case .shapr3d: return "Right or middle drag pans."
-        case .solidworks: return "Middle drag orbits; Control + middle drag pans."
-        case .fusion: return "Middle drag pans; Shift + middle drag orbits."
-        case .onshape: return "Right drag orbits; middle drag or Control + right drag pans."
+        case .shapr3d: return L("Right or middle drag pans.")
+        case .solidworks: return L("Middle drag orbits; Control + middle drag pans.")
+        case .fusion: return L("Middle drag pans; Shift + middle drag orbits.")
+        case .onshape: return L("Right drag orbits; middle drag or Control + right drag pans.")
         }
     }
 
@@ -166,10 +166,10 @@ nonisolated enum TessellationQuality: String, CaseIterable, Codable, Sendable {
 
     var title: String {
         switch self {
-        case .low: return "Low"
-        case .medium: return "Medium"
-        case .high: return "High (Default)"
-        case .veryHigh: return "Very High"
+        case .low: return L("Low")
+        case .medium: return L("Medium")
+        case .high: return L("High (Default)")
+        case .veryHigh: return L("Very High")
         }
     }
 
@@ -195,7 +195,7 @@ nonisolated enum TessellationQuality: String, CaseIterable, Codable, Sendable {
 nonisolated enum FootInchFormat: String, CaseIterable, Codable, Sendable {
     case decimal, architectural
     var title: String {
-        self == .architectural ? "Architectural (e.g. 1' - 4 1/2\")" : "Decimal (e.g. 1.375')"
+        self == .architectural ? L("Architectural (e.g. 1' - 4 1/2\")") : L("Decimal (e.g. 1.375')")
     }
 }
 
@@ -203,7 +203,7 @@ nonisolated enum FootInchFormat: String, CaseIterable, Codable, Sendable {
 nonisolated enum DegreeFormat: String, CaseIterable, Codable, Sendable {
     case decimal, fractional
     var title: String {
-        self == .fractional ? "Fractional (e.g. 27°15')" : "Decimal (e.g. 27.25°)"
+        self == .fractional ? L("Fractional (e.g. 27°15')") : L("Decimal (e.g. 27.25°)")
     }
 
     func string(_ degrees: Double) -> String {
@@ -243,7 +243,7 @@ extension DisplayUnit {
 nonisolated enum CircularAnnotations: String, CaseIterable, Codable, Sendable {
     case radiusAndDiameter, alwaysRadius
     var title: String {
-        self == .alwaysRadius ? "Always Radius" : "Radius and Diameter"
+        self == .alwaysRadius ? L("Always Radius") : L("Radius and Diameter")
     }
 }
 
@@ -255,8 +255,8 @@ nonisolated enum AnchoredSketchEntity: String, CaseIterable, Codable, Sendable {
 
     var title: String {
         switch self {
-        case .firstSelected: "First Selected"
-        case .lastSelected: "Last Selected"
+        case .firstSelected: L("First Selected")
+        case .lastSelected: L("Last Selected")
         }
     }
 }
@@ -271,8 +271,8 @@ nonisolated enum SelectionExtension: String, CaseIterable, Codable, Sendable {
 
     var title: String {
         switch self {
-        case .shiftClick: "Shift-Click Adds"
-        case .click: "Click Adds"
+        case .shiftClick: L("Shift-Click Adds")
+        case .click: L("Click Adds")
         }
     }
 
@@ -286,9 +286,9 @@ nonisolated enum StartWith: String, CaseIterable, Codable, Sendable {
 
     var title: String {
         switch self {
-        case .gallery: "Designs Gallery"
-        case .lastDesign: "Last Opened Design"
-        case .newDesign: "New Design"
+        case .gallery: L("Designs Gallery")
+        case .lastDesign: L("Last Opened Design")
+        case .newDesign: L("New Design")
         }
     }
 

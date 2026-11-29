@@ -5,9 +5,9 @@ nonisolated enum RectangleType: String, CaseIterable, Sendable {
     case diagonal, center, threePoint
     var title: String {
         switch self {
-        case .diagonal: "Diagonal"
-        case .center: "Center"
-        case .threePoint: "Three-Point"
+        case .diagonal: L("Diagonal")
+        case .center: L("Center")
+        case .threePoint: L("Three-Point")
         }
     }
 }

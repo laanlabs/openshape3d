@@ -25,7 +25,7 @@ nonisolated struct Symbol: Identifiable, Codable, Equatable, Sendable {
     /// Normalized about the group centroid (see `SymbolKit.capture`).
     var entities: [SketchEntity]
 
-    init(id: SymbolID = SymbolID(), name: String = "Symbol", entities: [SketchEntity]) {
+    init(id: SymbolID = SymbolID(), name: String = L("Symbol"), entities: [SketchEntity]) {
         self.id = id
         self.name = name
         self.entities = entities

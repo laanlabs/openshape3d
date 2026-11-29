@@ -391,7 +391,7 @@ nonisolated enum SketchOffsetType: String, CaseIterable, Codable, Sendable {
     /// on a wall of a closed profile offsets the whole loop.
     case chain
 
-    var title: String { self == .single ? "Single" : "Chain" }
+    var title: String { self == .single ? L("Single") : L("Chain") }
 }
 
 nonisolated extension SketchOffset {

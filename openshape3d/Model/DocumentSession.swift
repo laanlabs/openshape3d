@@ -240,7 +240,7 @@ final class DocumentSession {
             editedGraph.nodes[index].kind = edit.after
         }
         let leading: [DocumentCommand] = edit.map { [$0] } ?? []
-        performRebuild(editedGraph, leadingCommands: leading, title: "Edit Feature")
+        performRebuild(editedGraph, leadingCommands: leading, title: L("Edit Feature"))
     }
 
     /// Append feature nodes and rebuild in ONE undo step (the appends ride as
@@ -347,7 +347,7 @@ final class DocumentSession {
         guard document.features.nodes.contains(where: {
             $0.referencedSketchIDs.contains(sketchID)
         }) else { return }
-        performRebuild(document.features, leadingCommands: [], title: "Update Sketch")
+        performRebuild(document.features, leadingCommands: [], title: L("Update Sketch"))
     }
 
     /// Perform a sketch-mutating command AND the downstream feature rebuild as
@@ -646,7 +646,7 @@ final class DocumentSession {
             editedGraph.nodes[index].kind = newKind
         }
         if !editCommands.isEmpty {
-            performRebuild(editedGraph, leadingCommands: editCommands, title: "Variables")
+            performRebuild(editedGraph, leadingCommands: editCommands, title: L("Variables"))
         }
 
         // (c) Sketch dimension formulas -> one re-solve + rebuild step per sketch.
@@ -682,7 +682,7 @@ final class DocumentSession {
                         sketchID: sketch.id, before: before, after: after))
                 }
             }
-            perform(CompositeCommand(title: "Variables", commands: commands))
+            perform(CompositeCommand(title: L("Variables"), commands: commands))
             rebuildForSketchChange(sketch.id)
         }
     }
@@ -869,28 +869,28 @@ final class DocumentSession {
         OpenTiming.mark("\(loaded.features.nodes.count) features decoded, load done")
         #endif
         if storeIsNewerThanApp {
-            loadWarning = """
+            loadWarning = L("""
             This project was saved by a newer version of the app. It opens \
             read-only here — changes will not be saved. Update the app to \
             edit it.
-            """
+            """)
         } else {
             // Both conditions can hold at once — report each, rather than
             // letting the row message hide which shapes lost detail.
             var parts: [String] = []
             if unreadableRows.rowCount > 0 {
-                parts.append("""
+                parts.append(L("""
                 \(unreadableRows.rowCount) item(s) in this project couldn't be \
                 read by this version of the app. They stay safely stored and \
                 are hidden from the editor; nothing has been deleted.
-                """)
+                """))
             }
             if unreadableRows.partialBodyCount > 0 {
-                parts.append("""
+                parts.append(L("""
                 \(unreadableRows.partialBodyCount) shape(s) opened without some \
                 detail this version couldn't read. The stored data is kept \
                 untouched, so nothing is lost.
-                """)
+                """))
             }
             loadWarning = parts.isEmpty ? nil : parts.joined(separator: "\n\n")
         }

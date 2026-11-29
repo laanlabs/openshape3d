@@ -120,8 +120,8 @@ nonisolated enum AccuracyOverlayRenderer {
         cg.strokePath()
 
         // Header: view, IoU, outline deviation; legend swatches.
-        let title = "\(overlay.view.title) view"
-        let numbers = String(format: "overlap %.1f%%   outline mean %.2f mm   95%% within %.2f mm",
+        let title = L("\(overlay.view.title) view")
+        let numbers = String(format: LFormat("overlap %.1f%%   outline mean %.2f mm   95%% within %.2f mm"),
                              overlay.iou * 100, overlay.boundaryMeanMM, overlay.boundaryP95MM)
         text(title, at: CGPoint(x: 18, y: 12), size: 17, bold: true, color: .black)
         text(numbers, at: CGPoint(x: 18, y: 34), size: 12, bold: false, color: .darkGray)
@@ -194,8 +194,8 @@ struct AccuracyReportSheet: View {
         NavigationStack {
             List {
                 Section {
-                    bodyPicker("Reference", selection: $referenceID, identifier: "AccuracyReferencePicker")
-                    bodyPicker("Model", selection: $modelID, identifier: "AccuracyModelPicker")
+                    bodyPicker(L("Reference"), selection: $referenceID, identifier: "AccuracyReferencePicker")
+                    bodyPicker(L("Model"), selection: $modelID, identifier: "AccuracyModelPicker")
                     Picker("Alignment", selection: $alignment) {
                         ForEach(AccuracyAlignment.allCases, id: \.self) { Text($0.title).tag($0) }
                     }
@@ -222,8 +222,8 @@ struct AccuracyReportSheet: View {
                 } header: {
                     Text("Bodies")
                 } footer: {
-                    Text("The reference is what the model should match — a scan or the original part. "
-                         + "Outlines are compared view by view; the surfaces point by point, both ways.")
+                    Text(L("The reference is what the model should match — a scan or the original part. "
+                         + "Outlines are compared view by view; the surfaces point by point, both ways."))
                 }
                 if let problem {
                     Section { Text(problem).foregroundStyle(.red) }
@@ -241,8 +241,8 @@ struct AccuracyReportSheet: View {
                         }
                         .accessibilityIdentifier("AccuracyShowDeviationButton")
                     } footer: {
-                        Text("The reference coloured by its distance to the model, on the part itself: "
-                             + "blue where the model is missing material, orange where it has too much, grey within tolerance.")
+                        Text(L("The reference coloured by its distance to the model, on the part itself: "
+                             + "blue where the model is missing material, orange where it has too much, grey within tolerance."))
                     }
                     results(report)
                 }
@@ -301,7 +301,7 @@ struct AccuracyReportSheet: View {
         Picker(title, selection: selection) {
             Text("Choose…").tag(BodyID?.none)
             ForEach(bodies) { body in
-                Text(body.name + (body.brep == nil ? "  (mesh)" : "")).tag(BodyID?.some(body.id))
+                Text(body.name + (body.brep == nil ? L("  (mesh)") : "")).tag(BodyID?.some(body.id))
             }
         }
         .accessibilityIdentifier(identifier)
@@ -341,7 +341,7 @@ struct AccuracyReportSheet: View {
                 if let result {
                     report = result
                 } else {
-                    problem = "These bodies have no geometry to compare."
+                    problem = L("These bodies have no geometry to compare.")
                 }
             }
         }
@@ -358,7 +358,7 @@ struct AccuracyReportSheet: View {
                     .listRowInsets(EdgeInsets())
                 LabeledContent("Overlap (IoU)", value: String(format: "%.1f%%", overlay.iou * 100))
                 LabeledContent("Outline deviation",
-                               value: String(format: "mean %.2f · 95%% %.2f · max %.2f mm",
+                               value: String(format: LFormat("mean %.2f · 95%% %.2f · max %.2f mm"),
                                              overlay.boundaryMeanMM, overlay.boundaryP95MM, overlay.boundaryMaxMM))
                 LabeledContent("Area reference / model",
                                value: String(format: "%.0f / %.0f mm²", overlay.referenceAreaMM2, overlay.modelAreaMM2))
@@ -366,7 +366,7 @@ struct AccuracyReportSheet: View {
                                value: String(format: "%.0f / %.0f mm²", overlay.missingAreaMM2, overlay.excessAreaMM2))
             } header: {
                 overlay.view == report.overlays.first?.view
-                    ? Text(String(format: "Overlap %.1f%% · %@ view", report.overallIoU * 100, overlay.view.title))
+                    ? Text(String(format: LFormat("Overlap %.1f%% · %@ view"), report.overallIoU * 100, overlay.view.title))
                     : Text("\(overlay.view.title) view")
             }
         }
@@ -375,8 +375,8 @@ struct AccuracyReportSheet: View {
                 .font(.callout)
                 .accessibilityIdentifier("AccuracySummary")
         }
-        deviationSection("Reference → model", report.referenceToModel, tolerance: report.options.toleranceMM)
-        deviationSection("Model → reference", report.modelToReference, tolerance: report.options.toleranceMM)
+        deviationSection(L("Reference → model"), report.referenceToModel, tolerance: report.options.toleranceMM)
+        deviationSection(L("Model → reference"), report.modelToReference, tolerance: report.options.toleranceMM)
         Section("Size and volume") {
             let r = report.referenceBounds.max - report.referenceBounds.min
             let m = report.modelBounds.max - report.modelBounds.min
@@ -386,10 +386,10 @@ struct AccuracyReportSheet: View {
             LabeledContent("Difference", value: String(format: "%+.1f × %+.1f × %+.1f mm", d.x, d.y, d.z))
             LabeledContent("Volume reference",
                            value: report.referenceWatertight
-                               ? String(format: "%.0f mm³", report.referenceVolumeMM3) : "open mesh")
+                               ? String(format: "%.0f mm³", report.referenceVolumeMM3) : L("open mesh"))
             LabeledContent("Volume model",
                            value: report.modelWatertight
-                               ? String(format: "%.0f mm³", report.modelVolumeMM3) : "open mesh")
+                               ? String(format: "%.0f mm³", report.modelVolumeMM3) : L("open mesh"))
             if report.appliedTranslation != .zero {
                 let t = report.appliedTranslation
                 LabeledContent("Model moved by", value: String(format: "%.1f, %.1f, %.1f mm", t.x, t.y, t.z))
@@ -402,8 +402,8 @@ struct AccuracyReportSheet: View {
             LabeledContent("Mean / RMS", value: String(format: "%.2f / %.2f mm", stats.meanMM, stats.rmsMM))
             LabeledContent("Median / 95% / max",
                            value: String(format: "%.2f / %.2f / %.2f mm", stats.medianMM, stats.p95MM, stats.maxMM))
-            LabeledContent(String(format: "Within %.2f mm", tolerance),
-                           value: String(format: "%.1f%% of %d points", stats.withinTolerance * 100, stats.samples))
+            LabeledContent(String(format: LFormat("Within %.2f mm"), tolerance),
+                           value: String(format: LFormat("%.1f%% of %d points"), stats.withinTolerance * 100, stats.samples))
             LabeledContent("Bias", value: String(format: "%+.2f mm", stats.meanSignedMM))
             DeviationHistogramView(stats: stats, tolerance: tolerance)
                 .frame(height: 90)
@@ -420,7 +420,7 @@ struct AccuracyReportSheet: View {
             try png.write(to: url, options: .atomic)
             shareURL = url
         } catch {
-            problem = "The report image could not be written."
+            problem = L("The report image could not be written.")
         }
     }
 }
@@ -443,7 +443,7 @@ struct AccuracyOverlayView: View {
             context.stroke(model, with: .color(Color(red: ml.r, green: ml.g, blue: ml.b)), lineWidth: 2)
             let header = Text("\(overlay.view.title) view").font(.headline)
             context.draw(header, at: CGPoint(x: 18, y: 14), anchor: .leading)
-            let numbers = Text(String(format: "overlap %.1f%% · outline mean %.2f mm", overlay.iou * 100, overlay.boundaryMeanMM))
+            let numbers = Text(String(format: LFormat("overlap %.1f%% · outline mean %.2f mm"), overlay.iou * 100, overlay.boundaryMeanMM))
                 .font(.caption).foregroundStyle(.secondary)
             context.draw(numbers, at: CGPoint(x: 18, y: 34), anchor: .leading)
             // Scale bar.
@@ -506,8 +506,8 @@ struct AccuracyReportPage: View {
                     .overlay(RoundedRectangle(cornerRadius: 6).stroke(Color.secondary.opacity(0.3)))
             }
             HStack(alignment: .top, spacing: 24) {
-                deviationColumn("Reference → model", report.referenceToModel)
-                deviationColumn("Model → reference", report.modelToReference)
+                deviationColumn(L("Reference → model"), report.referenceToModel)
+                deviationColumn(L("Model → reference"), report.modelToReference)
             }
         }
         .padding(24)
@@ -519,9 +519,9 @@ struct AccuracyReportPage: View {
     private func deviationColumn(_ title: String, _ stats: DeviationStats) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(title).font(.headline)
-            Text(String(format: "mean %.2f mm · RMS %.2f mm", stats.meanMM, stats.rmsMM)).font(.caption)
-            Text(String(format: "95%% within %.2f mm · max %.2f mm", stats.p95MM, stats.maxMM)).font(.caption)
-            Text(String(format: "%.1f%% within %.2f mm · bias %+.2f mm",
+            Text(String(format: LFormat("mean %.2f mm · RMS %.2f mm"), stats.meanMM, stats.rmsMM)).font(.caption)
+            Text(String(format: LFormat("95%% within %.2f mm · max %.2f mm"), stats.p95MM, stats.maxMM)).font(.caption)
+            Text(String(format: LFormat("%.1f%% within %.2f mm · bias %+.2f mm"),
                         stats.withinTolerance * 100, report.options.toleranceMM, stats.meanSignedMM)).font(.caption)
             DeviationHistogramView(stats: stats, tolerance: report.options.toleranceMM)
                 .frame(width: 340, height: 80)

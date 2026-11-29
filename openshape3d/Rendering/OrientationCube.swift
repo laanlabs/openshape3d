@@ -47,6 +47,8 @@ nonisolated enum OrientationCube {
         /// Matches `StandardView.rawValue`, so the cube and the Views menu
         /// never disagree about which way is Front.
         var name: String
+        /// The name as shown, in the person's language.
+        var title: String { LKey(name) }
         var point: CGPoint
         /// Fades as the face turns away, so only the faces you could actually
         /// tap are named and the cube does not turn into a wall of text.

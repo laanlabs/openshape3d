@@ -82,9 +82,9 @@ struct SettingsView: View {
                     }
                     .pickerStyle(.segmented)
                     .accessibilityIdentifier("SettingsSingleKeyAction")
-                    Text("What a single letter does on a hardware keyboard — "
+                    Text(L("What a single letter does on a hardware keyboard — "
                          + "run its tool, or open Command Search typed with it. "
-                         + "⌘ shortcuts work either way.")
+                         + "⌘ shortcuts work either way."))
                         .font(.caption)
                         .foregroundStyle(.secondary)
 
@@ -154,7 +154,7 @@ struct SettingsView: View {
                 } header: {
                     Text("Mouse Navigation")
                 } footer: {
-                    Text(settings.navigationPreset.summary + " The mouse wheel zooms; a trackpad pans with two fingers and pinches to zoom.")
+                    Text(settings.navigationPreset.summary + L(" The mouse wheel zooms; a trackpad pans with two fingers and pinches to zoom."))
                 }
 
                 // The Mac and the web read a SpaceMouse; iPadOS gives apps no
@@ -195,7 +195,7 @@ private struct SpaceMouseSettingsSection: View {
 
     var body: some View {
         Section {
-            LabeledContent("Device", value: driver.deviceName ?? "Not Connected")
+            LabeledContent("Device", value: driver.deviceName ?? L("Not Connected"))
                 .accessibilityIdentifier("SpaceMouseDevice")
             VStack(alignment: .leading) {
                 LabeledContent("Speed", value: String(format: "%.2g×", settings.spaceMouse.speed))
@@ -221,8 +221,8 @@ private struct SpaceMouseSettingsSection: View {
         } header: {
             Text("SpaceMouse")
         } footer: {
-            Text("Move the cap as if holding the model: push, lift and twist it and the model follows. "
-                 + "The buttons fit the view (Fit) and jump to the standard views.")
+            Text(L("Move the cap as if holding the model: push, lift and twist it and the model follows. "
+                 + "The buttons fit the view (Fit) and jump to the standard views."))
         }
     }
 }

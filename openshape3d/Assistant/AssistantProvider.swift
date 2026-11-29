@@ -81,9 +81,9 @@ nonisolated enum AssistantProvider: String, CaseIterable, Identifiable, Sendable
 
     var keyPlaceholder: String {
         switch self {
-        case .anthropic: return "Claude API key (sk-ant-…)"
-        case .openai: return "OpenAI API key (sk-…)"
-        case .google: return "Gemini API key (AIza…)"
+        case .anthropic: return L("Claude API key (sk-ant-…)")
+        case .openai: return L("OpenAI API key (sk-…)")
+        case .google: return L("Gemini API key (AIza…)")
         }
     }
 

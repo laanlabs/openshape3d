@@ -102,9 +102,9 @@ nonisolated struct ShortcutCustomization: Codable, Equatable, Sendable {
         case unsupportedKey, reserved, typesValues
         var message: String {
             switch self {
-            case .unsupportedKey: "That key can't be a shortcut. Use a letter, a digit or Space, with or without ⌘ ⌥ ⇧."
-            case .reserved: "The system uses that shortcut."
-            case .typesValues: "Digits and the decimal point on their own type values. Add ⌘ or ⌥."
+            case .unsupportedKey: L("That key can't be a shortcut. Use a letter, a digit or Space, with or without ⌘ ⌥ ⇧.")
+            case .reserved: L("The system uses that shortcut.")
+            case .typesValues: L("Digits and the decimal point on their own type values. Add ⌘ or ⌥.")
             }
         }
     }
@@ -133,13 +133,13 @@ extension CommandRegistry {
 extension AppCommand.Category {
     var title: String {
         switch self {
-        case .sketch: "Sketch"
-        case .modeling: "Modeling"
-        case .boolean: "Combine"
-        case .transform: "Transform"
-        case .view: "View"
-        case .edit: "Edit"
-        case .project: "Project"
+        case .sketch: L("Sketch", context: "category")
+        case .modeling: L("Modeling", context: "category")
+        case .boolean: L("Combine", context: "category")
+        case .transform: L("Transform", context: "category")
+        case .view: L("View", context: "category")
+        case .edit: L("Edit", context: "category")
+        case .project: L("Project", context: "category")
         }
     }
 }

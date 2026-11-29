@@ -44,13 +44,13 @@ extension EditorViewModel {
             let entities = sketch.entities.filter { selectedSketchEntityIDs.contains($0.id) }
             guard !entities.isEmpty else { return false }
             EditorClipboard.content = .sketchEntities(entities)
-            showNotice(entities.count == 1 ? "Copied 1 sketch item" : "Copied \(entities.count) sketch items")
+            showNotice(entities.count == 1 ? L("Copied 1 sketch item") : L("Copied \(entities.count) sketch items"))
             return true
         }
         let bodies = session.document.bodies.filter { selection.contains($0.id) }
         guard !bodies.isEmpty else { return false }
         EditorClipboard.content = .bodies(bodies)
-        showNotice(bodies.count == 1 ? "Copied \(bodies[0].name)" : "Copied \(bodies.count) bodies")
+        showNotice(bodies.count == 1 ? L("Copied \(bodies[0].name)") : L("Copied \(bodies.count) bodies"))
         return true
     }
 
@@ -94,14 +94,14 @@ extension EditorViewModel {
                     decals.append(copy)
                 }
                 names.bodies.append(clone) // so the next name is unique too
-                commands.append(AddBodyCommand(body: clone, title: "Paste"))
+                commands.append(AddBodyCommand(body: clone, title: L("Paste")))
                 pasted.insert(clone.id)
             }
             if decals != session.document.decals {
-                commands.append(SetDecalsCommand(title: "Paste", old: session.document.decals, new: decals))
+                commands.append(SetDecalsCommand(title: L("Paste"), old: session.document.decals, new: decals))
             }
             cancelTool()
-            session.perform(commands.count == 1 ? commands[0] : CompositeCommand(title: "Paste", commands: commands))
+            session.perform(commands.count == 1 ? commands[0] : CompositeCommand(title: L("Paste"), commands: commands))
             selection = pasted
             mode = pasted.count == 1 ? .selected(pasted.first!) : .idle
             session.save()
@@ -117,7 +117,7 @@ extension EditorViewModel {
                 }
             }
             guard !commands.isEmpty else { return false }
-            session.perform(CompositeCommand(title: "Paste", commands: commands))
+            session.perform(CompositeCommand(title: L("Paste"), commands: commands))
             selectedSketchEntityIDs = ids
             selectedSketchPoints.removeAll()
             return true

@@ -96,11 +96,11 @@ nonisolated extension ImprintKit {
         var message: String {
             switch self {
             case .notAnalytic:
-                return "Imprint Edge needs a solid body — this one is a mesh, which has no faces to split."
+                return L("Imprint Edge needs a solid body — this one is a mesh, which has no faces to split.")
             case .notOnBody:
-                return "None of the sketch's curves lie on a face of the body. Draw the sketch on the face to imprint."
+                return L("None of the sketch's curves lie on a face of the body. Draw the sketch on the face to imprint.")
             case let .kernel(detail):
-                return "The imprint failed: \(detail)"
+                return L("The imprint failed: \(detail)")
             }
         }
     }

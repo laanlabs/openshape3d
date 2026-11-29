@@ -24,14 +24,14 @@ nonisolated enum MaterialPattern: String, Codable, CaseIterable, Sendable {
 
     var title: String {
         switch self {
-        case .none: "None"
-        case .woodGrain: "Wood Grain"
-        case .brushed: "Brushed"
-        case .carbonFibre: "Carbon Fibre"
-        case .knurl: "Knurl"
-        case .speckle: "Speckle"
-        case .marble: "Marble"
-        case .image: "Image"
+        case .none: L("None")
+        case .woodGrain: L("Wood Grain")
+        case .brushed: L("Brushed")
+        case .carbonFibre: L("Carbon Fibre")
+        case .knurl: L("Knurl")
+        case .speckle: L("Speckle")
+        case .marble: L("Marble")
+        case .image: L("Image")
         }
     }
 
@@ -376,8 +376,13 @@ nonisolated struct MaterialPreset: Identifiable, Sendable {
     var category: Category
     var spec: BodyMaterialSpec
     var id: String { name }
+    /// `name` is the preset's identity (documents and assistants refer to it
+    /// in English); this is what the library shows.
+    var displayName: String { LKey(name) }
 
     enum Category: String, CaseIterable, Sendable {
+        var title: String { LKey(rawValue) }
+
         case metal = "Metal", plastic = "Plastic", rubber = "Rubber", wood = "Wood", glass = "Glass"
         case stone = "Stone", ceramic = "Ceramic", fabric = "Fabric", paint = "Paint", emissive = "Emissive"
     }
@@ -394,67 +399,67 @@ nonisolated struct MaterialPreset: Identifiable, Sendable {
     /// Flat-colour library. The first seven are the original starter set,
     /// kept in order and value (saved designs and the agent name them).
     static let library: [MaterialPreset] = [
-        MaterialPreset("Steel", .metal, 0.62, 0.64, 0.67, metallic: 1, roughness: 0.35),
-        MaterialPreset("Aluminum", .metal, 0.83, 0.85, 0.87, metallic: 1, roughness: 0.22),
-        MaterialPreset("Brass", .metal, 0.85, 0.68, 0.30, metallic: 1, roughness: 0.30),
-        MaterialPreset("Plastic Matte", .plastic, 0.90, 0.91, 0.93, roughness: 0.85),
-        MaterialPreset("Plastic Gloss", .plastic, 0.16, 0.45, 0.95, roughness: 0.12),
-        MaterialPreset("Rubber", .rubber, 0.13, 0.13, 0.14, roughness: 0.95),
-        MaterialPreset("Wood", .wood, 0.55, 0.38, 0.22, roughness: 0.75),
+        MaterialPreset(LMark("Steel"), .metal, 0.62, 0.64, 0.67, metallic: 1, roughness: 0.35),
+        MaterialPreset(LMark("Aluminum"), .metal, 0.83, 0.85, 0.87, metallic: 1, roughness: 0.22),
+        MaterialPreset(LMark("Brass"), .metal, 0.85, 0.68, 0.30, metallic: 1, roughness: 0.30),
+        MaterialPreset(LMark("Plastic Matte"), .plastic, 0.90, 0.91, 0.93, roughness: 0.85),
+        MaterialPreset(LMark("Plastic Gloss"), .plastic, 0.16, 0.45, 0.95, roughness: 0.12),
+        MaterialPreset(LMark("Rubber"), .rubber, 0.13, 0.13, 0.14, roughness: 0.95),
+        MaterialPreset(LMark("Wood"), .wood, 0.55, 0.38, 0.22, roughness: 0.75),
         // Metals
-        MaterialPreset("Stainless Steel", .metal, 0.70, 0.71, 0.72, metallic: 1, roughness: 0.18),
-        MaterialPreset("Brushed Aluminum", .metal, 0.78, 0.79, 0.80, metallic: 1, roughness: 0.45,
+        MaterialPreset(LMark("Stainless Steel"), .metal, 0.70, 0.71, 0.72, metallic: 1, roughness: 0.18),
+        MaterialPreset(LMark("Brushed Aluminum"), .metal, 0.78, 0.79, 0.80, metallic: 1, roughness: 0.45,
                        pattern: .brushed),
-        MaterialPreset("Chrome", .metal, 0.92, 0.93, 0.95, metallic: 1, roughness: 0.05),
-        MaterialPreset("Copper", .metal, 0.86, 0.50, 0.33, metallic: 1, roughness: 0.28),
-        MaterialPreset("Gold", .metal, 0.95, 0.76, 0.34, metallic: 1, roughness: 0.15),
-        MaterialPreset("Titanium", .metal, 0.55, 0.53, 0.50, metallic: 1, roughness: 0.40),
-        MaterialPreset("Cast Iron", .metal, 0.30, 0.30, 0.31, metallic: 1, roughness: 0.80),
-        MaterialPreset("Anodized Black", .metal, 0.10, 0.10, 0.11, metallic: 1, roughness: 0.38),
-        MaterialPreset("Knurled Steel", .metal, 0.60, 0.62, 0.64, metallic: 1, roughness: 0.40, pattern: .knurl),
-        MaterialPreset("Carbon Fibre", .plastic, 0.10, 0.10, 0.11, roughness: 0.20, pattern: .carbonFibre),
+        MaterialPreset(LMark("Chrome"), .metal, 0.92, 0.93, 0.95, metallic: 1, roughness: 0.05),
+        MaterialPreset(LMark("Copper"), .metal, 0.86, 0.50, 0.33, metallic: 1, roughness: 0.28),
+        MaterialPreset(LMark("Gold"), .metal, 0.95, 0.76, 0.34, metallic: 1, roughness: 0.15),
+        MaterialPreset(LMark("Titanium"), .metal, 0.55, 0.53, 0.50, metallic: 1, roughness: 0.40),
+        MaterialPreset(LMark("Cast Iron"), .metal, 0.30, 0.30, 0.31, metallic: 1, roughness: 0.80),
+        MaterialPreset(LMark("Anodized Black"), .metal, 0.10, 0.10, 0.11, metallic: 1, roughness: 0.38),
+        MaterialPreset(LMark("Knurled Steel"), .metal, 0.60, 0.62, 0.64, metallic: 1, roughness: 0.40, pattern: .knurl),
+        MaterialPreset(LMark("Carbon Fibre"), .plastic, 0.10, 0.10, 0.11, roughness: 0.20, pattern: .carbonFibre),
         // Plastics
-        MaterialPreset("ABS White", .plastic, 0.95, 0.95, 0.93, roughness: 0.55),
-        MaterialPreset("ABS Black", .plastic, 0.07, 0.07, 0.08, roughness: 0.55),
-        MaterialPreset("Plastic Red", .plastic, 0.85, 0.12, 0.10, roughness: 0.25),
-        MaterialPreset("Plastic Yellow", .plastic, 0.97, 0.80, 0.10, roughness: 0.25),
-        MaterialPreset("Plastic Green", .plastic, 0.15, 0.62, 0.30, roughness: 0.25),
-        MaterialPreset("Nylon", .plastic, 0.92, 0.90, 0.84, roughness: 0.70),
-        MaterialPreset("PLA Orange", .plastic, 0.98, 0.45, 0.10, roughness: 0.45),
+        MaterialPreset(LMark("ABS White"), .plastic, 0.95, 0.95, 0.93, roughness: 0.55),
+        MaterialPreset(LMark("ABS Black"), .plastic, 0.07, 0.07, 0.08, roughness: 0.55),
+        MaterialPreset(LMark("Plastic Red"), .plastic, 0.85, 0.12, 0.10, roughness: 0.25),
+        MaterialPreset(LMark("Plastic Yellow"), .plastic, 0.97, 0.80, 0.10, roughness: 0.25),
+        MaterialPreset(LMark("Plastic Green"), .plastic, 0.15, 0.62, 0.30, roughness: 0.25),
+        MaterialPreset(LMark("Nylon"), .plastic, 0.92, 0.90, 0.84, roughness: 0.70),
+        MaterialPreset(LMark("PLA Orange"), .plastic, 0.98, 0.45, 0.10, roughness: 0.45),
         // Rubber
-        MaterialPreset("Silicone Grey", .rubber, 0.55, 0.56, 0.57, roughness: 0.85),
-        MaterialPreset("Rubber Red", .rubber, 0.62, 0.10, 0.08, roughness: 0.90),
+        MaterialPreset(LMark("Silicone Grey"), .rubber, 0.55, 0.56, 0.57, roughness: 0.85),
+        MaterialPreset(LMark("Rubber Red"), .rubber, 0.62, 0.10, 0.08, roughness: 0.90),
         // Wood
-        MaterialPreset("Oak", .wood, 0.70, 0.53, 0.33, roughness: 0.70, pattern: .woodGrain),
-        MaterialPreset("Walnut", .wood, 0.36, 0.24, 0.15, roughness: 0.65, pattern: .woodGrain, size: 4),
-        MaterialPreset("Maple", .wood, 0.87, 0.74, 0.55, roughness: 0.70, pattern: .woodGrain, size: 9),
-        MaterialPreset("Plywood", .wood, 0.80, 0.66, 0.45, roughness: 0.85, pattern: .woodGrain, size: 14),
+        MaterialPreset(LMark("Oak"), .wood, 0.70, 0.53, 0.33, roughness: 0.70, pattern: .woodGrain),
+        MaterialPreset(LMark("Walnut"), .wood, 0.36, 0.24, 0.15, roughness: 0.65, pattern: .woodGrain, size: 4),
+        MaterialPreset(LMark("Maple"), .wood, 0.87, 0.74, 0.55, roughness: 0.70, pattern: .woodGrain, size: 9),
+        MaterialPreset(LMark("Plywood"), .wood, 0.80, 0.66, 0.45, roughness: 0.85, pattern: .woodGrain, size: 14),
         // Glass
-        MaterialPreset("Clear Glass", .glass, 0.88, 0.93, 0.96, roughness: 0.04, alpha: 0.30),
-        MaterialPreset("Frosted Glass", .glass, 0.90, 0.92, 0.94, roughness: 0.55, alpha: 0.55),
-        MaterialPreset("Tinted Glass", .glass, 0.30, 0.42, 0.45, roughness: 0.05, alpha: 0.45),
-        MaterialPreset("Clear Acrylic", .glass, 0.94, 0.96, 0.98, roughness: 0.08, alpha: 0.38),
+        MaterialPreset(LMark("Clear Glass"), .glass, 0.88, 0.93, 0.96, roughness: 0.04, alpha: 0.30),
+        MaterialPreset(LMark("Frosted Glass"), .glass, 0.90, 0.92, 0.94, roughness: 0.55, alpha: 0.55),
+        MaterialPreset(LMark("Tinted Glass"), .glass, 0.30, 0.42, 0.45, roughness: 0.05, alpha: 0.45),
+        MaterialPreset(LMark("Clear Acrylic"), .glass, 0.94, 0.96, 0.98, roughness: 0.08, alpha: 0.38),
         // Stone
-        MaterialPreset("Concrete", .stone, 0.62, 0.61, 0.58, roughness: 0.92, pattern: .speckle, size: 2),
-        MaterialPreset("Marble", .stone, 0.93, 0.92, 0.90, roughness: 0.20, pattern: .marble),
-        MaterialPreset("Granite", .stone, 0.35, 0.34, 0.34, roughness: 0.45, pattern: .speckle, size: 4),
+        MaterialPreset(LMark("Concrete"), .stone, 0.62, 0.61, 0.58, roughness: 0.92, pattern: .speckle, size: 2),
+        MaterialPreset(LMark("Marble"), .stone, 0.93, 0.92, 0.90, roughness: 0.20, pattern: .marble),
+        MaterialPreset(LMark("Granite"), .stone, 0.35, 0.34, 0.34, roughness: 0.45, pattern: .speckle, size: 4),
         // Ceramic
-        MaterialPreset("Porcelain", .ceramic, 0.96, 0.96, 0.95, roughness: 0.10),
-        MaterialPreset("Terracotta", .ceramic, 0.74, 0.40, 0.26, roughness: 0.85),
+        MaterialPreset(LMark("Porcelain"), .ceramic, 0.96, 0.96, 0.95, roughness: 0.10),
+        MaterialPreset(LMark("Terracotta"), .ceramic, 0.74, 0.40, 0.26, roughness: 0.85),
         // Fabric
-        MaterialPreset("Felt Grey", .fabric, 0.45, 0.46, 0.48, roughness: 1),
-        MaterialPreset("Leather Brown", .fabric, 0.40, 0.24, 0.14, roughness: 0.60),
-        MaterialPreset("Denim", .fabric, 0.22, 0.32, 0.50, roughness: 0.95),
+        MaterialPreset(LMark("Felt Grey"), .fabric, 0.45, 0.46, 0.48, roughness: 1),
+        MaterialPreset(LMark("Leather Brown"), .fabric, 0.40, 0.24, 0.14, roughness: 0.60),
+        MaterialPreset(LMark("Denim"), .fabric, 0.22, 0.32, 0.50, roughness: 0.95),
         // Paint
-        MaterialPreset("Paint White Gloss", .paint, 0.96, 0.96, 0.96, roughness: 0.10),
-        MaterialPreset("Paint Black Matte", .paint, 0.06, 0.06, 0.06, roughness: 0.90),
-        MaterialPreset("Car Paint Red", .paint, 0.70, 0.04, 0.05, metallic: 0.4, roughness: 0.15),
-        MaterialPreset("Car Paint Blue", .paint, 0.08, 0.20, 0.60, metallic: 0.4, roughness: 0.15),
+        MaterialPreset(LMark("Paint White Gloss"), .paint, 0.96, 0.96, 0.96, roughness: 0.10),
+        MaterialPreset(LMark("Paint Black Matte"), .paint, 0.06, 0.06, 0.06, roughness: 0.90),
+        MaterialPreset(LMark("Car Paint Red"), .paint, 0.70, 0.04, 0.05, metallic: 0.4, roughness: 0.15),
+        MaterialPreset(LMark("Car Paint Blue"), .paint, 0.08, 0.20, 0.60, metallic: 0.4, roughness: 0.15),
         // Emissive
-        MaterialPreset("Glow White", .emissive, 1, 1, 0.97, roughness: 0.5, emission: 1),
-        MaterialPreset("Glow Warm", .emissive, 1, 0.72, 0.38, roughness: 0.5, emission: 1),
-        MaterialPreset("Glow Blue", .emissive, 0.25, 0.60, 1, roughness: 0.5, emission: 1),
-        MaterialPreset("Glow Red", .emissive, 1, 0.20, 0.15, roughness: 0.5, emission: 1),
+        MaterialPreset(LMark("Glow White"), .emissive, 1, 1, 0.97, roughness: 0.5, emission: 1),
+        MaterialPreset(LMark("Glow Warm"), .emissive, 1, 0.72, 0.38, roughness: 0.5, emission: 1),
+        MaterialPreset(LMark("Glow Blue"), .emissive, 0.25, 0.60, 1, roughness: 0.5, emission: 1),
+        MaterialPreset(LMark("Glow Red"), .emissive, 1, 0.20, 0.15, roughness: 0.5, emission: 1),
     ]
 
     /// Library entries in `category` (nil = all) whose name or category
@@ -463,7 +468,7 @@ nonisolated struct MaterialPreset: Identifiable, Sendable {
         let words = query.split(whereSeparator: \.isWhitespace).map { String($0) }
         return library.filter { preset in
             guard category == nil || preset.category == category else { return false }
-            let haystack = "\(preset.name) \(preset.category.rawValue)"
+            let haystack = "\(preset.name) \(preset.category.rawValue) \(preset.displayName) \(preset.category.title)"
             return words.allSatisfy { haystack.range(of: $0, options: [.caseInsensitive, .diacriticInsensitive]) != nil }
         }
     }

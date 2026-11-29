@@ -38,16 +38,16 @@ struct DeviationLegendView: View {
                     .frame(height: 14)
                     .clipShape(RoundedRectangle(cornerRadius: 4))
                 HStack {
-                    Text(String(format: "−%.0f mm · model has too much", limit))
+                    Text(String(format: LFormat("−%.0f mm · model has too much"), limit))
                     Spacer()
-                    Text(String(format: "+%.0f mm · model is missing this", limit))
+                    Text(String(format: LFormat("+%.0f mm · model is missing this"), limit))
                 }
                 .font(.caption2)
                 .foregroundStyle(.secondary)
-                Text(String(format: "Grey within ±%.1f mm. Scan to model, every vertex: mean %.1f mm, 95%% within %.1f mm.",
+                Text(String(format: LFormat("Grey within ±%.1f mm. Scan to model, every vertex: mean %.1f mm, 95%% within %.1f mm."),
                             tol, preview.stats.meanMM, preview.stats.p95MM))
                     .font(.caption)
-                Text(String(format: "%.0f%% within tolerance · %.0f%% missing · %.0f%% excess",
+                Text(String(format: LFormat("%.0f%% within tolerance · %.0f%% missing · %.0f%% excess"),
                             preview.stats.withinTolerance * 100, preview.stats.missing * 100, preview.stats.excess * 100))
                     .font(.caption.weight(.semibold))
                     .accessibilityIdentifier("DeviationStats")

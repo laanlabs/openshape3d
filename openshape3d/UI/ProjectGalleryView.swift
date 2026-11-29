@@ -81,7 +81,7 @@ struct ProjectGalleryView: View {
          tree.children(of: folderID).count)
     }
 
-    private var navigationTitle: String { currentFolder?.name ?? "Designs" }
+    private var navigationTitle: String { currentFolder?.name ?? L("Designs") }
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -113,7 +113,8 @@ struct ProjectGalleryView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { toolbarContent }
             .alert(
-                "Delete \(selectedProjectIDs.count) Design\(selectedProjectIDs.count == 1 ? "" : "s")?",
+                LCount(selectedProjectIDs.count, one: "Delete \(selectedProjectIDs.count) Design?",
+                       other: "Delete \(selectedProjectIDs.count) Designs?"),
                 isPresented: $confirmingMultiDelete
             ) {
                 Button("Delete", role: .destructive, action: deleteSelected)
@@ -148,7 +149,7 @@ struct ProjectGalleryView: View {
                 guard let data = try? Data(contentsOf: url),
                       let archive = ProjectArchive.decode(data) else {
                     importErrorMessage =
-                        "That file isn't a readable OpenShape3D archive (or was made by a newer version)."
+                        L("That file isn't a readable OpenShape3D archive (or was made by a newer version).")
                     return
                 }
                 importArchive(archive, fallbackName: url.deletingPathExtension().lastPathComponent)
@@ -231,7 +232,7 @@ struct ProjectGalleryView: View {
                 }
             } message: {
                 Text(newFolderParent.flatMap { folder(withID: $0)?.name }
-                    .map { "Inside “\($0)”." } ?? "At the top level.")
+                    .map { L("Inside “\($0)”.") } ?? L("At the top level."))
             }
             .dismissibleSheet(isPresented: $showWelcome) {
                 WelcomeView(
@@ -406,7 +407,7 @@ struct ProjectGalleryView: View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 4) {
                 BreadcrumbButton(
-                    title: "Designs", isCurrent: false,
+                    title: L("Designs"), isCurrent: false,
                     onTap: { navigate(to: nil) },
                     onDrop: { move(payloads: $0, to: nil) }
                 )
@@ -469,7 +470,7 @@ struct ProjectGalleryView: View {
                 Button {
                     history.goBack()
                 } label: {
-                    Label("Back", systemImage: "chevron.left")
+                    Label(L("Back", context: "navigation"), systemImage: "chevron.left")
                 }
                 .disabled(!history.canGoBack)
                 .keyboardShortcut("[", modifiers: .command)
@@ -567,7 +568,7 @@ struct ProjectGalleryView: View {
     private func beginNewFolder(in parent: UUID?) {
         newFolderParent = parent
         newFolderName = ProjectFolderTree.uniqueName(
-            base: "Untitled Folder", among: tree.children(of: parent).map(\.name))
+            base: L("Untitled Folder"), among: tree.children(of: parent).map(\.name))
         creatingFolder = true
     }
 
@@ -575,7 +576,7 @@ struct ProjectGalleryView: View {
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
         let siblings = tree.children(of: parent).map(\.name)
         let unique = ProjectFolderTree.uniqueName(
-            base: trimmed.isEmpty ? "Untitled Folder" : trimmed, among: siblings)
+            base: trimmed.isEmpty ? L("Untitled Folder") : trimmed, among: siblings)
         let folder = ProjectFolder(name: unique, parentID: tree.exists(parent) ? parent : nil)
         modelContext.insert(folder)
         save()
@@ -593,12 +594,15 @@ struct ProjectGalleryView: View {
         let doomed = Set([folder.folderID] + tree.descendants(of: folder.folderID).map(\.id))
         let designs = projects.filter { listedFolderID(of: $0).map(doomed.contains) ?? false }.count
         let subfolders = doomed.count - 1
-        var parts: [String] = []
-        if designs > 0 { parts.append("\(designs) design\(designs == 1 ? "" : "s")") }
-        if subfolders > 0 { parts.append("\(subfolders) subfolder\(subfolders == 1 ? "" : "s")") }
-        if parts.isEmpty { return "The folder is empty." }
-        return "This permanently deletes the folder and everything in it: "
-            + parts.joined(separator: " and ") + "."
+        let designText = LCount(designs, one: "\(designs) design", other: "\(designs) designs")
+        let folderText = LCount(subfolders, one: "\(subfolders) subfolder", other: "\(subfolders) subfolders")
+        switch (designs > 0, subfolders > 0) {
+        case (false, false): return L("The folder is empty.")
+        case (true, false): return L("This permanently deletes the folder and everything in it: \(designText).")
+        case (false, true): return L("This permanently deletes the folder and everything in it: \(folderText).")
+        case (true, true):
+            return L("This permanently deletes the folder and everything in it: \(designText) and \(folderText).")
+        }
     }
 
     /// Deleting a folder deletes its whole subtree, designs included (the
@@ -656,7 +660,7 @@ struct ProjectGalleryView: View {
         do {
             try modelContext.save()
         } catch {
-            importErrorMessage = "Couldn't save the library. \(error.localizedDescription)"
+            importErrorMessage = L("Couldn't save the library. \(error.localizedDescription)")
         }
     }
 
@@ -707,7 +711,7 @@ struct ProjectGalleryView: View {
             try modelContext.save()
         } catch {
             // Don't fail silently — the grid would still show the designs.
-            importErrorMessage = "Couldn't delete the selected designs. \(error.localizedDescription)"
+            importErrorMessage = L("Couldn't delete the selected designs. \(error.localizedDescription)")
         }
         exitSelectMode()
     }
@@ -718,7 +722,7 @@ struct ProjectGalleryView: View {
     private func createProject() { createProject(named: nil) }
 
     private func createProject(named requested: String?) {
-        let base = "Untitled"
+        let base = L("Untitled")
         let existing = Set(projects.map(\.name))
         var name = base
         var n = 2
@@ -744,7 +748,7 @@ struct ProjectGalleryView: View {
         importArchive(
             ProjectArchive.archive(from: project),
             fallbackName: project.name,
-            nameSuffix: " Copy",
+            nameSuffix: L(" Copy"),
             folderID: listedFolderID(of: project)
         )
     }
@@ -756,21 +760,21 @@ struct ProjectGalleryView: View {
     private func restoreVersion(_ number: Int, of project: Project) {
         let store = ProjectVersionStore.shared
         guard let key = project.versionsKey, let archive = store.archive(key, number: number) else { return }
-        store.record(ProjectArchive.archive(from: project), key: key, note: "Before restoring version \(number)")
+        store.record(ProjectArchive.archive(from: project), key: key, note: L("Before restoring version \(number)"))
         let restored = archive.remappingAllUUIDs().insert(into: modelContext, name: project.name, trustingBRep: true)
         restored.folderID = project.folderID
         restored.createdAt = project.createdAt
         restored.versionsKey = key
         modelContext.delete(project)
         try? modelContext.save()
-        store.record(ProjectArchive.archive(from: restored), key: key, note: "Restored from version \(number)")
+        store.record(ProjectArchive.archive(from: restored), key: key, note: L("Restored from version \(number)"))
     }
 
     /// Versions ▸ Open as Copy: the version as a new design beside this one.
     private func openVersionCopy(_ number: Int, of project: Project) {
         guard let key = project.versionsKey,
               let archive = ProjectVersionStore.shared.archive(key, number: number) else { return }
-        let base = "\(project.name) (Version \(number))"
+        let base = L("\(project.name) (Version \(number))")
         let existing = Set(projects.map(\.name))
         var name = base
         var n = 2
@@ -848,7 +852,7 @@ extension ProjectGalleryView {
         do {
             try modelContext.save()
         } catch {
-            importErrorMessage = "Couldn't add the sample designs. \(error.localizedDescription)"
+            importErrorMessage = L("Couldn't add the sample designs. \(error.localizedDescription)")
             return
         }
         // Straight to the folder: `navigate(to:)` checks the folder query,
@@ -934,7 +938,7 @@ private struct FolderSidebar: View {
                     .padding(.horizontal, 12)
                     .padding(.top, 14)
                     .padding(.bottom, 4)
-                row(id: nil, name: "Designs", icon: "square.grid.2x2", depth: 0,
+                row(id: nil, name: L("Designs"), icon: "square.grid.2x2", depth: 0,
                     hasChildren: false, identifier: "SidebarRoot")
                 ForEach(tree.flattened(expanded: expanded), id: \.node.id) { entry in
                     row(id: entry.node.id, name: entry.node.name, icon: "folder",
@@ -1057,9 +1061,9 @@ private struct FolderCard: View {
 
     private var summary: String {
         var parts: [String] = []
-        if folderCount > 0 { parts.append("\(folderCount) folder\(folderCount == 1 ? "" : "s")") }
-        if designCount > 0 { parts.append("\(designCount) design\(designCount == 1 ? "" : "s")") }
-        return parts.isEmpty ? "Empty" : parts.joined(separator: ", ")
+        if folderCount > 0 { parts.append(LCount(folderCount, one: "\(folderCount) folder", other: "\(folderCount) folders")) }
+        if designCount > 0 { parts.append(LCount(designCount, one: "\(designCount) design", other: "\(designCount) designs")) }
+        return parts.isEmpty ? L("Empty") : parts.joined(separator: ", ")
     }
 
     var body: some View {
@@ -1181,7 +1185,7 @@ private struct FolderPickerSheet: View {
     var body: some View {
         NavigationStack {
             List {
-                pickRow(id: nil, name: "Designs", icon: "square.grid.2x2", depth: 0)
+                pickRow(id: nil, name: L("Designs"), icon: "square.grid.2x2", depth: 0)
                     .accessibilityIdentifier("MovePickRoot")
                 ForEach(tree.flattened(), id: \.node.id) { entry in
                     pickRow(id: entry.node.id, name: entry.node.name, icon: "folder",

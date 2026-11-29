@@ -115,7 +115,7 @@ nonisolated struct SavedDrawing: Identifiable, Codable, Equatable, Sendable {
     /// and Q (they read as digits); after Z come AA, BB, …
     func nextLabel() -> String {
         let used = Set(pages.flatMap { $0.sections.map(\.label) + $0.details.map(\.label) })
-        let letters = "ABCDEFGHJKLMNPRSTUVWXYZ".map(String.init)
+        let letters = L("ABCDEFGHJKLMNPRSTUVWXYZ").map(String.init)
         for n in 1... {
             for letter in letters {
                 let label = String(repeating: letter, count: n)
@@ -201,7 +201,7 @@ extension DesignDocument {
     func uniqueDrawingTitle(base: String) -> String {
         let existing = Set(drawings.map(\.name))
         if !base.isEmpty, !existing.contains(base) { return base }
-        let stem = base.isEmpty ? "Drawing" : base
+        let stem = base.isEmpty ? L("Drawing") : base
         var n = 2
         while existing.contains("\(stem) \(n)") { n += 1 }
         return "\(stem) \(n)"
@@ -209,7 +209,7 @@ extension DesignDocument {
 }
 
 struct AddDrawingCommand: DocumentCommand {
-    let title = "New Drawing"
+    let title = L("New Drawing")
     let drawing: SavedDrawing
 
     func apply(to document: inout DesignDocument) {
@@ -222,7 +222,7 @@ struct AddDrawingCommand: DocumentCommand {
 }
 
 struct UpdateDrawingCommand: DocumentCommand {
-    let title = "Edit Drawing"
+    let title = L("Edit Drawing")
     let old: SavedDrawing
     let new: SavedDrawing
 
@@ -236,7 +236,7 @@ struct UpdateDrawingCommand: DocumentCommand {
 }
 
 struct DeleteDrawingCommand: DocumentCommand {
-    let title = "Delete Drawing"
+    let title = L("Delete Drawing")
     let drawing: SavedDrawing
     let index: Int
 

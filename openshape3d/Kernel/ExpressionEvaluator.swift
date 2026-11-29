@@ -101,16 +101,16 @@ nonisolated enum ExpressionEvaluator {
         var value = text.trimmingCharacters(in: .whitespacesAndNewlines)
         if value.hasPrefix("=") { value.removeFirst() }
         guard !value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
-            return "A value is needed but none is given."
+            return L("A value is needed but none is given.")
         }
         for candidate in [value, stripTrailingUnit(value)] {
             var parser = Parser(Array(candidate), variables: variables)
             _ = parser.parseExpression()
             if parser.dividedByZero {
-                return "Expression is invalid. Cannot divide by zero."
+                return L("Expression is invalid. Cannot divide by zero.")
             }
         }
-        return "Expression contains a syntax error that cannot be parsed."
+        return L("Expression contains a syntax error that cannot be parsed.")
     }
 
     /// Set of maximal identifier tokens in `text` that denote VARIABLE

@@ -18,10 +18,10 @@ nonisolated enum SnapKind: String, Sendable, Equatable, CaseIterable {
     /// too frequent to label on every stroke.
     var label: String? {
         switch self {
-        case .endpoint: "Endpoint"
-        case .midpoint: "Midpoint"
-        case .center: "Center"
-        case .edge: "Edge"
+        case .endpoint: L("Endpoint")
+        case .midpoint: L("Midpoint")
+        case .center: L("Center")
+        case .edge: L("Edge")
         case .grid, .free: nil
         }
     }

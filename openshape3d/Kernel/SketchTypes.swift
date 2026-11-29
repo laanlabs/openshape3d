@@ -260,7 +260,7 @@ nonisolated struct Sketch: Identifiable, Codable, Equatable, Sendable {
 
     init(
         id: SketchID = SketchID(),
-        name: String = "Sketch",
+        name: String = L("Sketch"),
         plane: SketchPlane,
         entities: [SketchEntity] = [],
         isHidden: Bool = false,

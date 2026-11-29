@@ -40,9 +40,9 @@ struct AssistantPanelView: View {
     }
 
     static let suggestions = [
-        "Make a 40 × 30 × 10 mm block with 3 mm rounded edges",
-        "Design a flowerpot I can 3D print",
-        "What are the size and volume of this part?",
+        L("Make a 40 × 30 × 10 mm block with 3 mm rounded edges"),
+        L("Design a flowerpot I can 3D print"),
+        L("What are the size and volume of this part?"),
     ]
 
     var body: some View {
@@ -64,8 +64,8 @@ struct AssistantPanelView: View {
                             isPresented: $confirmRemoveKey, titleVisibility: .visible) {
             Button("Remove Key", role: .destructive) { session.removeKey() }
         } message: {
-            Text("\(session.provider.name) stops working here until a key is added again. The key itself is not "
-                 + "deleted from your \(session.provider.company) account.")
+            Text(L("\(session.provider.name) stops working here until a key is added again. The key itself is not "
+                 + "deleted from your \(session.provider.company) account."))
         }
         .dismissibleSheet(isPresented: $showAssistantApps) {
             NavigationStack {
@@ -113,8 +113,8 @@ struct AssistantPanelView: View {
                     Divider()
                     Button("New Chat", systemImage: "square.and.pencil") { session.newChat() }
                     if session.tokensIn + session.tokensOut > 0 {
-                        Text("This chat: \(session.tokensIn.formatted()) tokens in, "
-                             + "\(session.tokensOut.formatted()) out")
+                        Text(L("This chat: \(session.tokensIn.formatted()) tokens in, "
+                             + "\(session.tokensOut.formatted()) out"))
                     }
                     Divider()
                     if Self.offersAssistantApps {
@@ -155,8 +155,8 @@ struct AssistantPanelView: View {
         let provider = session.provider
         return ScrollView {
             VStack(alignment: .leading, spacing: 12) {
-                Text("Describe a part or a change, and the assistant models it in this design. "
-                     + "Every step it takes can be undone.")
+                Text(L("Describe a part or a change, and the assistant models it in this design. "
+                     + "Every step it takes can be undone."))
                     .font(.subheadline)
 
                 Picker("Assistant", selection: $session.provider) {
@@ -171,12 +171,12 @@ struct AssistantPanelView: View {
                     Label("Before you add a key", systemImage: "exclamationmark.triangle.fill")
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(.orange)
-                    Text("\(provider.name) runs here with an API key from your own \(provider.company) account. "
+                    Text(L("\(provider.name) runs here with an API key from your own \(provider.company) account. "
                          + "When you use it, your messages and what it reads from this design to do the "
                          + "work (sizes, sketches, and pictures of the viewport) are sent from this device "
-                         + "straight to \(provider.company), and \(provider.company) bills your key for the usage.")
-                    Text("Nothing passes through OpenShape 3D's servers. The key is kept in this device's "
-                         + "keychain and is sent only to \(provider.company).")
+                         + "straight to \(provider.company), and \(provider.company) bills your key for the usage."))
+                    Text(L("Nothing passes through OpenShape 3D's servers. The key is kept in this device's "
+                         + "keychain and is sent only to \(provider.company)."))
                 }
                 .font(.footnote)
                 .padding(10)
@@ -219,16 +219,16 @@ struct AssistantPanelView: View {
                     Text("No API key?")
                         .font(.subheadline.weight(.semibold))
                     if Self.offersAssistantApps {
-                        Text("Claude Desktop or ChatGPT on this Mac can build in this design over MCP, using the "
-                             + "account you already have with them.")
+                        Text(L("Claude Desktop or ChatGPT on this Mac can build in this design over MCP, using the "
+                             + "account you already have with them."))
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                         Button("Connect Claude Desktop or ChatGPT…") { showAssistantApps = true }
                             .font(.footnote)
                             .accessibilityIdentifier("AssistantConnectApps")
                     } else {
-                        Text("On a Mac, Claude Desktop or ChatGPT can build in OpenShape 3D over MCP, using the "
-                             + "account you already have with them. It is in the Mac app's Settings, under AI Assistant.")
+                        Text(L("On a Mac, Claude Desktop or ChatGPT can build in OpenShape 3D over MCP, using the "
+                             + "account you already have with them. It is in the Mac app's Settings, under AI Assistant."))
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                     }
