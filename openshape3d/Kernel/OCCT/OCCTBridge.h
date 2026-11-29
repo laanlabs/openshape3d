@@ -47,6 +47,18 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, readonly) NSData *faceIndices;
 @end
 
+/// What a STEP file says about one imported shape (#133).
+@interface OCCTImportedPart : NSObject
+/// The product or solid name; empty when the file gives none.
+@property (nonatomic, readonly) NSString *name;
+/// Red, green, blue and opacity in 0…1 for the whole shape; empty when the
+/// file colours no more than its faces.
+@property (nonatomic, readonly) NSArray<NSNumber *> *color;
+/// Eleven doubles per coloured face: a point on the face, its outward
+/// normal, red, green, blue, opacity, and the face's area in mm².
+@property (nonatomic, readonly) NSData *faces;
+@end
+
 /// Opaque handle to a world-space OCCT solid (`TopoDS_Shape`). Reference type;
 /// the underlying B-rep is freed on dealloc and is immutable after creation, so
 /// it is safe to pass across the kernel/render boundary.
@@ -599,6 +611,17 @@ typedef NS_ENUM(NSInteger, OCCTOpCode) {
                  colors:(NSArray<NSArray<NSNumber *> *> *)colors
                  toPath:(NSString *)path;
 
+/// The same again with faces in their own colours: `faceColors[i]` holds
+/// five numbers per painted face of shape i, the face's 1-based index in
+/// `TopExp::MapShapes(shape, TopAbs_FACE)` (the numbering of
+/// `OCCTRenderMesh.faceIndices`) and then red, green, blue and opacity.
+/// A face not listed shows the shape's colour. NO on failure.
++ (BOOL)writeSTEPShapes:(NSArray<OCCTShape *> *)shapes
+                  names:(NSArray<NSString *> *)names
+                 colors:(NSArray<NSArray<NSNumber *> *> *)colors
+             faceColors:(NSArray<NSArray<NSNumber *> *> *)faceColors
+                 toPath:(NSString *)path;
+
 /// Read every solid from the STEP file at `path`. Empty array on failure — the
 /// caller reports an unreadable/unsupported file rather than crashing.
 + (NSArray<OCCTShape *> *)readSTEPFromPath:(NSString *)path;
@@ -623,6 +646,14 @@ typedef NS_ENUM(NSInteger, OCCTOpCode) {
                                      stats:(NSMutableDictionary<NSString *, NSNumber *> * _Nullable)stats;
 + (NSArray<OCCTShape *> *)readIGESFromPath:(NSString *)path
                                      stats:(NSMutableDictionary<NSString *, NSNumber *> * _Nullable)stats NS_SWIFT_NAME(readIGES(fromPath:stats:));
+
+/// `readSTEPFromPath:stats:` that also reads what the file says each solid
+/// is called and how it is coloured (#133): one `OCCTImportedPart` is
+/// appended to `parts` for every shape returned, in the same order. A shape
+/// stitched together from loose faces gets an empty one.
++ (NSArray<OCCTShape *> *)readSTEPFromPath:(NSString *)path
+                                     stats:(NSMutableDictionary<NSString *, NSNumber *> * _Nullable)stats
+                                     parts:(NSMutableArray<OCCTImportedPart *> *)parts;
 
 /// How many solids `shape` holds — 0 for a sheet body (an open shell kept
 /// at import) whose "volume" would otherwise be a meaningless integral.

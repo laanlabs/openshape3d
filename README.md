@@ -216,7 +216,8 @@ rebuild the framework from OCCT source instead, see `scripts/build_occt_ios.sh`.
   export STL, OBJ, 3MF, **GLB**, **USDZ** (on every platform, with an **AR
   Preview** via Quick Look), and sketch **DXF** — GLB, 3MF and USDZ carry
   body names and materials, OBJ writes them to an `.mtl` beside it, and STEP
-  carries body names and colours; OBJ/GLB offer a separate-file-per-body
+  carries body names and colours, faces painted on their own included, and
+  reads them back on import; OBJ/GLB offer a separate-file-per-body
   option; **PNG
   screenshot** with resolution, transparent-background, and grid options.
 - **Undo/redo** — command-based history for every operation.

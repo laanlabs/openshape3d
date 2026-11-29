@@ -2,7 +2,7 @@
 
 > **Current unfinished-work register:** [Sketch parity open status](SKETCH_PARITY_OPEN_STATUS.md). Maintained at every meaningful checkpoint; older mission logs below are historical.
 
-Last updated: 2026-11-26 (IN-HOUSE REBUILD, SECOND BATCH — newest mission log: sheets on the Mac close from Done and Cancel, #117 (`dismissibleSheet`; gotchas 64 and 65); Blender 5 `.blend` files, zstd-compressed ones (`ZstdDecoder`, written here) and Principled BSDF materials import; OBJ export writes its `.mtl`, STEP carries body names and colours, both OBJ importers ear-clip concave faces; extruding a large closed spline no longer freezes (`SignatureNaming.capPair`); a refused command says why and `/v1/commands` marks what can run (`CommandAvailability`); an input-latency recorder (`Diagnostics/`, `/v1/latency`). Version 1.5 (build 6). Earlier the same day: the assistant panel takes an API key for Claude, OpenAI or Gemini, and offers the no-key MCP route to Claude Desktop / ChatGPT from the same panel: `AssistantProvider`, `OpenAIWire`, `GeminiWire` — newest mission log; none of it run against a real API yet. Same day: outside pull requests reverted and their fixes REBUILT IN-HOUSE, first batch: two-tap circle/ellipse/polygon #142, coplanar z-fighting #141, the gesture double-draw #139, 3MF import #137, names and materials in GLB/3MF/USDZ plus a direct USDZ writer and `item.rename` #133, OBJ as welded polygons — its own mission log, which also lists what is NOT rebuilt yet. Also the BUILT-IN ASSISTANT, #119: a panel beside the viewport where a person types and Claude builds in the open design on their own API key, on iPad, iPhone, Mac and the web; a notice before a key is saved; `Assistant/`, `UI/AssistantPanelView.swift`, `docs/BUILT_IN_ASSISTANT.md`; tool calls share one path with outside assistants through `AgentLocalCall`, and the bridge's device-only routes moved to `AgentBridgeDevice.swift` so the web engine compiles the rest unchanged; Mac sandbox may now make outgoing connections (#118); bundled modelling guide regenerated (#140) — newest mission log. Before that, 2026-10-27: scan-to-CAD: SECTIONS — every band's 36 sector medians fitted as an off-axis ellipse (`profile["sections"]`, `profile["roundness"]`), and a body one revolved profile cannot carry built as two-section `feature.loft`s through those ellipses, its cavity lofted into its own body and subtracted once; in the app the barrel 96.5 → 98.0 % (scan→model 7.14 → 2.98 mm) and the pail 95.9 → 97.1 %, the eight round parts unchanged to the digit; build/take limits an hour; 95 tests — newest mission log. Before that, 2026-10-26, later: PASSAGES — a branch's bore that the union filled where the parent is solid is read over the whole scan (`passage_depth` / `passage_record`, to its floor, capped a wall before the parent's far skin; record `bores[j].passage` {depthMM, rMM, floor, capped, seenMM, intoParentMM}) and cut AFTER every union by the build, the film, the reel and the preview (`passage_sections` / `cut_passage`); the valve's largest missing patch 1 015 → 550 mm², scan→model 1.13 → 1.00 mm, the nine other parts unchanged; films and reels re-taken; 78 tests — newest mission log. Earlier the same day: open pipe ends are BORED (`detect_bores` on the main body and every secondary body, folded into the revolve loop by `body_section`; a container's cavity and a collar with a nut in it are not bores), hex/octagon/square NUTS on any axis are built as prisms (`find_nuts` / `nut_sections`), a flat bar that bends is one SWEEP of a designed section along two or three legs (`corner_spine` / `bar_along`, a lever), the CO₂ horn is refitted on its own points and cut hollow; valve scan→model 1.99 → 1.13 mm with its four bores, CO₂ extinguisher 95 → 96 %, the other eight unchanged; films and reels re-taken; 70 tests — newest mission log bullet. Before that, 2026-10-25: the model is painted the scan's own colour (`scanColor` from the texture; spec `"color": "scan"`), the inspection gates on the LARGEST unexplained patch and rings it on the review sheet (`largest_missing_patch` / `largest_excess_patch`), and `fit_features.py` fits designed parts instead of blobs — stadium / rectangle / hexagon / circle outlines, one tube per piece with its horn as a cone, hoops, and part names (hose, horn, lever, nut, lug…) in the captions; a wheel's rim dish no longer reads as an open container (the dish test runs before the open end); CO₂ extinguisher 92 → 95 %, bucket 77 → 96 %, films and reels re-taken. Before that, 2026-10-24: every axis of revolution: `fit_axes.py` finds a scan's axes from its normals and the tracer builds each body on its own axis — the valve goes from 65 % to 95 %, the hydrant's nozzles to 1 mm, the wheel's stand as bars, no more spikes to the apex, a hand-wheel's openings cut; `preview_model.py` rebuilds the model offline; all ten films and both reels re-taken — newest mission log bullet under 2026-10-20. Before that, 2026-10-22, the fidelity pass: the scan trace reads the surface finely, containers get a subtracted cavity, dished parts a traced half-section, and `fit_features.py` / `build_features.py` add the handles, hoses, levers and chains a revolve cannot make — can and bollard PASS, the rest 88–97 % except the out-of-round pail and drum and the two-axis valve; the film and the reel revolve the build's own half-section — all ten corpus films and both reels re-taken on the rebuilt models; scan-to-CAD builds are now inspected both ways with depth maps and a review sheet — `inspect_fit.py`, gating the films and the reel; arcs and hollow revolves in the scan pipeline; a C-clamp rebuilt from recipes to 0.05 mm — the newest mission log bullet under 2026-10-20; a corpus of ten Sketchfab scans built over MCP, graded and filmed; CAD import over MCP: STEP and IGES sew loose faces into solids and sheet bodies, exact bounds, DXF units and ellipses, an open-mesh notice, and agents import STEP / IGES / DXF / FCStd; an OCCT oracle, a live MCP runner and offline XCTests behind it; test pack 36 / 36, FreeCAD IDF + NIST corpus 32 / 32, IGES twins 4 / 4 — newest mission log. Also today: Deviation Preview — the Accuracy Report's colours on the part; the scan's profile straightened; `item.select`) — **Accuracy Report** (one body measured against
+Last updated: 2026-11-29 (THE THREE OPEN ISSUES — newest mission log: STEP writes faces painted on their own and reads names and colours back, #133 (`STEPPart`, `STEPKit.paintedFaces`; gotchas 67 and 68); an arrow drag no longer rebuilds the tool palette and the bottom bar on every step, #139 (`EditorViewModel.ToolOutline`; gotcha 66); build 1.5 (7). Before that: 2026-11-26 (IN-HOUSE REBUILD, SECOND BATCH — newest mission log: sheets on the Mac close from Done and Cancel, #117 (`dismissibleSheet`; gotchas 64 and 65); Blender 5 `.blend` files, zstd-compressed ones (`ZstdDecoder`, written here) and Principled BSDF materials import; OBJ export writes its `.mtl`, STEP carries body names and colours, both OBJ importers ear-clip concave faces; extruding a large closed spline no longer freezes (`SignatureNaming.capPair`); a refused command says why and `/v1/commands` marks what can run (`CommandAvailability`); an input-latency recorder (`Diagnostics/`, `/v1/latency`). Version 1.5 (build 6). Earlier the same day: the assistant panel takes an API key for Claude, OpenAI or Gemini, and offers the no-key MCP route to Claude Desktop / ChatGPT from the same panel: `AssistantProvider`, `OpenAIWire`, `GeminiWire` — newest mission log; none of it run against a real API yet. Same day: outside pull requests reverted and their fixes REBUILT IN-HOUSE, first batch: two-tap circle/ellipse/polygon #142, coplanar z-fighting #141, the gesture double-draw #139, 3MF import #137, names and materials in GLB/3MF/USDZ plus a direct USDZ writer and `item.rename` #133, OBJ as welded polygons — its own mission log, which also lists what is NOT rebuilt yet. Also the BUILT-IN ASSISTANT, #119: a panel beside the viewport where a person types and Claude builds in the open design on their own API key, on iPad, iPhone, Mac and the web; a notice before a key is saved; `Assistant/`, `UI/AssistantPanelView.swift`, `docs/BUILT_IN_ASSISTANT.md`; tool calls share one path with outside assistants through `AgentLocalCall`, and the bridge's device-only routes moved to `AgentBridgeDevice.swift` so the web engine compiles the rest unchanged; Mac sandbox may now make outgoing connections (#118); bundled modelling guide regenerated (#140) — newest mission log. Before that, 2026-10-27: scan-to-CAD: SECTIONS — every band's 36 sector medians fitted as an off-axis ellipse (`profile["sections"]`, `profile["roundness"]`), and a body one revolved profile cannot carry built as two-section `feature.loft`s through those ellipses, its cavity lofted into its own body and subtracted once; in the app the barrel 96.5 → 98.0 % (scan→model 7.14 → 2.98 mm) and the pail 95.9 → 97.1 %, the eight round parts unchanged to the digit; build/take limits an hour; 95 tests — newest mission log. Before that, 2026-10-26, later: PASSAGES — a branch's bore that the union filled where the parent is solid is read over the whole scan (`passage_depth` / `passage_record`, to its floor, capped a wall before the parent's far skin; record `bores[j].passage` {depthMM, rMM, floor, capped, seenMM, intoParentMM}) and cut AFTER every union by the build, the film, the reel and the preview (`passage_sections` / `cut_passage`); the valve's largest missing patch 1 015 → 550 mm², scan→model 1.13 → 1.00 mm, the nine other parts unchanged; films and reels re-taken; 78 tests — newest mission log. Earlier the same day: open pipe ends are BORED (`detect_bores` on the main body and every secondary body, folded into the revolve loop by `body_section`; a container's cavity and a collar with a nut in it are not bores), hex/octagon/square NUTS on any axis are built as prisms (`find_nuts` / `nut_sections`), a flat bar that bends is one SWEEP of a designed section along two or three legs (`corner_spine` / `bar_along`, a lever), the CO₂ horn is refitted on its own points and cut hollow; valve scan→model 1.99 → 1.13 mm with its four bores, CO₂ extinguisher 95 → 96 %, the other eight unchanged; films and reels re-taken; 70 tests — newest mission log bullet. Before that, 2026-10-25: the model is painted the scan's own colour (`scanColor` from the texture; spec `"color": "scan"`), the inspection gates on the LARGEST unexplained patch and rings it on the review sheet (`largest_missing_patch` / `largest_excess_patch`), and `fit_features.py` fits designed parts instead of blobs — stadium / rectangle / hexagon / circle outlines, one tube per piece with its horn as a cone, hoops, and part names (hose, horn, lever, nut, lug…) in the captions; a wheel's rim dish no longer reads as an open container (the dish test runs before the open end); CO₂ extinguisher 92 → 95 %, bucket 77 → 96 %, films and reels re-taken. Before that, 2026-10-24: every axis of revolution: `fit_axes.py` finds a scan's axes from its normals and the tracer builds each body on its own axis — the valve goes from 65 % to 95 %, the hydrant's nozzles to 1 mm, the wheel's stand as bars, no more spikes to the apex, a hand-wheel's openings cut; `preview_model.py` rebuilds the model offline; all ten films and both reels re-taken — newest mission log bullet under 2026-10-20. Before that, 2026-10-22, the fidelity pass: the scan trace reads the surface finely, containers get a subtracted cavity, dished parts a traced half-section, and `fit_features.py` / `build_features.py` add the handles, hoses, levers and chains a revolve cannot make — can and bollard PASS, the rest 88–97 % except the out-of-round pail and drum and the two-axis valve; the film and the reel revolve the build's own half-section — all ten corpus films and both reels re-taken on the rebuilt models; scan-to-CAD builds are now inspected both ways with depth maps and a review sheet — `inspect_fit.py`, gating the films and the reel; arcs and hollow revolves in the scan pipeline; a C-clamp rebuilt from recipes to 0.05 mm — the newest mission log bullet under 2026-10-20; a corpus of ten Sketchfab scans built over MCP, graded and filmed; CAD import over MCP: STEP and IGES sew loose faces into solids and sheet bodies, exact bounds, DXF units and ellipses, an open-mesh notice, and agents import STEP / IGES / DXF / FCStd; an OCCT oracle, a live MCP runner and offline XCTests behind it; test pack 36 / 36, FreeCAD IDF + NIST corpus 32 / 32, IGES twins 4 / 4 — newest mission log. Also today: Deviation Preview — the Accuracy Report's colours on the part; the scan's profile straightened; `item.select`) — **Accuracy Report** (one body measured against
 another: orthographic silhouette overlays per view, outline and surface
 deviation both ways; `Kernel/AccuracyKit.swift`, Views ▸ Accuracy Report…,
 `/v1/accuracy` + `/v1/accuracy/image`, MCP ops `accuracy` /
@@ -74,6 +74,95 @@ passes alone.
   every B-rep body's bounds with `BRepBndLib::AddOptimal` on exact geometry
   on every call, which a dense STEP import could make slow — cache on the
   body's mesh revision if an agent loop ever feels it.
+
+## Mission log — 2026-11-29, the three open issues (#133, #139, #117)
+
+The user: "finish fixing all these issues … and upload new versions to app
+store".
+
+**#133, the two STEP leftovers.**
+
+- *A face painted on its own leaves in its colour.* `STEPKit.paintedFaces(of:)`
+  meshes the body's solid with the kernel's face number on every triangle
+  (`renderMeshFaceChannel`), finds each face material's triangles on that
+  mesh, and gives a kernel face the colour covering more than half of it.
+  `OCCTBridge.writeSTEP(_:names:colors:faceColors:toPath:)` puts each such
+  face under the shape's label as a sub-shape with a surface colour.
+- *Names and colours are read back.* `readSTEP(fromPath:stats:parts:)` reads
+  through OCCT's XDE document (`STEPCAFControl_Reader`), walks its labels
+  (assemblies, references, sub-shapes) and returns one `OCCTImportedPart` per
+  shape: the product's name, the solid's colour, and a point, normal, colour
+  and area for every coloured face. The geometry goes through the same
+  collector as before (healing, stitching loose faces), so the import QA
+  pack reads exactly as it did. `STEPPart` (Swift) decides what a body gets:
+  the file's name unless it is a placeholder ("SOLID", "Open CASCADE STEP
+  translator …"), the solid's colour, or, when a file colours only faces,
+  the colour over the most area; faces that differ keep theirs as face
+  materials (128 at most, largest first). If the document reader takes
+  nothing from a file, the plain reader runs as before.
+- Tests: `STEPKitTests` (6 new): a painted face out and back, on a body that
+  is moved, turned and scaled, a file that colours only faces, placeholder
+  names, product names, and an assembly with a part placed twice
+  (`Fixtures/STEP/assembly-names-colours.step`).
+- Web: the OCCT module gained the same two entry points
+  (`occt/bridge`, openshape-cloud), so STEP from the browser carries names,
+  colours and painted faces too.
+
+**#139, what was left: SwiftUI on every step of an arrow drag.** Sampled
+with a slow scripted drag of the extrude arrow in the simulator (7 s at
+1 ms). Three things were rebuilt on every step, none of which changes
+during a drag:
+
+- the tool palette, through `canBeginPattern`, which read `toolContext`;
+- the whole bottom bar, because `NumericInputBar.body` read `toolContext`,
+  directly and through every `Binding(get:)` it made (gotcha 66);
+- the bar's text field, whose text was set on every step, which also made
+  the bar's `ViewThatFits` measure both of its layouts again.
+
+`EditorViewModel.ToolOutline` is the fix: what is armed and on what
+(kind, symmetric, the result override, sketch or face, the path and section
+counts), kept beside `toolContext` and written only when it differs. The
+palette, the bar and the status pills read the outline. The numbers are
+read by small views of their own: `ExtrudeDistanceField` with
+`ExtrudeDistanceWatcher` behind it, and `ToolNumberField` for the diameter,
+the offset plane's distance and the revolve angle. The extrude field
+follows a drag ten times a second (`ExtrudeDistanceEntry.mirror`); the pill
+on the arrow is still live.
+
+Measured the same way before and after (main-thread samples in a 7 s
+window, simulator, Debug): SwiftUI updates 516 → 206, of which the text
+field 51 → 14 and the bar's layout 58 → 19; the main thread idle 42 % → 58 %
+of the window. View bodies evaluated during the whole run, counted with
+`_printChanges`: the bar 210 → 11 (none of them from the drag), the palette
+per step → none. What a drag still costs is the drag: the arrow overlay,
+the viewport's scene update and the preview rebuild. In the simulator the
+largest block left on the main thread is the wait for a free drawable
+(about 13 % of the window before and after), which is the simulator's
+compositor and not something measured on a device.
+
+The run-loop numbers from `/v1/latency` barely moved in the simulator
+(median input-to-idle 18–19 ms before, 14–21 ms after, without the
+sampler): there a pass is as long as the wait for a drawable. They are the
+numbers to take on an iPad or a Mac.
+
+Tests: `ToolOutlineTests` (5): a drag leaves the outline unchanged, what
+the bar shows changes it, and the field's throttle (follows, settles before
+a button reads it, never overwrites typing).
+
+**#117** needed no code: `dismissibleSheet` has been on `main` since
+2026-11-26 and ships in this build.
+
+**Release.** Build number 7 (version 1.5), archived for iOS and the Mac.
+
+**Still open after this batch:**
+
+- #139 has not been measured on a device or on the reporter's Mac.
+- #117: a real click on a Mac sheet is still worth one look (gotcha 65).
+- STEP: a face's colour is matched to kernel faces by area, so a material
+  on part of a kernel face (an imported mesh region) is not written; a STEP
+  file's metallic and roughness do not exist in the format as OCCT reads it.
+- A `.blend` from Blender 3.x or 4.x has not been tried on a real file.
+- An assistant's OBJ and its MTL are two calls.
 
 ## Mission log — 2026-11-26, in-house rebuild, second batch
 
@@ -5633,6 +5722,40 @@ first differing frame is the one you want.
     the app report over loopback (the agent channel, or a POST to a local
     listener). The UI test target now builds for Mac Catalyst, for when
     Automation Mode is on.
+
+66. **Making a `Binding` reads it** (2026-11-29). `Binding(get:set:)` calls
+    the getter when it is created, to cache the value. So a body that
+    builds `Binding(get: { viewModel.toolContext?.distance ?? 0 }, …)` for
+    a child depends on `toolContext` itself, and is evaluated again every
+    time it changes, although the body never mentions it outside the
+    closure. That kept the bottom bar rebuilding on every step of an arrow
+    drag after its own reads had been removed (#139). Build such a binding
+    inside the small view that shows the value (`ToolNumberField`). To see
+    what re-evaluates a view, put `let _ = Self._printChanges()` at the top
+    of its body for a run; the app's output under a UI test can be had by
+    reopening `stdout` on a file at launch.
+
+67. **STEP through XDE** (2026-11-29). Two things cost time. A shape that
+    carries a placement (anything from `OCCTKernel.transformed` with a
+    non-identity transform) is stored by `XCAFDoc_ShapeTool::AddShape` as
+    the shape without its placement plus a reference that places it; the
+    label returned is the reference, and `AddSubShape` under it does
+    nothing. Put face sub-shapes under the referred label, using the faces
+    of the shape with its placement taken off (the order is the same). And
+    the STEP writer wraps long lines in the middle of an entity, so a test
+    that looks for `COLOUR_RGB('',r,g,b)` with a regular expression must
+    strip whitespace first, or it finds only the short ones.
+
+68. **A flat face tilted in space is not followed across its triangles**
+    (2026-11-29). `FaceTopology.planarFace` compares triangle normals in
+    single precision. On a kernel mesh of a solid that has been rotated in
+    space, the thin triangles of a cap have noisy normals and the flood
+    fill stops early (59 of a cap's 156 triangles in the case that showed
+    it). Meshes are normally kept in the body's own space, where faces are
+    mostly axis-aligned and this does not show. Resolve face materials on
+    the body's own mesh, not on a mesh of the placed solid
+    (`STEPKit.paintedFaces` does). A body modelled at an angle in its own
+    space could still hit this in face picking; not looked into.
 
 ## 4. Next missions (prioritized)
 
