@@ -115,7 +115,8 @@ what was done and what was found.
 **Translation**: machine translation by one translator agent per language,
 each working from a glossary it wrote first from the terms of established CAD
 software and Apple's own interface wording. Nobody who speaks these languages
-natively has reviewed it. The glossaries are not in the repository.
+natively has reviewed it. The glossaries are in `scripts/l10n/glossaries/`;
+give them to whoever translates new text so the terms stay the same.
 
 **Decisions worth knowing**
 

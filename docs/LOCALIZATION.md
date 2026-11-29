@@ -57,6 +57,10 @@ python3 scripts/l10n/catalog.py check                       # every key, every l
   (`python3 scripts/l10n/classify.py <objects> --only review`). `rules.py`
   holds what counts as visible text.
 
+`scripts/l10n/glossaries/<lang>.md` is each language's term list (tool names,
+geometry words, interface conventions). New text is translated against it so
+the same tool keeps the same name.
+
 `LocalizationTests` checks the helper, that the app carries every language,
 and that every name shown through `LKey` is in the catalog.
 
