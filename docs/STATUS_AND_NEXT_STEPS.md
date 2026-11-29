@@ -152,10 +152,18 @@ a button reads it, never overwrites typing).
 **#117** needed no code: `dismissibleSheet` has been on `main` since
 2026-11-26 and ships in this build.
 
-**Release.** Build number 7 (version 1.5), archived for iOS and the Mac.
+**Release.** Version 1.5, build 7: archived for iOS and the Mac and both
+uploaded to App Store Connect on 2026-11-29 (`xcodebuild -exportArchive`
+with `method: app-store-connect`, `destination: upload`). Not yet submitted
+for review: that needs the What's New text, review notes for the assistant
+panel, and the person's own look at the build. The web app has the same
+changes (openshape-cloud#23, live the same day). The upload warned that
+from April 2027 builds must use the iOS 27 SDK (Xcode 27).
 
 **Still open after this batch:**
 
+- 1.5 is uploaded, not submitted. Once it is out, the three issues get
+  their follow-up comments (drafted, not posted) and can be closed.
 - #139 has not been measured on a device or on the reporter's Mac.
 - #117: a real click on a Mac sheet is still worth one look (gotcha 65).
 - STEP: a face's colour is matched to kernel faces by area, so a material
