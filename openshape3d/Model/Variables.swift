@@ -60,7 +60,7 @@ nonisolated enum VariableTable {
 
             // Invalid name -> error, value 0, not added to the map.
             if !isValidName(trimmedName) {
-                errors[v.id] = "Invalid name '\(v.name)'"
+                errors[v.id] = L("Invalid name '\(v.name)'")
                 v.value = 0
                 resolved.append(v)
                 continue
@@ -70,7 +70,7 @@ nonisolated enum VariableTable {
             // we flag it and skip adding it so downstream refs use the earlier
             // definition's value.
             if seenNames.contains(trimmedName) {
-                errors[v.id] = "Duplicate name '\(trimmedName)'"
+                errors[v.id] = L("Duplicate name '\(trimmedName)'")
                 v.value = 0
                 resolved.append(v)
                 continue
@@ -87,9 +87,9 @@ nonisolated enum VariableTable {
                 let refs = ExpressionEvaluator.identifiers(in: v.expression)
                 let unresolved = refs.filter { values[$0] == nil }
                 if let missing = unresolved.sorted().first {
-                    errors[v.id] = "Unknown or forward reference '\(missing)'"
+                    errors[v.id] = L("Unknown or forward reference '\(missing)'")
                 } else {
-                    errors[v.id] = "Cannot evaluate '\(v.expression)'"
+                    errors[v.id] = L("Cannot evaluate '\(v.expression)'")
                 }
                 v.value = 0
                 // Reserve the name so a later duplicate is still flagged, but do

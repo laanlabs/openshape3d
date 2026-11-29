@@ -69,22 +69,22 @@ struct MaterialSheet: View {
                     ColorPicker("Color", selection: $color, supportsOpacity: false)
                         .accessibilityIdentifier("MaterialColorPicker")
                     sliderRow(
-                        "Metallic", value: $metallic,
+                        L("Metallic"), value: $metallic,
                         sliderID: "MaterialMetallicSlider",
                         valueID: "MaterialMetallicValue"
                     )
                     sliderRow(
-                        "Roughness", value: $roughness,
+                        L("Roughness"), value: $roughness,
                         sliderID: "MaterialRoughnessSlider",
                         valueID: "MaterialRoughnessValue"
                     )
                     sliderRow(
-                        "Opacity", value: $opacity,
+                        L("Opacity"), value: $opacity,
                         sliderID: "MaterialOpacitySlider",
                         valueID: "MaterialOpacityValue"
                     )
                     sliderRow(
-                        "Glow", value: $emission,
+                        L("Glow"), value: $emission,
                         sliderID: "MaterialGlowSlider",
                         valueID: "MaterialGlowValue"
                     )
@@ -173,7 +173,7 @@ struct MaterialSheet: View {
                     .foregroundStyle(.secondary)
             }
             Spacer()
-            Menu(image == nil ? "Choose Image…" : "Replace…") {
+            Menu(image == nil ? L("Choose Image…") : L("Replace…")) {
                 Button("Photos") { pickImage(fromPhotos: true) }
                 Button("Files") { pickImage(fromPhotos: false) }
             }
@@ -229,7 +229,7 @@ struct MaterialSheet: View {
                         RoundedRectangle(cornerRadius: 8)
                             .strokeBorder(Color.primary.opacity(0.15))
                     )
-                Text(preset.name)
+                Text(preset.displayName)
                     .font(.caption2)
                     .foregroundStyle(.primary)
                     .lineLimit(1)

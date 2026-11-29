@@ -126,9 +126,9 @@ nonisolated enum PrimitiveSpec: Codable, Equatable, Sendable {
 
     var displayName: String {
         switch self {
-        case .box: "Box"
-        case .cylinder: "Cylinder"
-        case .sphere: "Sphere"
+        case .box: L("Box")
+        case .cylinder: L("Cylinder")
+        case .sphere: L("Sphere")
         }
     }
 }

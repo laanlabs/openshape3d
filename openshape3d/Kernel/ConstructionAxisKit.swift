@@ -46,7 +46,7 @@ nonisolated struct ConstructionAxis: Identifiable, Codable, Equatable, Sendable 
         origin: SIMD3<Double>,
         direction: SIMD3<Double>,
         length: Double = 100,
-        name: String = "Axis",
+        name: String = L("Axis"),
         isHidden: Bool = false
     ) {
         let n = simd_length(direction)
@@ -237,17 +237,17 @@ nonisolated enum AxisConstruction: String, CaseIterable, Codable, Sendable {
 
     var title: String {
         switch self {
-        case .automatic: return "Axis"
-        case .twoPoints: return "Axis Through 2 Points"
-        case .twoPlanes: return "Axis Through 2 Planes"
-        case .cylinder: return "Axis of Cylinder/Cone"
-        case .alongEdge: return "Axis Along Edge"
-        case .perpendicularToFaceAtPoint: return "Axis Perpendicular to Face at Point"
+        case .automatic: return L("Axis")
+        case .twoPoints: return L("Axis Through 2 Points")
+        case .twoPlanes: return L("Axis Through 2 Planes")
+        case .cylinder: return L("Axis of Cylinder/Cone")
+        case .alongEdge: return L("Axis Along Edge")
+        case .perpendicularToFaceAtPoint: return L("Axis Perpendicular to Face at Point")
         }
     }
 
     /// Menu label: the automatic entry reads as a choice, not a bare noun.
-    var menuTitle: String { self == .automatic ? "Automatic" : title }
+    var menuTitle: String { self == .automatic ? L("Automatic") : title }
 
     var symbol: String {
         switch self {

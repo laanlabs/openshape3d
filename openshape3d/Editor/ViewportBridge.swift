@@ -143,9 +143,9 @@ enum SurfaceAnalysis: String, CaseIterable, Equatable {
 
     var title: String {
         switch self {
-        case .none: return "None"
-        case .zebra: return "Zebra"
-        case .curvature: return "Curvature Map"
+        case .none: return L("None")
+        case .zebra: return L("Zebra")
+        case .curvature: return L("Curvature Map")
         }
     }
 

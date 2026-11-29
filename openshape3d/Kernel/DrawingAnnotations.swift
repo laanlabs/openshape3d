@@ -38,9 +38,9 @@ nonisolated struct DrawingAnnotation: Identifiable, Codable, Equatable, Sendable
 
         var title: String {
             switch self {
-            case .horizontal: "Horizontal"
-            case .vertical: "Vertical"
-            case .aligned: "Aligned"
+            case .horizontal: L("Horizontal")
+            case .vertical: L("Vertical")
+            case .aligned: L("Aligned")
             }
         }
     }
@@ -59,11 +59,11 @@ nonisolated struct DrawingAnnotation: Identifiable, Codable, Equatable, Sendable
 
         var title: String {
             switch self {
-            case .none: "None"
-            case .symmetrical: "Symmetrical"
-            case .deviation: "Deviation"
-            case .limits: "Limits"
-            case .basic: "Basic"
+            case .none: L("None")
+            case .symmetrical: L("Symmetrical")
+            case .deviation: L("Deviation")
+            case .limits: L("Limits")
+            case .basic: L("Basic")
             }
         }
     }
@@ -141,9 +141,9 @@ nonisolated struct DrawingAnnotation: Identifiable, Codable, Equatable, Sendable
     /// How the Dimensions & Notes list names it: "40 mm", "Ø8 mm ±0.1",
     /// "R3 mm", "45°", "Note".
     @MainActor var listTitle: String {
-        guard kind != .note else { return "Note" }
-        guard kind != .centerline else { return "Centreline" }
-        guard kind != .boltCircle else { return "Bolt Circle" }
+        guard kind != .note else { return L("Note") }
+        guard kind != .centerline else { return L("Centreline") }
+        guard kind != .boltCircle else { return L("Bolt Circle") }
         let unit = AppSettings.shared.unit
         return DrawingAnnotationKit.valueString(self, format: { unit.compactLengthString(fromMM: $0) },
                                                 fixed: { unit.fixedLengthString(fromMM: $0, decimals: $1) })
@@ -203,11 +203,11 @@ nonisolated enum DrawingTool: String, CaseIterable, Sendable {
 
     var title: String {
         switch self {
-        case .move: "Move"
-        case .dimension: "Dimension"
-        case .note: "Note"
-        case .centerline: "Centreline"
-        case .boltCircle: "Bolt Circle"
+        case .move: L("Move")
+        case .dimension: L("Dimension")
+        case .note: L("Note")
+        case .centerline: L("Centreline")
+        case .boltCircle: L("Bolt Circle")
         }
     }
 }
@@ -594,7 +594,7 @@ nonisolated enum DrawingAnnotationKit {
 
     /// "Auto", "1", "0.1", "0.01" …
     static func precisionTitle(_ precision: Int?) -> String {
-        guard let p = precision else { return "Auto" }
+        guard let p = precision else { return L("Auto") }
         return p == 0 ? "1" : "0." + String(repeating: "0", count: p - 1) + "1"
     }
 

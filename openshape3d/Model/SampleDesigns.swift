@@ -35,16 +35,16 @@ nonisolated enum SampleDesigns {
     /// matching archive in the bundle is skipped, not shown.
     static let catalog: [Sample] = [
         Sample(id: "motorcycle-wheel", name: "Motorcycle Wheel",
-               blurb: "A revolved rim with patterned spoke holes, mirrored and unioned, on a rubber tyre.",
+               blurb: L("A revolved rim with patterned spoke holes, mirrored and unioned, on a rubber tyre."),
                systemImage: "circle.circle"),
         Sample(id: "mounting-plate", name: "Mounting Plate",
-               blurb: "Sketch, extrude, fillet and a boss: the four steps behind most parts.",
+               blurb: L("Sketch, extrude, fillet and a boss: the four steps behind most parts."),
                systemImage: "square.on.square.dashed"),
         Sample(id: "glass-bottle", name: "Glass Bottle",
-               blurb: "A spline profile revolved, shelled to a 2 mm wall and rounded at the lip.",
+               blurb: L("A spline profile revolved, shelled to a 2 mm wall and rounded at the lip."),
                systemImage: "waterbottle"),
         Sample(id: "plate-cam", name: "Plate Cam",
-               blurb: "A cycloidal motion law drawn as one closed spline and extruded.",
+               blurb: L("A cycloidal motion law drawn as one closed spline and extruded."),
                systemImage: "gearshape"),
     ]
 

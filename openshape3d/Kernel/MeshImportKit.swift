@@ -55,11 +55,11 @@ nonisolated enum MeshImportUnit: String, CaseIterable, Identifiable, Sendable {
 
     var label: String {
         switch self {
-        case .millimetres: return "Millimetres"
-        case .centimetres: return "Centimetres"
-        case .metres: return "Metres"
-        case .inches: return "Inches"
-        case .feet: return "Feet"
+        case .millimetres: return L("Millimetres")
+        case .centimetres: return L("Centimetres")
+        case .metres: return L("Metres")
+        case .inches: return L("Inches")
+        case .feet: return L("Feet")
         }
     }
 
@@ -132,9 +132,9 @@ nonisolated struct MeshImportProbe: Identifiable, Sendable {
     /// One sentence for the prompt about how sure the detection is.
     var unitNote: String {
         if unitIsDeclared {
-            return "\(format) files record their unit, and the detected choice matches the file. Change it only if you know the exporter got it wrong."
+            return L("\(format) files record their unit, and the detected choice matches the file. Change it only if you know the exporter got it wrong.")
         }
-        return "\(format) files don't record a unit. The detected choice is a guess from the model's size — pick the unit the file was made in."
+        return L("\(format) files don't record a unit. The detected choice is a guess from the model's size — pick the unit the file was made in.")
     }
 }
 
@@ -210,7 +210,7 @@ nonisolated enum MeshImportKit {
                         unitIsDeclared: inner.unitIsDeclared)
                 }
             }
-            throw MeshImportError.unsupportedFormat("zip without a .glb, .gltf, .usdz, .obj, .blend, .3mf or .stl inside")
+            throw MeshImportError.unsupportedFormat(L("zip without a .glb, .gltf, .usdz, .obj, .blend, .3mf or .stl inside"))
         default:
             throw MeshImportError.unsupportedFormat(ext)
         }

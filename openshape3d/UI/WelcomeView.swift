@@ -67,9 +67,9 @@ struct WelcomeView: View {
             Text("Welcome to OpenShape 3D")
                 .font(.largeTitle.weight(.bold))
                 .multilineTextAlignment(.center)
-            Text("Free, open-source solid modeling on a true B-rep kernel. "
+            Text(L("Free, open-source solid modeling on a true B-rep kernel. "
                  + "Sketch with exact dimensions, push and pull real solids, "
-                 + "and keep every step editable.")
+                 + "and keep every step editable."))
                 .font(.body)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -93,17 +93,17 @@ struct WelcomeView: View {
     private var features: some View {
         VStack(alignment: .leading, spacing: 18) {
             FeatureRow(systemImage: "pencil.and.ruler",
-                       title: "Sketch precisely",
-                       detail: "Lines, arcs, splines and constraints that hold. Type a dimension and the sketch follows.")
+                       title: L("Sketch precisely"),
+                       detail: L("Lines, arcs, splines and constraints that hold. Type a dimension and the sketch follows."))
             FeatureRow(systemImage: "cube",
-                       title: "Model real solids",
-                       detail: "Extrude, revolve, sweep, loft, fillet, shell and boolean on analytic B-rep geometry.")
+                       title: L("Model real solids"),
+                       detail: L("Extrude, revolve, sweep, loft, fillet, shell and boolean on analytic B-rep geometry."))
             FeatureRow(systemImage: "clock.arrow.circlepath",
-                       title: "Change anything, any time",
-                       detail: "Every feature stays in the history. Edit a radius and the whole model rebuilds.")
+                       title: L("Change anything, any time"),
+                       detail: L("Every feature stays in the history. Edit a radius and the whole model rebuilds."))
             FeatureRow(systemImage: "square.and.arrow.up",
-                       title: "Your files stay yours",
-                       detail: "Export STEP, STL, 3MF, OBJ and DXF. No account, no cloud, no subscription.")
+                       title: L("Your files stay yours"),
+                       detail: L("Export STEP, STL, 3MF, OBJ and DXF. No account, no cloud, no subscription."))
         }
     }
 

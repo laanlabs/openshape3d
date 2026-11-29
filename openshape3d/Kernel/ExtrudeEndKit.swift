@@ -27,9 +27,9 @@ nonisolated enum ExtrudeEnd: String, Codable, CaseIterable, Sendable {
 
     var title: String {
         switch self {
-        case .blind: "Blind"
-        case .throughAll: "Through All"
-        case .upToNext: "Up To Next"
+        case .blind: L("Blind")
+        case .throughAll: L("Through All")
+        case .upToNext: L("Up To Next")
         }
     }
 }

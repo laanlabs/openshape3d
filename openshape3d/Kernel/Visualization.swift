@@ -23,9 +23,9 @@ nonisolated struct VisualizationEnvironment: Codable, Equatable, Sendable {
 
         var title: String {
             switch self {
-            case .environment: "Environment"
-            case .color: "Color"
-            case .transparent: "Transparent"
+            case .environment: L("Environment")
+            case .color: L("Color")
+            case .transparent: L("Transparent")
             }
         }
     }
@@ -114,22 +114,22 @@ nonisolated struct EnvironmentPreset: Identifiable, Sendable {
     var id: String { name }
 
     static let library: [EnvironmentPreset] = [
-        EnvironmentPreset(name: "Studio", sky: SIMD3(1.0, 1.0, 1.04), ground: SIMD3(0.62, 0.60, 0.58),
+        EnvironmentPreset(name: LMark("Studio"), sky: SIMD3(1.0, 1.0, 1.04), ground: SIMD3(0.62, 0.60, 0.58),
                           sun: SIMD3(1, 1, 1), backgroundTop: SIMD3(0.96, 0.96, 0.97),
                           backgroundBottom: SIMD3(0.80, 0.81, 0.83), lightRotation: 35, sunElevation: 50),
-        EnvironmentPreset(name: "Daylight", sky: SIMD3(0.80, 0.90, 1.05), ground: SIMD3(0.55, 0.52, 0.45),
+        EnvironmentPreset(name: LMark("Daylight"), sky: SIMD3(0.80, 0.90, 1.05), ground: SIMD3(0.55, 0.52, 0.45),
                           sun: SIMD3(1.05, 1.0, 0.92), backgroundTop: SIMD3(0.55, 0.74, 0.95),
                           backgroundBottom: SIMD3(0.90, 0.93, 0.96), lightRotation: 60, sunElevation: 60),
-        EnvironmentPreset(name: "Sunset", sky: SIMD3(0.85, 0.65, 0.60), ground: SIMD3(0.40, 0.30, 0.30),
+        EnvironmentPreset(name: LMark("Sunset"), sky: SIMD3(0.85, 0.65, 0.60), ground: SIMD3(0.40, 0.30, 0.30),
                           sun: SIMD3(1.15, 0.72, 0.42), backgroundTop: SIMD3(0.32, 0.30, 0.52),
                           backgroundBottom: SIMD3(0.98, 0.62, 0.40), lightRotation: 110, sunElevation: 12),
-        EnvironmentPreset(name: "Overcast", sky: SIMD3(0.92, 0.93, 0.95), ground: SIMD3(0.70, 0.70, 0.70),
+        EnvironmentPreset(name: LMark("Overcast"), sky: SIMD3(0.92, 0.93, 0.95), ground: SIMD3(0.70, 0.70, 0.70),
                           sun: SIMD3(0.55, 0.56, 0.58), backgroundTop: SIMD3(0.82, 0.83, 0.85),
                           backgroundBottom: SIMD3(0.70, 0.71, 0.73), lightRotation: 20, sunElevation: 75),
-        EnvironmentPreset(name: "Warm Interior", sky: SIMD3(1.0, 0.92, 0.82), ground: SIMD3(0.55, 0.45, 0.38),
+        EnvironmentPreset(name: LMark("Warm Interior"), sky: SIMD3(1.0, 0.92, 0.82), ground: SIMD3(0.55, 0.45, 0.38),
                           sun: SIMD3(1.05, 0.88, 0.70), backgroundTop: SIMD3(0.93, 0.88, 0.82),
                           backgroundBottom: SIMD3(0.72, 0.64, 0.56), lightRotation: 300, sunElevation: 35),
-        EnvironmentPreset(name: "Night", sky: SIMD3(0.30, 0.34, 0.48), ground: SIMD3(0.12, 0.12, 0.16),
+        EnvironmentPreset(name: LMark("Night"), sky: SIMD3(0.30, 0.34, 0.48), ground: SIMD3(0.12, 0.12, 0.16),
                           sun: SIMD3(0.70, 0.78, 1.0), backgroundTop: SIMD3(0.04, 0.05, 0.10),
                           backgroundBottom: SIMD3(0.14, 0.16, 0.24), lightRotation: 220, sunElevation: 40),
     ]
@@ -205,7 +205,7 @@ nonisolated enum DepthOfFieldKit {
 }
 
 struct SetVisualizationEnvironmentCommand: DocumentCommand {
-    let title = "Environment"
+    let title = L("Environment")
     let old: VisualizationEnvironment
     let new: VisualizationEnvironment
 

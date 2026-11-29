@@ -34,7 +34,7 @@ struct NumericInputBar: View {
             viewModel.commitTool()
         } else {
             viewModel.errorMessage =
-                "Couldn't read \"\(extrudeEntry.text)\" as a distance."
+                L("Couldn't read \"\(extrudeEntry.text)\" as a distance.")
         }
     }
 
@@ -156,7 +156,7 @@ struct NumericInputBar: View {
             Text("Scale")
                 .font(.headline)
                 .fixedSize()
-            BarHint("Uniform, about the body pivot")
+            BarHint(L("Uniform, about the body pivot"))
 
             HStack(spacing: 6) {
                 Text("Factor")
@@ -166,7 +166,7 @@ struct NumericInputBar: View {
                 // A multiplier, not a length — `.plain` so the display unit
                 // never scales it.
                 ExpressionValueField(
-                    placeholder: "Factor",
+                    placeholder: L("Factor"),
                     value: Binding(
                         get: { viewModel.scalePendingFactor },
                         set: { viewModel.scalePendingFactor = $0 }
@@ -206,7 +206,7 @@ struct NumericInputBar: View {
             Text("Rotate")
                 .font(.headline)
                 .fixedSize()
-            BarHint("Drag to rotate (5° steps), or type an angle")
+            BarHint(L("Drag to rotate (5° steps), or type an angle"))
 
             HStack(spacing: 6) {
                 Text("Angle")
@@ -214,7 +214,7 @@ struct NumericInputBar: View {
                     .foregroundStyle(.barLabel)
                     .fixedSize()
                 ExpressionValueField(
-                    placeholder: "Angle",
+                    placeholder: L("Angle"),
                     value: Binding(
                         get: { viewModel.rotateAxisState?.angleDegrees ?? 0 },
                         set: { viewModel.setRotateAngle($0) }
@@ -268,7 +268,7 @@ struct NumericInputBar: View {
                 // way in. The range lives in `clamp` rather than the setter so
                 // the field knows about it too.
                 ExpressionValueField(
-                    placeholder: "Count",
+                    placeholder: L("Count"),
                     value: Binding(
                         get: { Double(viewModel.patternState?.count ?? 3) },
                         set: { viewModel.patternState?.count = Int($0.rounded()) }
@@ -290,7 +290,7 @@ struct NumericInputBar: View {
                     // conversion itself, so wrapping in `unit.binding` here
                     // would convert twice.
                     ExpressionValueField(
-                        placeholder: "Spacing",
+                        placeholder: L("Spacing"),
                         value: Binding(
                             get: { viewModel.patternState?.spacing ?? 6 },
                             set: { viewModel.patternState?.spacing = $0 }
@@ -308,7 +308,7 @@ struct NumericInputBar: View {
                         .foregroundStyle(.barLabel)
                         .fixedSize()
                     ExpressionValueField(
-                        placeholder: "Angle",
+                        placeholder: L("Angle"),
                         value: Binding(
                             get: { viewModel.patternState?.totalAngle ?? 360 },
                             set: { viewModel.patternState?.totalAngle = $0 }
@@ -345,7 +345,7 @@ struct NumericInputBar: View {
             set: { viewModel.patternState?.kind = $0 }
         )) {
             ForEach(EditorViewModel.PatternState.Kind.allCases, id: \.self) { kind in
-                Text(kind.rawValue).tag(kind)
+                Text(LKey(kind.rawValue)).tag(kind)
             }
         }
         .pickerStyle(.segmented)
@@ -465,7 +465,7 @@ struct NumericInputBar: View {
                     .foregroundStyle(.barLabel)
                     .fixedSize()
                 ExpressionValueField(
-                    placeholder: "Size",
+                    placeholder: L("Size"),
                     value: Binding(
                         get: {
                             viewModel.selectedImage.map { max($0.width, $0.height) }
@@ -503,7 +503,7 @@ struct NumericInputBar: View {
             Text("Polygon")
                 .font(.headline)
                 .fixedSize()
-            BarHint("Drag from center to a vertex")
+            BarHint(L("Drag from center to a vertex"))
 
             HStack(spacing: 6) {
                 Text("Sides")
@@ -511,7 +511,7 @@ struct NumericInputBar: View {
                     .foregroundStyle(.barLabel)
                     .fixedSize()
                 ExpressionValueField(
-                    placeholder: "Sides",
+                    placeholder: L("Sides"),
                     value: Binding(
                         get: { Double(viewModel.polygonSides) },
                         set: { viewModel.polygonSides = Int($0.rounded()) }
@@ -548,7 +548,7 @@ struct NumericInputBar: View {
                     .foregroundStyle(.barLabel)
                     .fixedSize()
                 ToolNumberField(
-                    placeholder: "Diameter", kind: .length, width: 100, identifier: "RadialDiameterField",
+                    placeholder: L("Diameter"), kind: .length, width: 100, identifier: "RadialDiameterField",
                     get: { 2 * (radius + (viewModel.toolContext?.distance ?? 0)) },
                     set: { viewModel.setExtrudeDistance($0 / 2 - radius) },
                     onSubmit: { viewModel.commitTool() }
@@ -655,7 +655,7 @@ struct NumericInputBar: View {
                 if extrudeEntry.isFocused
                     || extrudeEntry.text != Self.extrudeDistanceDisplay(currentExtrudeDistance) {
                     guard applyExtrudeDistanceText() else {
-                        viewModel.errorMessage = "Couldn't read \"\(extrudeEntry.text)\" as a distance."
+                        viewModel.errorMessage = L("Couldn't read \"\(extrudeEntry.text)\" as a distance.")
                         return
                     }
                 }
@@ -676,7 +676,7 @@ struct NumericInputBar: View {
                     set: { viewModel.setBooleanOverride($0) }
                 )) {
                     ForEach(BooleanOverride.allCases, id: \.self) { kind in
-                        Text(kind.rawValue).tag(kind)
+                        Text(LKey(kind.rawValue)).tag(kind)
                     }
                 }
                 .pickerStyle(.segmented)
@@ -699,8 +699,8 @@ struct NumericInputBar: View {
                 .font(.headline)
                 .fixedSize()
             Text(count == 0
-                ? "Tap sketch lines or arcs to build the path"
-                : "\(count) path segment\(count == 1 ? "" : "s")")
+                ? L("Tap sketch lines or arcs to build the path")
+                : LCount(count, one: "\(count) path segment", other: "\(count) path segments"))
                 .font(.caption)
                 .foregroundStyle(.barLabel)
                 .fixedSize()
@@ -727,7 +727,7 @@ struct NumericInputBar: View {
             Text("Loft")
                 .font(.headline)
                 .fixedSize()
-            Text("\(count) section\(count == 1 ? "" : "s") — tap more profile fills")
+            Text(LCount(count, one: "\(count) section — tap more profile fills", other: "\(count) sections — tap more profile fills"))
                 .font(.caption)
                 .foregroundStyle(.barLabel)
                 .fixedSize()
@@ -751,7 +751,7 @@ struct NumericInputBar: View {
             Text("Offset Plane")
                 .font(.headline)
                 .fixedSize()
-            BarHint("Drag the arrow, or type a distance")
+            BarHint(L("Drag the arrow, or type a distance"))
 
             HStack(spacing: 6) {
                 Text("Distance")
@@ -759,7 +759,7 @@ struct NumericInputBar: View {
                     .foregroundStyle(.barLabel)
                     .fixedSize()
                 ToolNumberField(
-                    placeholder: "Distance", kind: .length, width: 90, identifier: "OffsetPlaneDistanceField",
+                    placeholder: L("Distance"), kind: .length, width: 90, identifier: "OffsetPlaneDistanceField",
                     get: { viewModel.toolContext?.distance ?? 0 },
                     set: { viewModel.setOffsetPlaneDistance($0) },
                     onSubmit: { viewModel.commitTool() }
@@ -783,7 +783,7 @@ struct NumericInputBar: View {
             Text("Revolve")
                 .font(.headline)
                 .fixedSize()
-            BarHint("Drag to sweep, or type an angle")
+            BarHint(L("Drag to sweep, or type an angle"))
 
             HStack(spacing: 6) {
                 Text("Angle")
@@ -791,7 +791,7 @@ struct NumericInputBar: View {
                     .foregroundStyle(.barLabel)
                     .fixedSize()
                 ToolNumberField(
-                    placeholder: "Angle", kind: .plain, width: 90, identifier: "RevolveAngleField",
+                    placeholder: L("Angle"), kind: .plain, width: 90, identifier: "RevolveAngleField",
                     get: { viewModel.toolContext?.angle ?? 360 },
                     set: { viewModel.setRevolveAngle($0) },
                     onSubmit: { viewModel.commitTool() }
@@ -1028,17 +1028,17 @@ struct HelixOptionsSheet: View {
                 // count, so it stays `.plain`.
                 LabeledContent("Radius") {
                     ExpressionValueField(
-                        placeholder: "Radius", value: $radius, kind: .length,
+                        placeholder: L("Radius"), value: $radius, kind: .length,
                         clamp: 0.001...1e6, width: 90, identifier: "HelixRadius")
                 }
                 LabeledContent("Pitch") {
                     ExpressionValueField(
-                        placeholder: "Pitch", value: $pitch, kind: .length,
+                        placeholder: L("Pitch"), value: $pitch, kind: .length,
                         clamp: 0.001...1e6, width: 90, identifier: "HelixPitch")
                 }
                 LabeledContent("Turns") {
                     ExpressionValueField(
-                        placeholder: "Turns", value: $turns, kind: .plain,
+                        placeholder: L("Turns"), value: $turns, kind: .plain,
                         clamp: 0.01...1000, width: 90, identifier: "HelixTurns")
                 }
             }

@@ -1,0 +1,3381 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "\n" : {
+      "extractionState" : "manual"
+    },
+    "  (mesh)" : {
+      "extractionState" : "manual"
+    },
+    " Copy" : {
+      "extractionState" : "manual"
+    },
+    " Rectangle" : {
+      "extractionState" : "manual"
+    },
+    " The mouse wheel zooms; a trackpad pans with two fingers and pinches to zoom." : {
+      "extractionState" : "manual"
+    },
+    "\"%@\" isn't a valid variable name." : {
+      "extractionState" : "manual"
+    },
+    "%" : {},
+    "%.0f%% within tolerance · %.0f%% missing · %.0f%% excess" : {
+      "extractionState" : "manual"
+    },
+    "%.1f%% of %d points" : {
+      "extractionState" : "manual"
+    },
+    "%.1f%% within %.2f mm · bias %+.2f mm" : {
+      "extractionState" : "manual"
+    },
+    "%@\n\nReport ID %@. Keep it if you follow up by email." : {},
+    "%@   %@" : {},
+    "%@ (%@ of %@)" : {
+      "extractionState" : "manual"
+    },
+    "%@ (%@ open edge)" : {
+      "extractionState" : "manual"
+    },
+    "%@ (%@ open edges)" : {
+      "extractionState" : "manual"
+    },
+    "%@ (%@)" : {},
+    "%@ (Version %@)" : {
+      "extractionState" : "manual"
+    },
+    "%@ are selected" : {
+      "extractionState" : "manual"
+    },
+    "%@ bodies" : {
+      "extractionState" : "manual"
+    },
+    "%@ bodies selected" : {
+      "extractionState" : "manual"
+    },
+    "%@ body" : {
+      "extractionState" : "manual"
+    },
+    "%@ body selected" : {
+      "extractionState" : "manual"
+    },
+    "%@ conflicts with %@ — not added." : {
+      "extractionState" : "manual"
+    },
+    "%@ conflicts with the existing constraints — not added." : {
+      "extractionState" : "manual"
+    },
+    "%@ constraints on the trimmed span were removed" : {
+      "extractionState" : "manual"
+    },
+    "%@ declined this request, so nothing was changed. Try asking in a different way." : {
+      "extractionState" : "manual"
+    },
+    "%@ design" : {
+      "extractionState" : "manual"
+    },
+    "%@ designs" : {
+      "extractionState" : "manual"
+    },
+    "%@ did not answer in time. Try again." : {
+      "extractionState" : "manual"
+    },
+    "%@ edge selected" : {
+      "extractionState" : "manual"
+    },
+    "%@ edges selected" : {
+      "extractionState" : "manual"
+    },
+    "%@ Export" : {},
+    "%@ face open" : {
+      "extractionState" : "manual"
+    },
+    "%@ face selected" : {
+      "extractionState" : "manual"
+    },
+    "%@ face to delete" : {
+      "extractionState" : "manual"
+    },
+    "%@ faces open" : {
+      "extractionState" : "manual"
+    },
+    "%@ faces selected" : {
+      "extractionState" : "manual"
+    },
+    "%@ faces to delete" : {
+      "extractionState" : "manual"
+    },
+    "%@ files don't record a unit. The detected choice is a guess from the model's size — pick the unit the file was made in." : {
+      "extractionState" : "manual"
+    },
+    "%@ files record their unit, and the detected choice matches the file. Change it only if you know the exporter got it wrong." : {
+      "extractionState" : "manual"
+    },
+    "%@ folder" : {
+      "extractionState" : "manual"
+    },
+    "%@ folders" : {
+      "extractionState" : "manual"
+    },
+    "%@ item(s) in this project couldn't be read by this version of the app. They stay safely stored and are hidden from the editor; nothing has been deleted.\n                " : {
+      "extractionState" : "manual"
+    },
+    "%@ of %@ edges can't take this size — try a smaller value or fewer edges" : {
+      "extractionState" : "manual"
+    },
+    "%@ open surface imported as a sheet, not a solid — booleans and STEP export need closed solids." : {
+      "extractionState" : "manual"
+    },
+    "%@ open surfaces imported as sheets, not solids — booleans and STEP export need closed solids." : {
+      "extractionState" : "manual"
+    },
+    "%@ part, %@ triangles" : {
+      "extractionState" : "manual"
+    },
+    "%@ parts, %@ triangles" : {
+      "extractionState" : "manual"
+    },
+    "%@ path segment" : {
+      "extractionState" : "manual"
+    },
+    "%@ path segments" : {
+      "extractionState" : "manual"
+    },
+    "%@ runs here with an API key from your own %@ account. When you use it, your messages and what it reads from this design to do the work (sizes, sketches, and pictures of the viewport) are sent from this device straight to %@, and %@ bills your key for the usage." : {
+      "extractionState" : "manual"
+    },
+    "%@ section — tap more profile fills" : {
+      "extractionState" : "manual"
+    },
+    "%@ sections — tap more profile fills" : {
+      "extractionState" : "manual"
+    },
+    "%@ sent an empty reply. Try sending the message again." : {
+      "extractionState" : "manual"
+    },
+    "%@ shape could not be healed and was left out." : {
+      "extractionState" : "manual"
+    },
+    "%@ shape(s) opened without some detail this version couldn't read. The stored data is kept untouched, so nothing is lost.\n                " : {
+      "extractionState" : "manual"
+    },
+    "%@ shapes could not be healed and were left out." : {
+      "extractionState" : "manual"
+    },
+    "%@ sides" : {
+      "extractionState" : "manual"
+    },
+    "%@ skipped %@ mesh-only bodies (%@%@)." : {
+      "extractionState" : "manual"
+    },
+    "%@ skipped %@ mesh-only body (%@%@)." : {
+      "extractionState" : "manual"
+    },
+    "%@ stops working here until a key is added again. The key itself is not deleted from your %@ account." : {
+      "extractionState" : "manual"
+    },
+    "%@ subfolder" : {
+      "extractionState" : "manual"
+    },
+    "%@ subfolders" : {
+      "extractionState" : "manual"
+    },
+    "%@ view" : {
+      "extractionState" : "manual"
+    },
+    "%@ was the shortcut for “%@”, which now has none." : {
+      "extractionState" : "manual"
+    },
+    "%@'s service stopped the reply: %@" : {
+      "extractionState" : "manual"
+    },
+    "%@, %@ of %@" : {
+      "extractionState" : "manual"
+    },
+    "%@. Show a sketch first: a hidden sketch is not offered as a profile." : {
+      "extractionState" : "manual"
+    },
+    "%@: nothing ahead of the sketch along the extrude direction." : {
+      "extractionState" : "manual"
+    },
+    "%lld selected" : {},
+    "%lld views" : {},
+    "%lld × %lld" : {},
+    "%lld%%" : {},
+    "%lld°" : {},
+    "%lld×" : {},
+    "(the model is slightly oversized)." : {
+      "extractionState" : "manual"
+    },
+    "(the model is slightly undersized)." : {
+      "extractionState" : "manual"
+    },
+    "+%.0f mm · model is missing this" : {
+      "extractionState" : "manual"
+    },
+    ", %@ textured" : {
+      "extractionState" : "manual"
+    },
+    ", +%@ more" : {
+      "extractionState" : "manual"
+    },
+    ", detected" : {
+      "extractionState" : "manual"
+    },
+    ", selected" : {
+      "extractionState" : "manual"
+    },
+    "0° shows the model orthographically, without perspective." : {},
+    "1 constraint on the trimmed span was removed" : {
+      "extractionState" : "manual"
+    },
+    "1 plane" : {
+      "extractionState" : "manual"
+    },
+    "1. … 2. … 3. …" : {},
+    "2D" : {},
+    "2D Section View" : {
+      "extractionState" : "manual"
+    },
+    "2×" : {},
+    "3-Point Angle" : {
+      "extractionState" : "manual"
+    },
+    "3MF" : {},
+    "4×" : {},
+    "95%% within %.2f mm · max %.2f mm" : {
+      "extractionState" : "manual"
+    },
+    "=" : {},
+    "= %@" : {},
+    "A click selects one item; Shift-click adds to the selection or takes away." : {},
+    "A cycloidal motion law drawn as one closed spline and extruded." : {
+      "extractionState" : "manual"
+    },
+    "A named version is kept until you delete the design. Leave the name empty to take it off." : {},
+    "A radial push/pull follows a cylindrical face — re-pick is planar-only for now." : {
+      "extractionState" : "manual"
+    },
+    "A revolved rim with patterned spoke holes, mirrored and unioned, on a rubber tyre." : {
+      "extractionState" : "manual"
+    },
+    "A sketch is already open or being placed." : {
+      "extractionState" : "manual"
+    },
+    "A spline profile revolved, shelled to a 2 mm wall and rounded at the lip." : {
+      "extractionState" : "manual"
+    },
+    "A value is needed but none is given." : {
+      "extractionState" : "manual"
+    },
+    "A variable named \"%@\" already exists." : {
+      "extractionState" : "manual"
+    },
+    "ABCDEFGHJKLMNPRSTUVWXYZ" : {
+      "extractionState" : "manual"
+    },
+    "ABS Black" : {
+      "extractionState" : "manual"
+    },
+    "ABS White" : {
+      "extractionState" : "manual"
+    },
+    "Absolute" : {
+      "extractionState" : "manual"
+    },
+    "Accuracy Report" : {
+      "extractionState" : "manual"
+    },
+    "Accuracy Report…" : {},
+    "Across" : {},
+    "Add" : {},
+    "Add %@" : {
+      "extractionState" : "manual"
+    },
+    "Add Axis" : {
+      "extractionState" : "manual"
+    },
+    "Add Axis - 2 Planes" : {
+      "extractionState" : "manual"
+    },
+    "Add Axis - 2 Points" : {
+      "extractionState" : "manual"
+    },
+    "Add Axis - Along Edge" : {
+      "extractionState" : "manual"
+    },
+    "Add Axis - Cylinder/Cone" : {
+      "extractionState" : "manual"
+    },
+    "Add Axis - Perpendicular to Face at Point" : {
+      "extractionState" : "manual"
+    },
+    "Add Decal" : {
+      "extractionState" : "manual"
+    },
+    "Add Detail View" : {},
+    "Add Feature" : {
+      "extractionState" : "manual"
+    },
+    "Add Field" : {},
+    "Add Logo…" : {
+      "extractionState" : "manual"
+    },
+    "Add Plane" : {},
+    "Add Plane - 3 Points" : {
+      "extractionState" : "manual"
+    },
+    "Add Plane - Angle" : {
+      "extractionState" : "manual"
+    },
+    "Add Plane - Midplane" : {
+      "extractionState" : "manual"
+    },
+    "Add Plane - Offset" : {
+      "extractionState" : "manual"
+    },
+    "Add Plane - On Curve at Point" : {
+      "extractionState" : "manual"
+    },
+    "Add Plane - Parallel to Face at Point" : {
+      "extractionState" : "manual"
+    },
+    "Add Plane - Perpendicular to Edge at Point" : {
+      "extractionState" : "manual"
+    },
+    "Add Sample Designs" : {},
+    "Add Section View" : {},
+    "Add Sheet" : {},
+    "Add Sketch" : {
+      "extractionState" : "manual"
+    },
+    "Add to Claude Desktop…" : {},
+    "Add Variable" : {
+      "extractionState" : "manual"
+    },
+    "Address copied. In ChatGPT (Codex), add it as an MCP server and use the pairing code as the bearer token." : {
+      "extractionState" : "manual"
+    },
+    "Adjust arc radius" : {},
+    "Adjust circle radius" : {},
+    "AI Assistant" : {},
+    "Align" : {
+      "extractionState" : "manual"
+    },
+    "Aligned" : {
+      "extractionState" : "manual"
+    },
+    "Alignment" : {},
+    "All %@ sketches with a closed profile are hidden" : {
+      "extractionState" : "manual"
+    },
+    "All axes are in folders" : {
+      "extractionState" : "manual"
+    },
+    "All bodies are in folders" : {
+      "extractionState" : "manual"
+    },
+    "All Categories" : {},
+    "All images are in folders" : {
+      "extractionState" : "manual"
+    },
+    "All planes are in folders" : {
+      "extractionState" : "manual"
+    },
+    "All six views" : {},
+    "All sketches are in folders" : {
+      "extractionState" : "manual"
+    },
+    "All Visible Bodies" : {
+      "extractionState" : "manual"
+    },
+    "Along Edge" : {
+      "extractionState" : "manual"
+    },
+    "Aluminum" : {
+      "extractionState" : "manual"
+    },
+    "Always Radius" : {
+      "extractionState" : "manual"
+    },
+    "Always Show Constraints" : {},
+    "Always Show Dimensions" : {},
+    "An accuracy report compares two bodies, and the design has %@." : {
+      "extractionState" : "manual"
+    },
+    "Anchored Sketch Entity" : {},
+    "Angle" : {
+      "extractionState" : "manual"
+    },
+    "Angle " : {
+      "extractionState" : "manual"
+    },
+    "Angle must be between 0° and %@°." : {
+      "extractionState" : "manual"
+    },
+    "Angle Snap" : {},
+    "Anodized Black" : {
+      "extractionState" : "manual"
+    },
+    "ANSI (third angle)" : {
+      "extractionState" : "manual"
+    },
+    "Anti-Aliasing" : {},
+    "Anyone with the link can open the design for 24 hours; then it's deleted. Nothing else is sent, and your design stays on this device." : {},
+    "Appearance" : {},
+    "Apply" : {},
+    "Apply To" : {},
+    "AR Preview" : {},
+    "Arc" : {
+      "extractionState" : "manual"
+    },
+    "Architectural (e.g. 1' - 4 1/2\")" : {
+      "extractionState" : "manual"
+    },
+    "Area" : {
+      "extractionState" : "manual"
+    },
+    "Area reference / model" : {},
+    "As placed" : {
+      "extractionState" : "manual"
+    },
+    "Ask Claude or ChatGPT on this Mac for a part — “design a flowerpot I can 3D print” — and it models it here, then saves an STL to Downloads. Only apps on this Mac that have your pairing code can connect, and only while this is on." : {
+      "extractionState" : "manual"
+    },
+    "Ask for a part or a change" : {},
+    "Ask for a part, or for a change to what is here." : {},
+    "Assistant" : {
+      "extractionState" : "manual"
+    },
+    "Assistant Apps" : {},
+    "Assistant Options" : {},
+    "At the top level." : {
+      "extractionState" : "manual"
+    },
+    "Attach this design (.os3d)" : {},
+    "Auto" : {
+      "extractionState" : "manual"
+    },
+    "Auto-Constrain" : {},
+    "Auto-Constrain Settings…" : {},
+    "Automatic" : {
+      "extractionState" : "manual"
+    },
+    "Axes" : {
+      "extractionState" : "manual"
+    },
+    "Axis" : {
+      "extractionState" : "manual"
+    },
+    "Axis %@" : {
+      "extractionState" : "manual"
+    },
+    "Axis Along Edge" : {
+      "extractionState" : "manual"
+    },
+    "Axis of Cylinder/Cone" : {
+      "extractionState" : "manual"
+    },
+    "Axis Perpendicular to Face at Point" : {
+      "extractionState" : "manual"
+    },
+    "Axis Through 2 Planes" : {
+      "extractionState" : "manual"
+    },
+    "Axis Through 2 Points" : {
+      "extractionState" : "manual"
+    },
+    "Back" : {
+      "extractionState" : "manual"
+    },
+    "Background" : {
+      "extractionState" : "manual"
+    },
+    "Background Color" : {},
+    "Basic" : {
+      "extractionState" : "manual"
+    },
+    "Before restoring version %@" : {
+      "extractionState" : "manual"
+    },
+    "Before you add a key" : {},
+    "Bias" : {},
+    "Blind" : {
+      "extractionState" : "manual"
+    },
+    "Blur" : {
+      "extractionState" : "manual"
+    },
+    "Bodies" : {
+      "extractionState" : "manual"
+    },
+    "Bolt Circle" : {
+      "extractionState" : "manual"
+    },
+    "Boolean" : {
+      "extractionState" : "manual"
+    },
+    "Bottom" : {
+      "extractionState" : "manual"
+    },
+    "Bounds" : {
+      "extractionState" : "manual"
+    },
+    "Box" : {
+      "extractionState" : "manual"
+    },
+    "Brass" : {
+      "extractionState" : "manual"
+    },
+    "Broken reference: %@" : {
+      "extractionState" : "manual"
+    },
+    "Brushed" : {
+      "extractionState" : "manual"
+    },
+    "Brushed Aluminum" : {
+      "extractionState" : "manual"
+    },
+    "Bug reporting isn't configured in this build. Add GoogleService-Info.plist to the app target to enable it." : {},
+    "Camera" : {
+      "extractionState" : "manual"
+    },
+    "Cancel" : {},
+    "Cancel Rectangle" : {},
+    "Cancel Symmetry" : {},
+    "Cannot evaluate '%@'" : {
+      "extractionState" : "manual"
+    },
+    "Cannot use angle in a length type parameter." : {
+      "extractionState" : "manual"
+    },
+    "Cannot use length in an angle type parameter." : {
+      "extractionState" : "manual"
+    },
+    "Capture" : {},
+    "Captures leave the background out." : {},
+    "Car Paint Blue" : {
+      "extractionState" : "manual"
+    },
+    "Car Paint Red" : {
+      "extractionState" : "manual"
+    },
+    "Carbon Fibre" : {
+      "extractionState" : "manual"
+    },
+    "Cast Iron" : {
+      "extractionState" : "manual"
+    },
+    "Category" : {},
+    "Center" : {
+      "extractionState" : "manual"
+    },
+    "Centimetres" : {
+      "extractionState" : "manual"
+    },
+    "Centre Marks" : {},
+    "Centre the bounds" : {
+      "extractionState" : "manual"
+    },
+    "Centreline" : {
+      "extractionState" : "manual"
+    },
+    "Ceramic" : {
+      "extractionState" : "manual"
+    },
+    "Chain" : {
+      "extractionState" : "manual"
+    },
+    "Chamfer" : {
+      "extractionState" : "manual"
+    },
+    "Chamfer %@ mm (%@ edge)" : {
+      "extractionState" : "manual"
+    },
+    "Chamfer %@ mm (%@ edges)" : {
+      "extractionState" : "manual"
+    },
+    "Change anything, any time" : {
+      "extractionState" : "manual"
+    },
+    "Change Sketch Plane" : {
+      "extractionState" : "manual"
+    },
+    "CHECKED BY" : {
+      "extractionState" : "manual"
+    },
+    "Checked By" : {
+      "extractionState" : "manual"
+    },
+    "Choose a picture to lay on the part." : {},
+    "Choose a section plane" : {
+      "extractionState" : "manual"
+    },
+    "Choose a sketch plane" : {
+      "extractionState" : "manual"
+    },
+    "Choose Image…" : {
+      "extractionState" : "manual"
+    },
+    "Choose radius or diameter readouts for circles without resizing them." : {},
+    "Choose whether the first or last selected entity stays in place when applying a constraint. Existing constraints take priority." : {},
+    "Choose…" : {},
+    "Chrome" : {
+      "extractionState" : "manual"
+    },
+    "Circle" : {
+      "extractionState" : "manual"
+    },
+    "Circular" : {
+      "extractionState" : "manual"
+    },
+    "Circular Annotations" : {},
+    "Claude API key (sk-ant-…)" : {
+      "extractionState" : "manual"
+    },
+    "Claude Desktop or ChatGPT on this Mac can build in this design over MCP, using the account you already have with them." : {
+      "extractionState" : "manual"
+    },
+    "Clear" : {},
+    "Clear Acrylic" : {
+      "extractionState" : "manual"
+    },
+    "Clear Glass" : {
+      "extractionState" : "manual"
+    },
+    "Click Adds" : {
+      "extractionState" : "manual"
+    },
+    "Close" : {},
+    "Close Assistant" : {},
+    "Coincident" : {
+      "extractionState" : "manual"
+    },
+    "Colinear" : {
+      "extractionState" : "manual"
+    },
+    "Collapse" : {},
+    "Collinear" : {
+      "extractionState" : "manual"
+    },
+    "Color" : {
+      "extractionState" : "manual"
+    },
+    "Colours and materials are saved in a .mtl file beside the .obj. Keep the two together." : {
+      "extractionState" : "manual"
+    },
+    "Combine" : {
+      "extractionState" : "manual"
+    },
+    "Command Search" : {
+      "extractionState" : "manual"
+    },
+    "Command Search (Find)" : {
+      "extractionState" : "manual"
+    },
+    "COMPANY" : {
+      "extractionState" : "manual"
+    },
+    "Company" : {
+      "extractionState" : "manual"
+    },
+    "Compare" : {},
+    "Compare Again" : {},
+    "Computing…" : {},
+    "Concentric" : {
+      "extractionState" : "manual"
+    },
+    "Concrete" : {
+      "extractionState" : "manual"
+    },
+    "Connect Claude Desktop or ChatGPT…" : {},
+    "Connected circle centers" : {
+      "extractionState" : "manual"
+    },
+    "Constrain" : {
+      "extractionState" : "manual"
+    },
+    "Constraint" : {
+      "extractionState" : "manual"
+    },
+    "Constraint Settings" : {},
+    "Constraints" : {
+      "extractionState" : "manual"
+    },
+    "Constraints conflict" : {},
+    "Construct" : {
+      "extractionState" : "manual"
+    },
+    "Construction applies to entities of an open sketch, and no sketch is open." : {
+      "extractionState" : "manual"
+    },
+    "Contact" : {},
+    "Contents" : {},
+    "Control Point" : {
+      "extractionState" : "manual"
+    },
+    "Copied" : {},
+    "Copied %@" : {
+      "extractionState" : "manual"
+    },
+    "Copied %@ bodies" : {
+      "extractionState" : "manual"
+    },
+    "Copied %@ sketch items" : {
+      "extractionState" : "manual"
+    },
+    "Copied 1 sketch item" : {
+      "extractionState" : "manual"
+    },
+    "Copper" : {
+      "extractionState" : "manual"
+    },
+    "Copy" : {
+      "extractionState" : "manual"
+    },
+    "Copy %@" : {
+      "extractionState" : "manual"
+    },
+    "Copy Address for ChatGPT" : {},
+    "Copy JSON" : {},
+    "Copy Link" : {},
+    "Copy Summary" : {},
+    "Could not reach %@ (%@)." : {
+      "extractionState" : "manual"
+    },
+    "Could not reach %@. Check the connection and try again." : {
+      "extractionState" : "manual"
+    },
+    "Couldn't add the sample designs. %@" : {
+      "extractionState" : "manual"
+    },
+    "Couldn't capture a screenshot — please try again." : {
+      "extractionState" : "manual"
+    },
+    "Couldn't delete the selected designs. %@" : {
+      "extractionState" : "manual"
+    },
+    "Couldn't export USDZ on this device." : {
+      "extractionState" : "manual"
+    },
+    "Couldn't import “%@” — %@ files aren't supported." : {
+      "extractionState" : "manual"
+    },
+    "Couldn't import “%@” — %@." : {
+      "extractionState" : "manual"
+    },
+    "Couldn't import “%@” — it has more than %@ objects." : {
+      "extractionState" : "manual"
+    },
+    "Couldn't import “%@” — it isn't a FreeCAD document." : {
+      "extractionState" : "manual"
+    },
+    "Couldn't import “%@” — its %@ shape could not be healed into valid geometry." : {
+      "extractionState" : "manual"
+    },
+    "Couldn't import “%@” — its %@ shapes could not be healed into valid geometry." : {
+      "extractionState" : "manual"
+    },
+    "Couldn't import “%@” — its solids could not be meshed." : {
+      "extractionState" : "manual"
+    },
+    "Couldn't import “%@” — no solids found in the %@ file." : {
+      "extractionState" : "manual"
+    },
+    "Couldn't import “%@” — no supported DXF entities found." : {
+      "extractionState" : "manual"
+    },
+    "Couldn't import “%@” — no triangle meshes found." : {
+      "extractionState" : "manual"
+    },
+    "Couldn't import “%@” — no visible solids or surfaces found in the FreeCAD document." : {
+      "extractionState" : "manual"
+    },
+    "Couldn't import “%@” — not a valid STL file." : {
+      "extractionState" : "manual"
+    },
+    "Couldn't prepare the AR preview — please try again." : {
+      "extractionState" : "manual"
+    },
+    "Couldn't read \"%@\" as a distance." : {
+      "extractionState" : "manual"
+    },
+    "Couldn't read \"%@\" as a number." : {
+      "extractionState" : "manual"
+    },
+    "Couldn't read the selected file." : {
+      "extractionState" : "manual"
+    },
+    "Couldn't read the selected image." : {
+      "extractionState" : "manual"
+    },
+    "Couldn't rebuild the shape this %@ started from." : {
+      "extractionState" : "manual"
+    },
+    "Couldn't rebuild the shape this blend started from." : {
+      "extractionState" : "manual"
+    },
+    "Couldn't rebuild the shape this delete started from." : {
+      "extractionState" : "manual"
+    },
+    "Couldn't rebuild the shape this shell started from." : {
+      "extractionState" : "manual"
+    },
+    "Couldn't replace that face — " : {
+      "extractionState" : "manual"
+    },
+    "Couldn't save the extension to Downloads: %@" : {
+      "extractionState" : "manual"
+    },
+    "Couldn't save the library. %@" : {
+      "extractionState" : "manual"
+    },
+    "Couldn't save the version." : {
+      "extractionState" : "manual"
+    },
+    "Couldn't send the report" : {},
+    "Couldn't start: %@" : {},
+    "Couldn't write the %@ file — please try again." : {
+      "extractionState" : "manual"
+    },
+    "Couldn't write the file for the slicer: %@" : {
+      "extractionState" : "manual"
+    },
+    "Couldn't write the FreeCAD file — please try again." : {
+      "extractionState" : "manual"
+    },
+    "Count" : {
+      "extractionState" : "manual"
+    },
+    "Create" : {},
+    "Create Symbol" : {
+      "extractionState" : "manual"
+    },
+    "Create “%@ = %@”" : {},
+    "Curvature Map" : {
+      "extractionState" : "manual"
+    },
+    "Curved face — no push/pull or transform" : {
+      "extractionState" : "manual"
+    },
+    "Custom" : {},
+    "Cut" : {
+      "extractionState" : "manual"
+    },
+    "Cut On" : {},
+    "Cylinder" : {
+      "extractionState" : "manual"
+    },
+    "DATE" : {
+      "extractionState" : "manual"
+    },
+    "Daylight" : {
+      "extractionState" : "manual"
+    },
+    "Decal" : {
+      "extractionState" : "manual"
+    },
+    "Decals" : {
+      "extractionState" : "manual"
+    },
+    "Decimal (e.g. 1.375')" : {
+      "extractionState" : "manual"
+    },
+    "Decimal (e.g. 27.25°)" : {
+      "extractionState" : "manual"
+    },
+    "Default Spline Type" : {},
+    "Default: %@" : {},
+    "Degree Format" : {},
+    "Delete" : {
+      "extractionState" : "manual"
+    },
+    "Delete %@ Design?" : {
+      "extractionState" : "manual"
+    },
+    "Delete %@ Designs?" : {
+      "extractionState" : "manual"
+    },
+    "Delete (%lld)" : {},
+    "Delete Constraint" : {
+      "extractionState" : "manual"
+    },
+    "Delete Dimension" : {
+      "extractionState" : "manual"
+    },
+    "Delete Drawing" : {
+      "extractionState" : "manual"
+    },
+    "Delete Face" : {
+      "extractionState" : "manual"
+    },
+    "Delete Face (%@ face)" : {
+      "extractionState" : "manual"
+    },
+    "Delete Face (%@ faces)" : {
+      "extractionState" : "manual"
+    },
+    "Delete Face needs an analytic body — this one is mesh-only." : {
+      "extractionState" : "manual"
+    },
+    "Delete Feature" : {
+      "extractionState" : "manual"
+    },
+    "Delete Folder" : {
+      "extractionState" : "manual"
+    },
+    "Delete Folder and Items" : {},
+    "Delete Sheet %lld" : {},
+    "Delete Variable" : {
+      "extractionState" : "manual"
+    },
+    "Delete “%@”?" : {},
+    "Denim" : {
+      "extractionState" : "manual"
+    },
+    "Depth of Field" : {},
+    "Describe a part or a change, and the assistant models it in this design. Every step it takes can be undone." : {
+      "extractionState" : "manual"
+    },
+    "Design a flowerpot I can 3D print" : {
+      "extractionState" : "manual"
+    },
+    "Designs" : {
+      "extractionState" : "manual"
+    },
+    "Designs Gallery" : {
+      "extractionState" : "manual"
+    },
+    "DETAIL %@" : {
+      "extractionState" : "manual"
+    },
+    "Detail %@" : {
+      "extractionState" : "manual"
+    },
+    "Detail Views" : {},
+    "Detailed" : {
+      "extractionState" : "manual"
+    },
+    "Detected" : {},
+    "Deviation" : {
+      "extractionState" : "manual"
+    },
+    "Deviation Preview" : {
+      "extractionState" : "manual"
+    },
+    "Device" : {},
+    "Diagonal" : {
+      "extractionState" : "manual"
+    },
+    "Diameter" : {
+      "extractionState" : "manual"
+    },
+    "Diameter " : {
+      "extractionState" : "manual"
+    },
+    "Difference" : {},
+    "Digits and the decimal point on their own type values. Add ⌘ or ⌥." : {
+      "extractionState" : "manual"
+    },
+    "Dimension" : {
+      "extractionState" : "manual"
+    },
+    "Dimension must be greater than zero." : {
+      "extractionState" : "manual"
+    },
+    "Dimensions & Notes" : {},
+    "Disconnect" : {
+      "extractionState" : "manual"
+    },
+    "Display" : {},
+    "Display Keyboard Shortcuts" : {},
+    "Display Touches and Clicks" : {},
+    "Display: %@" : {},
+    "Distance" : {
+      "extractionState" : "manual"
+    },
+    "Distance " : {
+      "extractionState" : "manual"
+    },
+    "Distance Type" : {
+      "extractionState" : "manual"
+    },
+    "Distant Edges" : {},
+    "Dominant Axis Only" : {},
+    "Done" : {},
+    "Draft" : {
+      "extractionState" : "manual"
+    },
+    "Draft %@ mm @ %@°" : {
+      "extractionState" : "manual"
+    },
+    "Draft Face %@°" : {
+      "extractionState" : "manual"
+    },
+    "Drag a view on the sheet to move it; Top and the side view stay lined up with Front. The drawing is saved in the design and follows the model as it changes." : {},
+    "Drag an arrow or tap for an exact value" : {
+      "extractionState" : "manual"
+    },
+    "Drag from center to a vertex" : {
+      "extractionState" : "manual"
+    },
+    "Drag the arrow, or type a distance" : {
+      "extractionState" : "manual"
+    },
+    "Drag to orbit — pick a tool to draw" : {
+      "extractionState" : "manual"
+    },
+    "Drag to rotate (5° steps), or type an angle" : {
+      "extractionState" : "manual"
+    },
+    "Drag to rotate, or type an angle" : {
+      "extractionState" : "manual"
+    },
+    "Drag to select" : {
+      "extractionState" : "manual"
+    },
+    "Drag to sweep, or type an angle" : {
+      "extractionState" : "manual"
+    },
+    "Drag views, dimensions and notes. Tap one to select it." : {
+      "extractionState" : "manual"
+    },
+    "Draw" : {
+      "extractionState" : "manual"
+    },
+    "Draw between opposite corners" : {
+      "extractionState" : "manual"
+    },
+    "Draw from center to corner" : {
+      "extractionState" : "manual"
+    },
+    "Draw Rectangle" : {
+      "extractionState" : "manual"
+    },
+    "Draw the baseline" : {
+      "extractionState" : "manual"
+    },
+    "Draw the perpendicular height" : {
+      "extractionState" : "manual"
+    },
+    "Drawing" : {
+      "extractionState" : "manual"
+    },
+    "Drawing at %@" : {},
+    "Drawings" : {},
+    "Drawing…" : {},
+    "DRAWN BY" : {
+      "extractionState" : "manual"
+    },
+    "Drawn By" : {
+      "extractionState" : "manual"
+    },
+    "Duplicate" : {},
+    "Duplicate name '%@'" : {
+      "extractionState" : "manual"
+    },
+    "Duplicate Project" : {
+      "extractionState" : "manual"
+    },
+    "DXF" : {},
+    "DXF File…" : {},
+    "Each click adds to the selection or takes away; Shift-click selects just that one." : {},
+    "Edge" : {
+      "extractionState" : "manual"
+    },
+    "Edges" : {
+      "extractionState" : "manual"
+    },
+    "Edit" : {
+      "extractionState" : "manual"
+    },
+    "Edit %@" : {
+      "extractionState" : "manual"
+    },
+    "Edit Body" : {
+      "extractionState" : "manual"
+    },
+    "Edit Decal" : {
+      "extractionState" : "manual"
+    },
+    "Edit Dimension" : {
+      "extractionState" : "manual"
+    },
+    "Edit Drawing" : {
+      "extractionState" : "manual"
+    },
+    "Edit Edges" : {
+      "extractionState" : "manual"
+    },
+    "Edit Face" : {
+      "extractionState" : "manual"
+    },
+    "Edit Faces" : {
+      "extractionState" : "manual"
+    },
+    "Edit Feature" : {
+      "extractionState" : "manual"
+    },
+    "Edit Image" : {
+      "extractionState" : "manual"
+    },
+    "Edit Profile" : {
+      "extractionState" : "manual"
+    },
+    "Edit Section View" : {
+      "extractionState" : "manual"
+    },
+    "Edit Tool" : {
+      "extractionState" : "manual"
+    },
+    "Edit Variable" : {
+      "extractionState" : "manual"
+    },
+    "Edit…" : {},
+    "Ellipse" : {
+      "extractionState" : "manual"
+    },
+    "Email (optional)" : {},
+    "Emissive" : {
+      "extractionState" : "manual"
+    },
+    "Empty" : {
+      "extractionState" : "manual"
+    },
+    "Empty drawing" : {},
+    "Empty Folder" : {},
+    "Empty geometry" : {
+      "extractionState" : "manual"
+    },
+    "End" : {},
+    "Endpoint" : {
+      "extractionState" : "manual"
+    },
+    "Enter a valid distance or angle." : {
+      "extractionState" : "manual"
+    },
+    "Environment" : {
+      "extractionState" : "manual"
+    },
+    "Equal Length" : {
+      "extractionState" : "manual"
+    },
+    "Equal Radius" : {
+      "extractionState" : "manual"
+    },
+    "Error" : {
+      "extractionState" : "manual"
+    },
+    "Every feature stays in the history. Edit a radius and the whole model rebuilds." : {
+      "extractionState" : "manual"
+    },
+    "Exit Isolate" : {},
+    "Exit Sketching" : {},
+    "Expand" : {},
+    "Export" : {
+      "extractionState" : "manual"
+    },
+    "Export failed — please try again." : {
+      "extractionState" : "manual"
+    },
+    "Export STEP, STL, 3MF, OBJ and DXF. No account, no cloud, no subscription." : {
+      "extractionState" : "manual"
+    },
+    "Export to Slicer…" : {},
+    "expression" : {},
+    "Expression contains a syntax error that cannot be parsed." : {
+      "extractionState" : "manual"
+    },
+    "Expression is invalid. Cannot divide by zero." : {
+      "extractionState" : "manual"
+    },
+    "Extrude" : {
+      "extractionState" : "manual"
+    },
+    "Extrude +" : {
+      "extractionState" : "manual"
+    },
+    "Extrude ∩" : {
+      "extractionState" : "manual"
+    },
+    "Extrude, revolve, sweep, loft, fillet, shell and boolean on analytic B-rep geometry." : {
+      "extractionState" : "manual"
+    },
+    "f(x)" : {},
+    "Fabric" : {
+      "extractionState" : "manual"
+    },
+    "Face Area" : {
+      "extractionState" : "manual"
+    },
+    "Face Guidepoints" : {},
+    "Face Material" : {
+      "extractionState" : "manual"
+    },
+    "Face selected — drag it to push or pull" : {
+      "extractionState" : "manual"
+    },
+    "Face — %@" : {
+      "extractionState" : "manual"
+    },
+    "Faces" : {
+      "extractionState" : "manual"
+    },
+    "Factor" : {
+      "extractionState" : "manual"
+    },
+    "Feet" : {
+      "extractionState" : "manual"
+    },
+    "Felt Grey" : {
+      "extractionState" : "manual"
+    },
+    "Field" : {
+      "extractionState" : "manual"
+    },
+    "Field %@" : {
+      "extractionState" : "manual"
+    },
+    "Field of View" : {
+      "extractionState" : "manual"
+    },
+    "Field of View…" : {},
+    "File" : {},
+    "Files" : {},
+    "Fillet" : {
+      "extractionState" : "manual"
+    },
+    "Fillet %@ mm (%@ edge)" : {
+      "extractionState" : "manual"
+    },
+    "Fillet %@ mm (%@ edges)" : {
+      "extractionState" : "manual"
+    },
+    "Filter by" : {},
+    "Finish" : {},
+    "First angle" : {
+      "extractionState" : "manual"
+    },
+    "First Selected" : {
+      "extractionState" : "manual"
+    },
+    "Fit Point" : {
+      "extractionState" : "manual"
+    },
+    "Fit View" : {
+      "extractionState" : "manual"
+    },
+    "Flip" : {},
+    "Flip Section" : {
+      "extractionState" : "manual"
+    },
+    "Focus on View Centre" : {},
+    "Focused on the point the view turns around." : {},
+    "Folder" : {
+      "extractionState" : "manual"
+    },
+    "Folders" : {
+      "extractionState" : "manual"
+    },
+    "Folders you create appear here." : {},
+    "Font" : {},
+    "Foot & Inch Format" : {},
+    "For recording tutorials: each touch shows a ring, and each keyboard shortcut its keys." : {},
+    "Forward" : {},
+    "Fractional (e.g. 27°15')" : {
+      "extractionState" : "manual"
+    },
+    "Free, open-source solid modeling on a true B-rep kernel. Sketch with exact dimensions, push and pull real solids, and keep every step editable." : {
+      "extractionState" : "manual"
+    },
+    "FreeCAD (.FCStd)" : {},
+    "FreeCAD File…" : {},
+    "From Files…" : {},
+    "From Photos…" : {},
+    "Front" : {
+      "extractionState" : "manual"
+    },
+    "Frosted Glass" : {
+      "extractionState" : "manual"
+    },
+    "Fully defined" : {},
+    "Fusion" : {
+      "extractionState" : "manual"
+    },
+    "Gemini API key (AIza…)" : {
+      "extractionState" : "manual"
+    },
+    "Get an API key from %@" : {},
+    "Glass" : {
+      "extractionState" : "manual"
+    },
+    "GLB" : {},
+    "Glow" : {
+      "extractionState" : "manual"
+    },
+    "Glow Blue" : {
+      "extractionState" : "manual"
+    },
+    "Glow Red" : {
+      "extractionState" : "manual"
+    },
+    "Glow Warm" : {
+      "extractionState" : "manual"
+    },
+    "Glow White" : {
+      "extractionState" : "manual"
+    },
+    "Gold" : {
+      "extractionState" : "manual"
+    },
+    "Granite" : {
+      "extractionState" : "manual"
+    },
+    "Graphics" : {},
+    "Grey within ±%.1f mm. Scan to model, every vertex: mean %.1f mm, 95%% within %.1f mm." : {
+      "extractionState" : "manual"
+    },
+    "Grid" : {},
+    "Grid Position" : {},
+    "Ground (ZX)" : {
+      "extractionState" : "manual"
+    },
+    "Ground Shadow" : {},
+    "Height" : {},
+    "Height " : {
+      "extractionState" : "manual"
+    },
+    "Height (mm)" : {},
+    "Helix" : {
+      "extractionState" : "manual"
+    },
+    "Helix needs a positive radius, pitch, and turns." : {
+      "extractionState" : "manual"
+    },
+    "hidden" : {},
+    "Hidden Lines" : {},
+    "Hide" : {
+      "extractionState" : "manual"
+    },
+    "Hide Axis" : {
+      "extractionState" : "manual"
+    },
+    "Hide Deviation Preview" : {},
+    "Hide Folder" : {
+      "extractionState" : "manual"
+    },
+    "High (Default)" : {
+      "extractionState" : "manual"
+    },
+    "History" : {
+      "extractionState" : "manual"
+    },
+    "Horizontal" : {
+      "extractionState" : "manual"
+    },
+    "Horizontal / Vertical" : {},
+    "Hotkeys" : {},
+    "How solid a tool's preview draws while editing." : {},
+    "idle" : {},
+    "IGES" : {
+      "extractionState" : "manual"
+    },
+    "IGES File…" : {},
+    "Image" : {
+      "extractionState" : "manual"
+    },
+    "Image from Files…" : {},
+    "Image from Photos…" : {},
+    "Image Opacity" : {
+      "extractionState" : "manual"
+    },
+    "Images" : {
+      "extractionState" : "manual"
+    },
+    "Import" : {
+      "extractionState" : "manual"
+    },
+    "Import %@" : {
+      "extractionState" : "manual"
+    },
+    "Import as New Project" : {
+      "extractionState" : "manual"
+    },
+    "Import DXF" : {
+      "extractionState" : "manual"
+    },
+    "Import failed — please try again." : {
+      "extractionState" : "manual"
+    },
+    "Import FreeCAD" : {
+      "extractionState" : "manual"
+    },
+    "Import into Current Project" : {
+      "extractionState" : "manual"
+    },
+    "Import Project…" : {},
+    "Import Units" : {},
+    "Imported" : {
+      "extractionState" : "manual"
+    },
+    "Imported %@ of %@ objects — the rest had no shape this app can read." : {
+      "extractionState" : "manual"
+    },
+    "Imported %@ of %@ shapes — the rest could not be meshed." : {
+      "extractionState" : "manual"
+    },
+    "Imported %@ part" : {
+      "extractionState" : "manual"
+    },
+    "Imported %@ parts" : {
+      "extractionState" : "manual"
+    },
+    "Imported size" : {},
+    "Imprint Edge" : {
+      "extractionState" : "manual"
+    },
+    "Imprint Edge (%@ sketches)" : {
+      "extractionState" : "manual"
+    },
+    "Imprint Edge needs a solid body — this one is a mesh, which has no faces to split." : {
+      "extractionState" : "manual"
+    },
+    "In Claude: click Install, paste the pairing code (already copied), Save, then switch the extension to Enabled." : {
+      "extractionState" : "manual"
+    },
+    "In words" : {},
+    "Inches" : {
+      "extractionState" : "manual"
+    },
+    "Included with your report" : {},
+    "Infer sketch constraints automatically while you draw." : {},
+    "Inferences" : {},
+    "Insert" : {
+      "extractionState" : "manual"
+    },
+    "Insert Image" : {
+      "extractionState" : "manual"
+    },
+    "Insert Project" : {
+      "extractionState" : "manual"
+    },
+    "Insert Symbol" : {
+      "extractionState" : "manual"
+    },
+    "Inside “%@”." : {
+      "extractionState" : "manual"
+    },
+    "Interface" : {},
+    "Intersect" : {
+      "extractionState" : "manual"
+    },
+    "intersect" : {
+      "extractionState" : "manual"
+    },
+    "Invalid expression." : {
+      "extractionState" : "manual"
+    },
+    "Invalid name '%@'" : {
+      "extractionState" : "manual"
+    },
+    "Invert Body Visibility" : {
+      "extractionState" : "manual"
+    },
+    "Invert Pan Left/Right" : {},
+    "Invert Pan Up/Down" : {},
+    "Invert Spin" : {},
+    "Invert Tilt" : {},
+    "Invert Zoom" : {},
+    "ISO (first angle)" : {
+      "extractionState" : "manual"
+    },
+    "Isolate" : {},
+    "Isolated Items" : {
+      "extractionState" : "manual"
+    },
+    "Isometric" : {
+      "extractionState" : "manual"
+    },
+    "Isometric View" : {},
+    "It did not work." : {
+      "extractionState" : "manual"
+    },
+    "Items" : {
+      "extractionState" : "manual"
+    },
+    "Keep in place" : {},
+    "Keep original" : {
+      "extractionState" : "manual"
+    },
+    "Keep the design as it is now. Named versions are listed in the gallery under Versions… and are never removed to make room." : {},
+    "Keyboard Shortcuts" : {},
+    "Knurl" : {
+      "extractionState" : "manual"
+    },
+    "Knurled Steel" : {
+      "extractionState" : "manual"
+    },
+    "Label" : {},
+    "Last Opened Design" : {
+      "extractionState" : "manual"
+    },
+    "Last Selected" : {
+      "extractionState" : "manual"
+    },
+    "Latest" : {},
+    "Layout" : {},
+    "Leader" : {},
+    "Leather Brown" : {
+      "extractionState" : "manual"
+    },
+    "Left" : {
+      "extractionState" : "manual"
+    },
+    "Length" : {
+      "extractionState" : "manual"
+    },
+    "Length Unit" : {},
+    "Let AI Assistants Build Here" : {},
+    "Letter" : {
+      "extractionState" : "manual"
+    },
+    "Library" : {
+      "extractionState" : "manual"
+    },
+    "Light" : {
+      "extractionState" : "manual"
+    },
+    "Light Intensity" : {
+      "extractionState" : "manual"
+    },
+    "Light Rotation" : {
+      "extractionState" : "manual"
+    },
+    "Limits" : {
+      "extractionState" : "manual"
+    },
+    "Line" : {
+      "extractionState" : "manual"
+    },
+    "Linear" : {
+      "extractionState" : "manual"
+    },
+    "Lines, arcs, splines and constraints that hold. Type a dimension and the sketch follows." : {
+      "extractionState" : "manual"
+    },
+    "lit" : {},
+    "Lock" : {
+      "extractionState" : "manual"
+    },
+    "Lock center" : {},
+    "Lock Grid Size" : {
+      "extractionState" : "manual"
+    },
+    "Lock Grid Size (%@)" : {
+      "extractionState" : "manual"
+    },
+    "Locked or constrained sketch parts can't be moved." : {
+      "extractionState" : "manual"
+    },
+    "Loft" : {
+      "extractionState" : "manual"
+    },
+    "Loft sections must lie on different planes — add a profile on another plane or face." : {
+      "extractionState" : "manual"
+    },
+    "Loft: %@ sections in tap order" : {
+      "extractionState" : "manual"
+    },
+    "Look at Sketch" : {},
+    "Look the Other Way" : {},
+    "Low" : {
+      "extractionState" : "manual"
+    },
+    "Lower" : {},
+    "Magnify" : {},
+    "Make a 40 × 30 × 10 mm block with 3 mm rounded edges" : {
+      "extractionState" : "manual"
+    },
+    "Make Construction" : {
+      "extractionState" : "manual"
+    },
+    "Make Regular" : {
+      "extractionState" : "manual"
+    },
+    "Make Symbol" : {},
+    "Maple" : {
+      "extractionState" : "manual"
+    },
+    "Marble" : {
+      "extractionState" : "manual"
+    },
+    "MATERIAL" : {
+      "extractionState" : "manual"
+    },
+    "Material" : {
+      "extractionState" : "manual"
+    },
+    "Materials" : {
+      "extractionState" : "manual"
+    },
+    "max %@" : {},
+    "mean %.2f mm · RMS %.2f mm" : {
+      "extractionState" : "manual"
+    },
+    "mean %.2f · 95%% %.2f · max %.2f mm" : {
+      "extractionState" : "manual"
+    },
+    "Mean / RMS" : {},
+    "Measure" : {
+      "extractionState" : "manual"
+    },
+    "Measuring every vertex of the scan against the model…" : {},
+    "Median / 95% / max" : {},
+    "Medium" : {
+      "extractionState" : "manual"
+    },
+    "Menu Button Labels" : {},
+    "Metal" : {
+      "extractionState" : "manual"
+    },
+    "Metallic" : {
+      "extractionState" : "manual"
+    },
+    "Metres" : {
+      "extractionState" : "manual"
+    },
+    "Middle drag orbits; Control + middle drag pans." : {
+      "extractionState" : "manual"
+    },
+    "Middle drag pans; Shift + middle drag orbits." : {
+      "extractionState" : "manual"
+    },
+    "Midplane" : {
+      "extractionState" : "manual"
+    },
+    "Midpoint" : {
+      "extractionState" : "manual"
+    },
+    "Millimetres" : {
+      "extractionState" : "manual"
+    },
+    "Mirror" : {
+      "extractionState" : "manual"
+    },
+    "Mirror Bodies" : {
+      "extractionState" : "manual"
+    },
+    "Mirror produced no geometry." : {
+      "extractionState" : "manual"
+    },
+    "Missing / excess" : {},
+    "mm" : {},
+    "Model" : {
+      "extractionState" : "manual"
+    },
+    "Model moved by" : {},
+    "Model real solids" : {
+      "extractionState" : "manual"
+    },
+    "Model surface to reference: mean %@, 95%% within %@, max %@." : {
+      "extractionState" : "manual"
+    },
+    "Model → reference" : {
+      "extractionState" : "manual"
+    },
+    "Modeling" : {
+      "extractionState" : "manual"
+    },
+    "Models are stored in millimetres; this changes how lengths are shown and typed." : {},
+    "Modify" : {
+      "extractionState" : "manual"
+    },
+    "More" : {},
+    "Mouse Navigation" : {},
+    "Move" : {
+      "extractionState" : "manual"
+    },
+    "Move (%lld)" : {},
+    "Move / Rotate" : {
+      "extractionState" : "manual"
+    },
+    "Move Decal" : {
+      "extractionState" : "manual"
+    },
+    "Move Face" : {
+      "extractionState" : "manual"
+    },
+    "Move Face %@ mm" : {
+      "extractionState" : "manual"
+    },
+    "Move face — drag to shear the solid" : {
+      "extractionState" : "manual"
+    },
+    "Move Folder" : {
+      "extractionState" : "manual"
+    },
+    "Move Image" : {
+      "extractionState" : "manual"
+    },
+    "Move needs a flat face — this one is curved" : {
+      "extractionState" : "manual"
+    },
+    "Move on the Surface" : {},
+    "Move out of Folder" : {
+      "extractionState" : "manual"
+    },
+    "Move sketch %@" : {},
+    "Move the cap as if holding the model: push, lift and twist it and the model follows. The buttons fit the view (Fit) and jump to the standard views." : {
+      "extractionState" : "manual"
+    },
+    "Move to %@" : {
+      "extractionState" : "manual"
+    },
+    "Move to Folder" : {},
+    "Move to Folder…" : {},
+    "Move/Rotate" : {},
+    "Name" : {},
+    "name" : {},
+    "Name Version" : {},
+    "Name…" : {
+      "extractionState" : "manual"
+    },
+    "Navigation Preset" : {},
+    "Nearest Ortho View" : {
+      "extractionState" : "manual"
+    },
+    "New Body" : {
+      "extractionState" : "manual"
+    },
+    "New Chat" : {},
+    "New code made. Assistants paired with the old one need the new code." : {
+      "extractionState" : "manual"
+    },
+    "New Design" : {
+      "extractionState" : "manual"
+    },
+    "New designs and folders you create here go into “%@”." : {},
+    "New Drawing" : {
+      "extractionState" : "manual"
+    },
+    "New Folder" : {
+      "extractionState" : "manual"
+    },
+    "New Folder Inside" : {},
+    "New Folder with Item" : {},
+    "New Folder — with the selected bodies, when there are any" : {},
+    "New Pairing Code" : {},
+    "New Project" : {
+      "extractionState" : "manual"
+    },
+    "New Subfolder" : {},
+    "Night" : {
+      "extractionState" : "manual"
+    },
+    "No API key?" : {},
+    "No available variables" : {},
+    "No axes yet" : {
+      "extractionState" : "manual"
+    },
+    "No bodies yet" : {
+      "extractionState" : "manual"
+    },
+    "No command matches “%@”." : {},
+    "No constraints yet" : {
+      "extractionState" : "manual"
+    },
+    "No Designs" : {},
+    "no diagnostic" : {
+      "extractionState" : "manual"
+    },
+    "no face was picked" : {
+      "extractionState" : "manual"
+    },
+    "No features yet" : {
+      "extractionState" : "manual"
+    },
+    "No images yet" : {
+      "extractionState" : "manual"
+    },
+    "No materials match “%@”." : {},
+    "No outlines for that text — try different content or a larger height." : {
+      "extractionState" : "manual"
+    },
+    "No planes yet" : {
+      "extractionState" : "manual"
+    },
+    "No sketch has a closed profile. An outline's ends must meet before it can be used." : {
+      "extractionState" : "manual"
+    },
+    "No sketches yet" : {
+      "extractionState" : "manual"
+    },
+    "No symbols yet" : {
+      "extractionState" : "manual"
+    },
+    "No variables yet" : {
+      "extractionState" : "manual"
+    },
+    "No versions yet. A version is kept as you work on a design — when you leave it, and every ten minutes while you change it." : {},
+    "None" : {
+      "extractionState" : "manual"
+    },
+    "None of the sketch's curves lie on a face of the body. Draw the sketch on the face to imprint." : {
+      "extractionState" : "manual"
+    },
+    "None of these %@ bodies has an analytic B-rep, so there is nothing to write to a FreeCAD file. Mesh bodies can be exported as STL, OBJ, GLB or 3MF." : {
+      "extractionState" : "manual"
+    },
+    "None yet — use Dimension or Note above the sheet." : {},
+    "Not Connected" : {
+      "extractionState" : "manual"
+    },
+    "Note" : {
+      "extractionState" : "manual"
+    },
+    "Nothing copied can be pasted here." : {
+      "extractionState" : "manual"
+    },
+    "Nothing copied can be pasted into a sketch." : {
+      "extractionState" : "manual"
+    },
+    "Nothing else is collected: no analytics, no identifiers, and nothing is sent until you press Send." : {},
+    "nothing is selected" : {
+      "extractionState" : "manual"
+    },
+    "Nothing passes through OpenShape 3D's servers. The key is kept in this device's keychain and is sent only to %@." : {
+      "extractionState" : "manual"
+    },
+    "nothing to chamfer" : {
+      "extractionState" : "manual"
+    },
+    "nothing to draft" : {
+      "extractionState" : "manual"
+    },
+    "Nothing to draw — the chosen bodies are gone." : {},
+    "Nothing to draw — the design has no visible bodies." : {
+      "extractionState" : "manual"
+    },
+    "Nothing to export — draw a sketch on the ground plane first." : {
+      "extractionState" : "manual"
+    },
+    "Nothing to export — open a sketch, or draw one on the ground plane first." : {
+      "extractionState" : "manual"
+    },
+    "Nothing to export — the design has no solid bodies." : {
+      "extractionState" : "manual"
+    },
+    "nothing to fillet" : {
+      "extractionState" : "manual"
+    },
+    "nothing to imprint" : {
+      "extractionState" : "manual"
+    },
+    "Nothing to print — every body is hidden." : {
+      "extractionState" : "manual"
+    },
+    "Nothing to project — the body has no edges to flatten onto this plane." : {
+      "extractionState" : "manual"
+    },
+    "nothing to push or pull" : {
+      "extractionState" : "manual"
+    },
+    "Now tap the face to move it to" : {
+      "extractionState" : "manual"
+    },
+    "Number Format" : {},
+    "Numeric keypad" : {},
+    "Nylon" : {
+      "extractionState" : "manual"
+    },
+    "Oak" : {
+      "extractionState" : "manual"
+    },
+    "OBJ" : {},
+    "OBJ / glTF / USDZ / 3MF / Blender…" : {},
+    "Of" : {},
+    "Off" : {},
+    "off" : {},
+    "Offset" : {
+      "extractionState" : "manual"
+    },
+    "Offset Edge" : {
+      "extractionState" : "manual"
+    },
+    "Offset Face" : {
+      "extractionState" : "manual"
+    },
+    "Offset Plane" : {
+      "extractionState" : "manual"
+    },
+    "OK" : {},
+    "on" : {},
+    "On a Mac, Claude Desktop or ChatGPT can build in OpenShape 3D over MCP, using the account you already have with them. It is in the Mac app's Settings, under AI Assistant." : {
+      "extractionState" : "manual"
+    },
+    "Only a body created by a feature can be re-picked here — this one is an import or copy." : {
+      "extractionState" : "manual"
+    },
+    "Only a body created by a feature can be the tool — this one is an import or copy." : {
+      "extractionState" : "manual"
+    },
+    "Only flat faces can be opened — tap a planar face." : {
+      "extractionState" : "manual"
+    },
+    "Only used to follow up on this report." : {},
+    "Onshape" : {
+      "extractionState" : "manual"
+    },
+    "Opacity" : {
+      "extractionState" : "manual"
+    },
+    "Open as Copy" : {},
+    "Open Faces" : {
+      "extractionState" : "manual"
+    },
+    "Open in Browser" : {},
+    "open mesh" : {
+      "extractionState" : "manual"
+    },
+    "Open mesh, not a solid: %@ — no enclosed volume; booleans and STEP export need a closed mesh." : {
+      "extractionState" : "manual"
+    },
+    "Open on the Web" : {},
+    "Open on the Web…" : {},
+    "Open one to see how a part is built. They go into a “%@” folder in your gallery." : {},
+    "Open “%@” in a web browser — on a computer, or anyone you share the link with." : {},
+    "OpenAI API key (sk-…)" : {
+      "extractionState" : "manual"
+    },
+    "OpenShape3D" : {
+      "extractionState" : "manual"
+    },
+    "Orient" : {},
+    "Orientation" : {},
+    "Orthographic" : {},
+    "Outline deviation" : {},
+    "Outlines sit %@ apart on average, 95%% within %@ (%@ view is the widest)." : {
+      "extractionState" : "manual"
+    },
+    "Overall Dimensions" : {},
+    "Overcast" : {
+      "extractionState" : "manual"
+    },
+    "overlap %.1f%%   outline mean %.2f mm   95%% within %.2f mm" : {
+      "extractionState" : "manual"
+    },
+    "Overlap %.1f%% · %@ view" : {
+      "extractionState" : "manual"
+    },
+    "overlap %.1f%% · outline mean %.2f mm" : {
+      "extractionState" : "manual"
+    },
+    "Overlap (IoU)" : {},
+    "Paint" : {
+      "extractionState" : "manual"
+    },
+    "Paint Black Matte" : {
+      "extractionState" : "manual"
+    },
+    "Paint White Gloss" : {
+      "extractionState" : "manual"
+    },
+    "Pairing Code" : {},
+    "Pairing code copied." : {
+      "extractionState" : "manual"
+    },
+    "Pan and Zoom" : {},
+    "Panel" : {},
+    "Parallel" : {
+      "extractionState" : "manual"
+    },
+    "Parallel / Perpendicular" : {},
+    "PART NO." : {
+      "extractionState" : "manual"
+    },
+    "Part Number" : {
+      "extractionState" : "manual"
+    },
+    "Paste" : {
+      "extractionState" : "manual"
+    },
+    "Pattern" : {
+      "extractionState" : "manual"
+    },
+    "Pattern needs a quantity of at least 2." : {
+      "extractionState" : "manual"
+    },
+    "Pattern ×%@" : {
+      "extractionState" : "manual"
+    },
+    "Paused after %@ steps. Send “continue” to carry on." : {
+      "extractionState" : "manual"
+    },
+    "Perimeter" : {
+      "extractionState" : "manual"
+    },
+    "Perpendicular" : {
+      "extractionState" : "manual"
+    },
+    "Perpendicular to Face" : {
+      "extractionState" : "manual"
+    },
+    "Photo" : {
+      "extractionState" : "manual"
+    },
+    "Photos" : {},
+    "Pick a body created before this %@ in the history." : {
+      "extractionState" : "manual"
+    },
+    "Pick Focus Point" : {
+      "extractionState" : "manual"
+    },
+    "Pin" : {},
+    "Pin Measurement" : {
+      "extractionState" : "manual"
+    },
+    "Pitch" : {
+      "extractionState" : "manual"
+    },
+    "PLA Orange" : {
+      "extractionState" : "manual"
+    },
+    "Plane" : {
+      "extractionState" : "manual"
+    },
+    "Plane %@" : {
+      "extractionState" : "manual"
+    },
+    "Plane on Curve at Point" : {
+      "extractionState" : "manual"
+    },
+    "Plane Parallel to Face at Point" : {
+      "extractionState" : "manual"
+    },
+    "Plane Perpendicular to Edge at Point" : {
+      "extractionState" : "manual"
+    },
+    "Plane Through 3 Points" : {
+      "extractionState" : "manual"
+    },
+    "Plane Through Edge at Angle" : {
+      "extractionState" : "manual"
+    },
+    "Planes" : {
+      "extractionState" : "manual"
+    },
+    "Plastic" : {
+      "extractionState" : "manual"
+    },
+    "Plastic Gloss" : {
+      "extractionState" : "manual"
+    },
+    "Plastic Green" : {
+      "extractionState" : "manual"
+    },
+    "Plastic Matte" : {
+      "extractionState" : "manual"
+    },
+    "Plastic Red" : {
+      "extractionState" : "manual"
+    },
+    "Plastic Yellow" : {
+      "extractionState" : "manual"
+    },
+    "Plywood" : {
+      "extractionState" : "manual"
+    },
+    "PNG Screenshot…" : {},
+    "Point-to-Point Distance" : {
+      "extractionState" : "manual"
+    },
+    "Polygon" : {
+      "extractionState" : "manual"
+    },
+    "Polygon side count must be between 3 and 10000." : {
+      "extractionState" : "manual"
+    },
+    "Polygon Sides" : {
+      "extractionState" : "manual"
+    },
+    "Porcelain" : {
+      "extractionState" : "manual"
+    },
+    "Position" : {},
+    "Precision" : {},
+    "Prefix" : {},
+    "Presets" : {},
+    "Profile — %@" : {
+      "extractionState" : "manual"
+    },
+    "Project" : {
+      "extractionState" : "manual"
+    },
+    "Project Archive (.os3d)" : {},
+    "PROJECTION" : {
+      "extractionState" : "manual"
+    },
+    "Push/Pull" : {
+      "extractionState" : "manual"
+    },
+    "Push/Pull %@ mm" : {
+      "extractionState" : "manual"
+    },
+    "Put a logo, label or picture on a part: add an image, then tap where it goes." : {},
+    "Put the tool palette on the right for left-handed sketching." : {},
+    "QR code for the link" : {},
+    "Radius" : {
+      "extractionState" : "manual"
+    },
+    "Radius " : {
+      "extractionState" : "manual"
+    },
+    "Radius and Diameter" : {
+      "extractionState" : "manual"
+    },
+    "Ready for Claude and ChatGPT" : {},
+    "Ready — Apply to replace" : {
+      "extractionState" : "manual"
+    },
+    "Recenter" : {},
+    "Reconnecting…" : {
+      "extractionState" : "manual"
+    },
+    "Rect" : {
+      "extractionState" : "manual"
+    },
+    "Rectangle" : {
+      "extractionState" : "manual"
+    },
+    "Redo" : {
+      "extractionState" : "manual"
+    },
+    "Reference" : {
+      "extractionState" : "manual"
+    },
+    "Reference surface to model: mean %@, 95%% within %@, max %@; %@ of %@ points within %@; bias %@ " : {
+      "extractionState" : "manual"
+    },
+    "Reference → model" : {
+      "extractionState" : "manual"
+    },
+    "Related to Selection" : {
+      "extractionState" : "manual"
+    },
+    "Remove" : {},
+    "Remove %@" : {},
+    "Remove %@ API Key…" : {},
+    "Remove Decal" : {
+      "extractionState" : "manual"
+    },
+    "Remove Folder" : {
+      "extractionState" : "manual"
+    },
+    "Remove Key" : {},
+    "Remove Shortcut" : {},
+    "Remove the %@ API key from this device?" : {},
+    "Removed View" : {
+      "extractionState" : "manual"
+    },
+    "Rename" : {
+      "extractionState" : "manual"
+    },
+    "Rename Design" : {},
+    "Rename Feature" : {
+      "extractionState" : "manual"
+    },
+    "Rename Folder" : {
+      "extractionState" : "manual"
+    },
+    "Rename Project" : {
+      "extractionState" : "manual"
+    },
+    "Rename…" : {
+      "extractionState" : "manual"
+    },
+    "Reorder" : {},
+    "Reorder Feature" : {
+      "extractionState" : "manual"
+    },
+    "Replace" : {
+      "extractionState" : "manual"
+    },
+    "Replace Face" : {
+      "extractionState" : "manual"
+    },
+    "Replace Face (flipped)" : {
+      "extractionState" : "manual"
+    },
+    "replace face failed" : {
+      "extractionState" : "manual"
+    },
+    "Replace Face needs a flat face — tap a planar one." : {
+      "extractionState" : "manual"
+    },
+    "Replace…" : {
+      "extractionState" : "manual"
+    },
+    "Report a Bug" : {
+      "extractionState" : "manual"
+    },
+    "Report a Bug…" : {},
+    "Report ID %@. Keep it if you follow up by email." : {},
+    "Report sent without the design" : {},
+    "Report This…" : {},
+    "Reposition" : {},
+    "Reset" : {},
+    "Reset All" : {},
+    "Reset to Default" : {},
+    "Reset View Positions" : {},
+    "Resize Image" : {
+      "extractionState" : "manual"
+    },
+    "Resize rectangle from selected edge" : {},
+    "Resolution" : {},
+    "Restore as Latest" : {},
+    "Restored from version %@" : {
+      "extractionState" : "manual"
+    },
+    "Result" : {},
+    "Return to Latest" : {
+      "extractionState" : "manual"
+    },
+    "REV" : {
+      "extractionState" : "manual"
+    },
+    "Reveal in Items Sidebar" : {
+      "extractionState" : "manual"
+    },
+    "Reverse Scroll Direction" : {},
+    "Revision" : {
+      "extractionState" : "manual"
+    },
+    "Revolve" : {
+      "extractionState" : "manual"
+    },
+    "Revolve %@°" : {
+      "extractionState" : "manual"
+    },
+    "Right" : {
+      "extractionState" : "manual"
+    },
+    "Right drag orbits; middle drag or Control + right drag pans." : {
+      "extractionState" : "manual"
+    },
+    "Right or middle drag pans." : {
+      "extractionState" : "manual"
+    },
+    "Roll Back" : {
+      "extractionState" : "manual"
+    },
+    "Roll Back to Here" : {},
+    "Rolled back" : {},
+    "Rotate" : {
+      "extractionState" : "manual"
+    },
+    "Rotate a rectangle inside its sketch" : {
+      "extractionState" : "manual"
+    },
+    "Rotate Down by %lld°" : {},
+    "Rotate Face" : {
+      "extractionState" : "manual"
+    },
+    "Rotate Face %@°" : {
+      "extractionState" : "manual"
+    },
+    "Rotate face — drag a ring to tilt the solid" : {
+      "extractionState" : "manual"
+    },
+    "Rotate Left by %lld°" : {},
+    "Rotate needs a flat face — this one is curved" : {
+      "extractionState" : "manual"
+    },
+    "Rotate Right by %lld°" : {},
+    "Rotate sketch" : {},
+    "Rotate Up by %lld°" : {},
+    "Rotate View" : {},
+    "Rotate View Down by 15°" : {
+      "extractionState" : "manual"
+    },
+    "Rotate View Down by 45°" : {
+      "extractionState" : "manual"
+    },
+    "Rotate View Left by 15°" : {
+      "extractionState" : "manual"
+    },
+    "Rotate View Left by 45°" : {
+      "extractionState" : "manual"
+    },
+    "Rotate View Right by 15°" : {
+      "extractionState" : "manual"
+    },
+    "Rotate View Right by 45°" : {
+      "extractionState" : "manual"
+    },
+    "Rotate View Up by 15°" : {
+      "extractionState" : "manual"
+    },
+    "Rotate View Up by 45°" : {
+      "extractionState" : "manual"
+    },
+    "Rotation" : {
+      "extractionState" : "manual"
+    },
+    "Rotation of dimensioned or constrained rectangles isn't supported yet." : {
+      "extractionState" : "manual"
+    },
+    "Roughness" : {
+      "extractionState" : "manual"
+    },
+    "Rubber" : {
+      "extractionState" : "manual"
+    },
+    "Rubber Red" : {
+      "extractionState" : "manual"
+    },
+    "Sample Designs" : {},
+    "Save" : {},
+    "Save as Default" : {},
+    "Save as Default keeps this title block — layout, company, logo and your fields — for the first drawing of every design." : {},
+    "Save Key and Start" : {},
+    "Save the selected sketch entities as a reusable symbol." : {},
+    "Save Version" : {},
+    "Save Version…" : {},
+    "Saved as Default" : {},
+    "Saved as “%@”" : {
+      "extractionState" : "manual"
+    },
+    "Saved “OpenShape 3D.mcpb” to Downloads. Double-click it, click Install, paste the pairing code (already copied), Save, then switch the extension to Enabled." : {
+      "extractionState" : "manual"
+    },
+    "Saving failed — recent changes may not be stored. (%@)" : {
+      "extractionState" : "manual"
+    },
+    "SCALE" : {
+      "extractionState" : "manual"
+    },
+    "Scale" : {
+      "extractionState" : "manual"
+    },
+    "Scale - Non-uniform" : {
+      "extractionState" : "manual"
+    },
+    "Scale - Uniform" : {
+      "extractionState" : "manual"
+    },
+    "Scale Copy" : {
+      "extractionState" : "manual"
+    },
+    "Scale Face" : {
+      "extractionState" : "manual"
+    },
+    "Scale Face ×%@" : {
+      "extractionState" : "manual"
+    },
+    "Scale face — drag to taper the solid" : {
+      "extractionState" : "manual"
+    },
+    "Scale factor must be greater than 0.001." : {
+      "extractionState" : "manual"
+    },
+    "Scale needs a flat face — this one is curved" : {
+      "extractionState" : "manual"
+    },
+    "Scan with a phone, or open the link on any computer." : {},
+    "Screenshot" : {},
+    "Search Commands" : {},
+    "Search commands" : {},
+    "Search Materials" : {},
+    "Section" : {},
+    "SECTION %@-%@" : {
+      "extractionState" : "manual"
+    },
+    "Section %@-%@" : {
+      "extractionState" : "manual"
+    },
+    "Section Off" : {},
+    "Section Only" : {
+      "extractionState" : "manual"
+    },
+    "Section View" : {
+      "extractionState" : "manual"
+    },
+    "Section Views" : {},
+    "Select" : {
+      "extractionState" : "manual"
+    },
+    "Select a body first: nothing is selected." : {
+      "extractionState" : "manual"
+    },
+    "Select a line and circle/arc, or two circles" : {
+      "extractionState" : "manual"
+    },
+    "Select a line for the axis of symmetry" : {
+      "extractionState" : "manual"
+    },
+    "Select All" : {
+      "extractionState" : "manual"
+    },
+    "Select bodies, then tap a material to apply it." : {},
+    "Select exactly one body first (%@)." : {
+      "extractionState" : "manual"
+    },
+    "Select exactly one body to pattern (%@), or arm a profile for extrude to pattern its sketch." : {
+      "extractionState" : "manual"
+    },
+    "Select geometry or a point" : {
+      "extractionState" : "manual"
+    },
+    "Select lines or two points" : {
+      "extractionState" : "manual"
+    },
+    "Select one body, then choose Imprint Edge and tap the sketch to imprint." : {
+      "extractionState" : "manual"
+    },
+    "Select one point and one line" : {
+      "extractionState" : "manual"
+    },
+    "Select sketch entities first: none is selected." : {
+      "extractionState" : "manual"
+    },
+    "Select sketch geometry to move or rotate" : {
+      "extractionState" : "manual"
+    },
+    "Select the sketch entities to switch first." : {
+      "extractionState" : "manual"
+    },
+    "Select Through" : {},
+    "Select two circular entities" : {
+      "extractionState" : "manual"
+    },
+    "Select two lines" : {
+      "extractionState" : "manual"
+    },
+    "Select two lines or circles, or two points and an axis line" : {
+      "extractionState" : "manual"
+    },
+    "Select two or more lines" : {
+      "extractionState" : "manual"
+    },
+    "Select two points, a point and line, or meeting lines" : {
+      "extractionState" : "manual"
+    },
+    "Select what to delete first: nothing is selected." : {
+      "extractionState" : "manual"
+    },
+    "Select what to move first: nothing is selected." : {
+      "extractionState" : "manual"
+    },
+    "Select what to scale first: nothing is selected." : {
+      "extractionState" : "manual"
+    },
+    "Selected" : {
+      "extractionState" : "manual"
+    },
+    "Selection Extension" : {},
+    "Send" : {},
+    "Send uploads this design (.os3d) to app.openshape3d.com and gives you a link." : {},
+    "Sending…" : {},
+    "Separate File per Body" : {},
+    "Set pattern options below, then Apply" : {
+      "extractionState" : "manual"
+    },
+    "Setback" : {
+      "extractionState" : "manual"
+    },
+    "Settings" : {},
+    "Shaded" : {
+      "extractionState" : "manual"
+    },
+    "Shaded (No Edges)" : {
+      "extractionState" : "manual"
+    },
+    "Share" : {},
+    "Share Link" : {},
+    "Share Report Image…" : {},
+    "SHEET" : {
+      "extractionState" : "manual"
+    },
+    "Sheet" : {
+      "extractionState" : "manual"
+    },
+    "Sheet %lld" : {},
+    "Sheet %lld of %lld" : {},
+    "Shell" : {
+      "extractionState" : "manual"
+    },
+    "Shell %@ mm (%@ face open)" : {
+      "extractionState" : "manual"
+    },
+    "Shell %@ mm (%@ faces open)" : {
+      "extractionState" : "manual"
+    },
+    "Shell %@ mm (hollow)" : {
+      "extractionState" : "manual"
+    },
+    "Shift-Click Adds" : {
+      "extractionState" : "manual"
+    },
+    "Short summary" : {},
+    "Show" : {
+      "extractionState" : "manual"
+    },
+    "Show Axis" : {
+      "extractionState" : "manual"
+    },
+    "Show Deviation in Viewport" : {},
+    "Show Folder" : {
+      "extractionState" : "manual"
+    },
+    "Show Grid" : {},
+    "Show Hidden Bodies" : {
+      "extractionState" : "manual"
+    },
+    "Show Hidden Edges" : {},
+    "Show Pinned Measurements" : {},
+    "Sides" : {
+      "extractionState" : "manual"
+    },
+    "Silhouette overlap (IoU): %@; mean %@." : {
+      "extractionState" : "manual"
+    },
+    "Silicone Grey" : {
+      "extractionState" : "manual"
+    },
+    "Simple" : {
+      "extractionState" : "manual"
+    },
+    "Single" : {
+      "extractionState" : "manual"
+    },
+    "Single Key Action" : {},
+    "Size" : {
+      "extractionState" : "manual"
+    },
+    "Size (model − reference): %@ (W × H × D)." : {
+      "extractionState" : "manual"
+    },
+    "Size and volume" : {},
+    "Sketch" : {
+      "extractionState" : "manual"
+    },
+    "Sketch Annotations" : {},
+    "Sketch Guide Lines" : {},
+    "Sketch Guidepoints" : {},
+    "Sketch on Hovered Plane" : {
+      "extractionState" : "manual"
+    },
+    "Sketch precisely" : {
+      "extractionState" : "manual"
+    },
+    "Sketch, extrude, fillet and a boss: the four steps behind most parts." : {
+      "extractionState" : "manual"
+    },
+    "Sketches" : {
+      "extractionState" : "manual"
+    },
+    "Sketching" : {
+      "extractionState" : "manual"
+    },
+    "Sketching on ground plane" : {
+      "extractionState" : "manual"
+    },
+    "Sketching on plane" : {
+      "extractionState" : "manual"
+    },
+    "Snap to grid steps, sketch points, or the corners and edges of the face you are sketching on. Distant Edges adds the edges of other bodies, seen straight through the sketch plane. Hints label the snap without changing it. Auto-Constrain separately controls inferred geometric relationships." : {},
+    "Snap to Points" : {},
+    "Snapping" : {},
+    "Snapping Hints" : {},
+    "SOLIDWORKS" : {
+      "extractionState" : "manual"
+    },
+    "Something Went Wrong" : {},
+    "Something went wrong: %@" : {
+      "extractionState" : "manual"
+    },
+    "SpaceMouse" : {},
+    "SpaceMouse Settings…" : {},
+    "Spacing" : {
+      "extractionState" : "manual"
+    },
+    "Speckle" : {
+      "extractionState" : "manual"
+    },
+    "Speed" : {},
+    "Sphere" : {
+      "extractionState" : "manual"
+    },
+    "Spline" : {
+      "extractionState" : "manual"
+    },
+    "Split" : {
+      "extractionState" : "manual"
+    },
+    "Split Body" : {
+      "extractionState" : "manual"
+    },
+    "Stainless Steel" : {
+      "extractionState" : "manual"
+    },
+    "Stand on the same base" : {
+      "extractionState" : "manual"
+    },
+    "Standard" : {},
+    "Start a Blank Design" : {},
+    "Start With" : {},
+    "Starting…" : {},
+    "Steel" : {
+      "extractionState" : "manual"
+    },
+    "STEP" : {
+      "extractionState" : "manual"
+    },
+    "STEP File…" : {},
+    "Steps to reproduce" : {},
+    "Stitched %@ loose face into %@ solids the file had not declared." : {
+      "extractionState" : "manual"
+    },
+    "Stitched %@ loose face into 1 solid the file had not declared." : {
+      "extractionState" : "manual"
+    },
+    "Stitched %@ loose faces into %@ solids the file had not declared." : {
+      "extractionState" : "manual"
+    },
+    "Stitched %@ loose faces into 1 solid the file had not declared." : {
+      "extractionState" : "manual"
+    },
+    "STL" : {},
+    "STL File…" : {},
+    "Stone" : {
+      "extractionState" : "manual"
+    },
+    "Stop" : {},
+    "Stopped." : {
+      "extractionState" : "manual"
+    },
+    "Studio" : {
+      "extractionState" : "manual"
+    },
+    "Subtract" : {
+      "extractionState" : "manual"
+    },
+    "subtract" : {
+      "extractionState" : "manual"
+    },
+    "Suffix" : {},
+    "Sun Elevation" : {
+      "extractionState" : "manual"
+    },
+    "Sunset" : {
+      "extractionState" : "manual"
+    },
+    "Suppress Feature" : {
+      "extractionState" : "manual"
+    },
+    "Surface Analysis" : {},
+    "SVG from Sketch" : {},
+    "Sweep" : {
+      "extractionState" : "manual"
+    },
+    "Sweep path: %@ segment chained" : {
+      "extractionState" : "manual"
+    },
+    "Sweep path: %@ segments chained" : {
+      "extractionState" : "manual"
+    },
+    "Symbol" : {
+      "extractionState" : "manual"
+    },
+    "Symbols" : {
+      "extractionState" : "manual"
+    },
+    "Symmetric" : {
+      "extractionState" : "manual"
+    },
+    "Symmetrical" : {
+      "extractionState" : "manual"
+    },
+    "Tabloid" : {
+      "extractionState" : "manual"
+    },
+    "Takes effect the next time the app launches, for curved faces built after it." : {},
+    "Takes effect the next time the app launches." : {},
+    "Tangent" : {
+      "extractionState" : "manual"
+    },
+    "Tap + to create your first design." : {},
+    "Tap a body to edit" : {
+      "extractionState" : "manual"
+    },
+    "Tap a body to project its edges" : {
+      "extractionState" : "manual"
+    },
+    "Tap a body to shell" : {
+      "extractionState" : "manual"
+    },
+    "Tap a command, then press its new keys. Delete removes the shortcut; Escape cancels." : {},
+    "Tap a corner, a sketch point, or a surface" : {
+      "extractionState" : "manual"
+    },
+    "Tap a flat face or a construction plane" : {
+      "extractionState" : "manual"
+    },
+    "Tap a flat face or plane" : {
+      "extractionState" : "manual"
+    },
+    "Tap a flat face where the axis goes" : {
+      "extractionState" : "manual"
+    },
+    "Tap a flat face — only planar faces can be re-picked here." : {
+      "extractionState" : "manual"
+    },
+    "Tap a flat face, a round face, or an edge to define an axis." : {
+      "extractionState" : "manual"
+    },
+    "Tap a line to point at it, or anywhere on the sheet for a free note." : {
+      "extractionState" : "manual"
+    },
+    "Tap a plane for the image" : {
+      "extractionState" : "manual"
+    },
+    "Tap a plane or profile to split" : {
+      "extractionState" : "manual"
+    },
+    "Tap a point" : {
+      "extractionState" : "manual"
+    },
+    "Tap a point on the body to move" : {
+      "extractionState" : "manual"
+    },
+    "Tap a round face" : {
+      "extractionState" : "manual"
+    },
+    "Tap a round face — a cylinder or cone" : {
+      "extractionState" : "manual"
+    },
+    "Tap a second point" : {
+      "extractionState" : "manual"
+    },
+    "Tap a sketch line to set the revolve axis" : {
+      "extractionState" : "manual"
+    },
+    "Tap a sketch line, or pick a world axis" : {
+      "extractionState" : "manual"
+    },
+    "Tap a sketch on the body to imprint its edges" : {
+      "extractionState" : "manual"
+    },
+    "Tap a sketch region to %@" : {
+      "extractionState" : "manual"
+    },
+    "Tap a straight edge" : {
+      "extractionState" : "manual"
+    },
+    "Tap an edge or a curve on a body" : {
+      "extractionState" : "manual"
+    },
+    "Tap an edge or curve" : {
+      "extractionState" : "manual"
+    },
+    "Tap an edge or face" : {
+      "extractionState" : "manual"
+    },
+    "Tap another edge for the angle between them, or a corner for the distance to it." : {
+      "extractionState" : "manual"
+    },
+    "Tap edges to %@" : {
+      "extractionState" : "manual"
+    },
+    "Tap faces to open (or Apply for a closed hollow)" : {
+      "extractionState" : "manual"
+    },
+    "Tap faces, then tap a material to apply it." : {},
+    "Tap or drag where the gizmo should sit" : {},
+    "Tap profile fills to add loft sections" : {
+      "extractionState" : "manual"
+    },
+    "Tap sketch geometry to offset" : {},
+    "Tap sketch lines or arcs to build the path" : {
+      "extractionState" : "manual"
+    },
+    "Tap sketch lines to build the sweep path" : {
+      "extractionState" : "manual"
+    },
+    "Tap the body" : {
+      "extractionState" : "manual"
+    },
+    "Tap the body for %@" : {
+      "extractionState" : "manual"
+    },
+    "Tap the corner" : {
+      "extractionState" : "manual"
+    },
+    "Tap the destination point" : {
+      "extractionState" : "manual"
+    },
+    "Tap the edge parallel to it." : {
+      "extractionState" : "manual"
+    },
+    "Tap the face" : {
+      "extractionState" : "manual"
+    },
+    "Tap the face for %@" : {
+      "extractionState" : "manual"
+    },
+    "Tap the face to replace" : {
+      "extractionState" : "manual"
+    },
+    "Tap the faces to delete" : {
+      "extractionState" : "manual"
+    },
+    "Tap the first arm's point" : {
+      "extractionState" : "manual"
+    },
+    "Tap the Model to Focus…" : {
+      "extractionState" : "manual"
+    },
+    "Tap the model where the decal goes." : {
+      "extractionState" : "manual"
+    },
+    "Tap the model where the decal moves to." : {
+      "extractionState" : "manual"
+    },
+    "Tap the profile" : {
+      "extractionState" : "manual"
+    },
+    "Tap the profile for %@" : {
+      "extractionState" : "manual"
+    },
+    "Tap the second arm's point" : {
+      "extractionState" : "manual"
+    },
+    "Tap the second body to %@" : {
+      "extractionState" : "manual"
+    },
+    "Tap the second hole or point on the same view." : {
+      "extractionState" : "manual"
+    },
+    "Tap the second point" : {
+      "extractionState" : "manual"
+    },
+    "Tap the second point or circle on the same view." : {
+      "extractionState" : "manual"
+    },
+    "Tap the second point, or an edge, on the same view." : {
+      "extractionState" : "manual"
+    },
+    "Tap the source point" : {
+      "extractionState" : "manual"
+    },
+    "Tap the third hole or point." : {
+      "extractionState" : "manual"
+    },
+    "Tap three holes or points of a view for the circle through their centres." : {
+      "extractionState" : "manual"
+    },
+    "Tap to add points" : {
+      "extractionState" : "manual"
+    },
+    "Tap to add points, or the first point to close" : {
+      "extractionState" : "manual"
+    },
+    "Tap to place \"%@\"" : {
+      "extractionState" : "manual"
+    },
+    "Tap to place text" : {
+      "extractionState" : "manual"
+    },
+    "Tap to place the first point" : {
+      "extractionState" : "manual"
+    },
+    "Tap two corners or two edges of a view — or a circle's outline for its diameter." : {
+      "extractionState" : "manual"
+    },
+    "Tap two parallel edges for the centreline between them, or two points or circles for the line through them." : {
+      "extractionState" : "manual"
+    },
+    "Tap two points to measure" : {
+      "extractionState" : "manual"
+    },
+    "Terracotta" : {
+      "extractionState" : "manual"
+    },
+    "Tessellation Quality" : {},
+    "Test Decal" : {
+      "extractionState" : "manual"
+    },
+    "Text" : {
+      "extractionState" : "manual"
+    },
+    "Texture Mapping" : {},
+    "Thanks — report sent" : {},
+    "That does not look like an API key. Paste the whole key from %@." : {
+      "extractionState" : "manual"
+    },
+    "that face has no usable outline" : {
+      "extractionState" : "manual"
+    },
+    "That file isn't a readable OpenShape3D archive (or was made by a newer version)." : {
+      "extractionState" : "manual"
+    },
+    "That key can't be a shortcut. Use a letter, a digit or Space, with or without ⌘ ⌥ ⇧." : {
+      "extractionState" : "manual"
+    },
+    "That segment doesn't connect to the end of the path." : {
+      "extractionState" : "manual"
+    },
+    "That surface isn't a face this tool can remove." : {
+      "extractionState" : "manual"
+    },
+    "That's the body already selected — tap a different body to %@. After a Union the parts are one body; undo the union to %@ them." : {
+      "extractionState" : "manual"
+    },
+    "The %@ failed: %@" : {
+      "extractionState" : "manual"
+    },
+    "The %@ operation produced no geometry — the bodies may not overlap." : {
+      "extractionState" : "manual"
+    },
+    "The %@ produced no geometry." : {
+      "extractionState" : "manual"
+    },
+    "The %@ result is empty — the tool doesn't touch any body." : {
+      "extractionState" : "manual"
+    },
+    "The %@ was discarded — the model changed while it was computing." : {
+      "extractionState" : "manual"
+    },
+    "The archive contains your sketches, features and geometry, and is the fastest way for us to reproduce the problem. Attachments are limited to %lld MB." : {},
+    "The Claude Desktop extension is missing from this build." : {
+      "extractionState" : "manual"
+    },
+    "The connection closed before the reply was complete." : {
+      "extractionState" : "manual"
+    },
+    "The cut removed the entire body." : {
+      "extractionState" : "manual"
+    },
+    "The cutter doesn't pass through the body — nothing to split." : {
+      "extractionState" : "manual"
+    },
+    "The design is %.1f MB; attachments are limited to %d MB. Send the report without it, or export the archive and share it another way." : {
+      "extractionState" : "manual"
+    },
+    "The deviation preview compares a body with a reference, and there is no such pair." : {
+      "extractionState" : "manual"
+    },
+    "The folder is empty." : {
+      "extractionState" : "manual"
+    },
+    "The helix parameters produced no path." : {
+      "extractionState" : "manual"
+    },
+    "The helix sweep produced no geometry." : {
+      "extractionState" : "manual"
+    },
+    "The imprint failed: %@" : {
+      "extractionState" : "manual"
+    },
+    "The intersection is empty — the bodies don't overlap." : {
+      "extractionState" : "manual"
+    },
+    "The key could not be saved to this device's keychain." : {
+      "extractionState" : "manual"
+    },
+    "The link works until %@. Your design stays on this device." : {},
+    "The loft produced no geometry." : {
+      "extractionState" : "manual"
+    },
+    "The model declined; %@ is answering instead." : {
+      "extractionState" : "manual"
+    },
+    "The model declined; another model is answering." : {
+      "extractionState" : "manual"
+    },
+    "The one sketch with a closed profile is hidden" : {
+      "extractionState" : "manual"
+    },
+    "the operation failed" : {
+      "extractionState" : "manual"
+    },
+    "The profile crosses the axis line. Pick a line beside the profile." : {
+      "extractionState" : "manual"
+    },
+    "The pull produced no geometry." : {
+      "extractionState" : "manual"
+    },
+    "The push removed the entire body." : {
+      "extractionState" : "manual"
+    },
+    "The reference coloured by its distance to the model, on the part itself: blue where the model is missing material, orange where it has too much, grey within tolerance." : {
+      "extractionState" : "manual"
+    },
+    "The reference is what the model should match — a scan or the original part. Outlines are compared view by view; the surfaces point by point, both ways." : {
+      "extractionState" : "manual"
+    },
+    "The reference mesh is open (a scan with holes), so its volume is not compared." : {
+      "extractionState" : "manual"
+    },
+    "the replaced solid came out empty" : {
+      "extractionState" : "manual"
+    },
+    "the replaced solid could not be built" : {
+      "extractionState" : "manual"
+    },
+    "The reply reached its length limit and was cut short." : {
+      "extractionState" : "manual"
+    },
+    "The report image could not be written." : {
+      "extractionState" : "manual"
+    },
+    "The section view is off. Turn it on first (view.section)." : {
+      "extractionState" : "manual"
+    },
+    "The shell produced no geometry — try a thinner wall." : {
+      "extractionState" : "manual"
+    },
+    "The surrounding faces can't heal that" : {
+      "extractionState" : "manual"
+    },
+    "The surrounding faces could not heal — try deleting fewer faces, or a different one." : {
+      "extractionState" : "manual"
+    },
+    "The system uses that shortcut." : {
+      "extractionState" : "manual"
+    },
+    "The target body of this %@ is gone — re-pick is not possible." : {
+      "extractionState" : "manual"
+    },
+    "the target face isn't parallel to the one being replaced" : {
+      "extractionState" : "manual"
+    },
+    "The target has to be a flat face too." : {
+      "extractionState" : "manual"
+    },
+    "the target plane passes through the face — nothing to replace" : {
+      "extractionState" : "manual"
+    },
+    "The title, standard and title block are shared by every sheet; size, scale, views and bodies are this sheet's own." : {},
+    "Theme" : {},
+    "There are no bodies yet." : {
+      "extractionState" : "manual"
+    },
+    "There is no sketch yet. Draw a closed outline first." : {
+      "extractionState" : "manual"
+    },
+    "There is nothing to redo." : {
+      "extractionState" : "manual"
+    },
+    "There is nothing to undo." : {
+      "extractionState" : "manual"
+    },
+    "These bodies have no geometry to compare." : {
+      "extractionState" : "manual"
+    },
+    "These references don't define a plane" : {
+      "extractionState" : "manual"
+    },
+    "Thickness" : {
+      "extractionState" : "manual"
+    },
+    "thickness must be non-zero" : {
+      "extractionState" : "manual"
+    },
+    "Thinking…" : {
+      "extractionState" : "manual"
+    },
+    "Third angle" : {
+      "extractionState" : "manual"
+    },
+    "This %@ can't be built on these edges at this size — try a smaller value." : {
+      "extractionState" : "manual"
+    },
+    "This chat: %@ tokens in, %@ out" : {
+      "extractionState" : "manual"
+    },
+    "This constraint would conflict with existing ones." : {
+      "extractionState" : "manual"
+    },
+    "This device is offline. The assistant needs an internet connection." : {
+      "extractionState" : "manual"
+    },
+    "This is a sketch tool: it works while a sketch is open for drawing, and none is." : {
+      "extractionState" : "manual"
+    },
+    "This permanently deletes the folder and everything in it: " : {
+      "extractionState" : "manual"
+    },
+    "This permanently deletes the selected designs." : {},
+    "This project was saved by a newer version of the app. It opens read-only here — changes will not be saved. Update the app to edit it." : {
+      "extractionState" : "manual"
+    },
+    "this size is too large for the local geometry — try a smaller value" : {
+      "extractionState" : "manual"
+    },
+    "This starts a sketch on the plane under the pointer, and the pointer is not over the model." : {
+      "extractionState" : "manual"
+    },
+    "Three-Point" : {
+      "extractionState" : "manual"
+    },
+    "Through 2 Planes" : {
+      "extractionState" : "manual"
+    },
+    "Through Aligned Views" : {},
+    "Through All" : {
+      "extractionState" : "manual"
+    },
+    "Tinted Glass" : {
+      "extractionState" : "manual"
+    },
+    "Titanium" : {
+      "extractionState" : "manual"
+    },
+    "Title" : {},
+    "Title Block" : {},
+    "Tolerance" : {},
+    "Tool" : {},
+    "Tool Preview Opacity" : {},
+    "Toolbar Side" : {},
+    "Top" : {
+      "extractionState" : "manual"
+    },
+    "Top Level" : {
+      "extractionState" : "manual"
+    },
+    "Total" : {},
+    "Total Length" : {
+      "extractionState" : "manual"
+    },
+    "Transform" : {
+      "extractionState" : "manual"
+    },
+    "Translate" : {
+      "extractionState" : "manual"
+    },
+    "Transparent" : {
+      "extractionState" : "manual"
+    },
+    "Transparent Background" : {},
+    "Trim" : {
+      "extractionState" : "manual"
+    },
+    "Try Again" : {},
+    "Turns" : {
+      "extractionState" : "manual"
+    },
+    "Tutorial Mode" : {},
+    "Type" : {
+      "extractionState" : "manual"
+    },
+    "Type Shortcut…" : {},
+    "Type to search, or pick a recent command." : {},
+    "Undo" : {
+      "extractionState" : "manual"
+    },
+    "Uniform, about the body pivot" : {
+      "extractionState" : "manual"
+    },
+    "Union" : {
+      "extractionState" : "manual"
+    },
+    "union" : {
+      "extractionState" : "manual"
+    },
+    "Units" : {},
+    "Units in the file" : {},
+    "Unknown or forward reference '%@'" : {
+      "extractionState" : "manual"
+    },
+    "Unlock" : {
+      "extractionState" : "manual"
+    },
+    "Unlock center" : {},
+    "Unlock radius" : {},
+    "Unpin" : {},
+    "Unpin Measurement" : {
+      "extractionState" : "manual"
+    },
+    "Unsuppress Feature" : {
+      "extractionState" : "manual"
+    },
+    "Untitled" : {
+      "extractionState" : "manual"
+    },
+    "Untitled Folder" : {
+      "extractionState" : "manual"
+    },
+    "Up" : {},
+    "Up To Next" : {
+      "extractionState" : "manual"
+    },
+    "Update Sketch" : {
+      "extractionState" : "manual"
+    },
+    "Upper" : {},
+    "USDZ" : {},
+    "Use an angle for rotation or a length for movement." : {
+      "extractionState" : "manual"
+    },
+    "Use Default" : {},
+    "Used Materials" : {
+      "extractionState" : "manual"
+    },
+    "Value" : {},
+    "Variables" : {
+      "extractionState" : "manual"
+    },
+    "Version %@" : {
+      "extractionState" : "manual"
+    },
+    "Versions of “%@”" : {},
+    "Versions…" : {},
+    "Vertical" : {
+      "extractionState" : "manual"
+    },
+    "Very High" : {
+      "extractionState" : "manual"
+    },
+    "View" : {
+      "extractionState" : "manual"
+    },
+    "View - Back" : {
+      "extractionState" : "manual"
+    },
+    "View - Bottom" : {
+      "extractionState" : "manual"
+    },
+    "View - Front" : {
+      "extractionState" : "manual"
+    },
+    "View - Isometric" : {
+      "extractionState" : "manual"
+    },
+    "View - Left" : {
+      "extractionState" : "manual"
+    },
+    "View - Right" : {
+      "extractionState" : "manual"
+    },
+    "View - Top" : {
+      "extractionState" : "manual"
+    },
+    "Views" : {
+      "extractionState" : "manual"
+    },
+    "Visibility" : {},
+    "visible" : {},
+    "Visualization" : {},
+    "Visualize" : {
+      "extractionState" : "manual"
+    },
+    "Volume" : {
+      "extractionState" : "manual"
+    },
+    "Volume model" : {},
+    "Volume reference" : {},
+    "Volume: model is %@ of the reference." : {
+      "extractionState" : "manual"
+    },
+    "Waiting to try again…" : {
+      "extractionState" : "manual"
+    },
+    "Walnut" : {
+      "extractionState" : "manual"
+    },
+    "Warm Interior" : {
+      "extractionState" : "manual"
+    },
+    "Welcome to OpenShape 3D" : {},
+    "Welcome…" : {},
+    "What a single letter does on a hardware keyboard — run its tool, or open Command Search typed with it. ⌘ shortcuts work either way." : {
+      "extractionState" : "manual"
+    },
+    "What are the size and volume of this part?" : {
+      "extractionState" : "manual"
+    },
+    "What happened, and what you expected instead" : {},
+    "What went wrong?" : {},
+    "When off, annotations follow selected geometry. Turn on to show all annotations in visible sketches, including after leaving sketch mode." : {},
+    "Width " : {
+      "extractionState" : "manual"
+    },
+    "Wireframe" : {
+      "extractionState" : "manual"
+    },
+    "Within %.2f mm" : {
+      "extractionState" : "manual"
+    },
+    "Wood" : {
+      "extractionState" : "manual"
+    },
+    "Wood Grain" : {
+      "extractionState" : "manual"
+    },
+    "Working…" : {
+      "extractionState" : "manual"
+    },
+    "Wrap - Emboss" : {
+      "extractionState" : "manual"
+    },
+    "X" : {},
+    "X-Ray" : {
+      "extractionState" : "manual"
+    },
+    "XY Plane" : {
+      "extractionState" : "manual"
+    },
+    "Y" : {},
+    "Your files stay yours" : {
+      "extractionState" : "manual"
+    },
+    "Your messages and details of this design go to %@ under your API key." : {},
+    "YZ Plane" : {
+      "extractionState" : "manual"
+    },
+    "Z" : {},
+    "Zebra" : {
+      "extractionState" : "manual"
+    },
+    "Zebra Analysis" : {
+      "extractionState" : "manual"
+    },
+    "zip without a .glb, .gltf, .usdz, .obj, .blend, .3mf or .stl inside" : {
+      "extractionState" : "manual"
+    },
+    "Zoom to" : {},
+    "Zoom to Fit" : {
+      "extractionState" : "manual"
+    },
+    "Zoom to Selection" : {
+      "extractionState" : "manual"
+    },
+    "ZX Plane" : {
+      "extractionState" : "manual"
+    },
+    "°" : {},
+    "±" : {},
+    "· rolled back" : {},
+    "“%@” doesn't touch “%@” — move them so they overlap, then %@." : {
+      "extractionState" : "manual"
+    },
+    "“%@” gave up its shortcut to “%@”." : {
+      "extractionState" : "manual"
+    },
+    "“%@” has no analytic B-rep, so there is nothing to write to a FreeCAD file. Bodies imported as meshes can be exported as STL, OBJ, GLB or 3MF." : {
+      "extractionState" : "manual"
+    },
+    "“%@” is an imported mesh with %@ triangles — too heavy for a boolean. Choose New Body to build next to it, or simplify the mesh before importing." : {
+      "extractionState" : "manual"
+    },
+    "“%@” isn't available right now." : {
+      "extractionState" : "manual"
+    },
+    "−%.0f mm · model has too much" : {
+      "extractionState" : "manual"
+    },
+    "⌀" : {}
+  },
+  "version" : "1.0"
+}

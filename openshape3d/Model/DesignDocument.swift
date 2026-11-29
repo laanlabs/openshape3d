@@ -82,7 +82,7 @@ nonisolated struct DesignDocument: Sendable {
     }
 
     /// Sketches number from 1 ("Sketch 1", "Sketch 2", …), Shapr3D style.
-    func uniqueSketchName(base: String = "Sketch") -> String {
+    func uniqueSketchName(base: String = L("Sketch")) -> String {
         let existing = Set(sketches.map(\.name))
         var n = 1
         while existing.contains("\(base) \(n)") { n += 1 }
@@ -94,7 +94,7 @@ nonisolated struct DesignDocument: Sendable {
     }
 
     /// Images number from 1 ("Image 1", "Image 2", …) like sketches.
-    func uniqueImageName(base: String = "Image") -> String {
+    func uniqueImageName(base: String = L("Image")) -> String {
         let existing = Set(images.map(\.name))
         var n = 1
         while existing.contains("\(base) \(n)") { n += 1 }
@@ -102,7 +102,7 @@ nonisolated struct DesignDocument: Sendable {
     }
 
     /// Symbols number from 1 ("Symbol 1", "Symbol 2", …) like sketches.
-    func uniqueSymbolName(base: String = "Symbol") -> String {
+    func uniqueSymbolName(base: String = L("Symbol")) -> String {
         let existing = Set(symbols.map(\.name))
         var n = 1
         while existing.contains("\(base) \(n)") { n += 1 }

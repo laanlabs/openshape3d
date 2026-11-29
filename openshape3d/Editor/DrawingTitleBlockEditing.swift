@@ -25,7 +25,7 @@ extension EditorViewModel {
     /// Add Field: an empty one, named for the next free "Field n".
     func addDrawingTitleField() {
         let used = Set(drawingOptions.titleCustomFields.map(\.label))
-        let label = (1...).lazy.map { "Field \($0)" }.first { !used.contains($0) } ?? "Field"
+        let label = (1...).lazy.map { L("Field \($0)") }.first { !used.contains($0) } ?? L("Field")
         drawingOptions.titleCustomFields.append(DrawingTitleCustomField(label: label))
     }
 

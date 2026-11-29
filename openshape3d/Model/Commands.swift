@@ -20,7 +20,7 @@ struct AddBodyCommand: DocumentCommand {
 
     init(body: Body, title: String? = nil) {
         self.body = body
-        self.title = title ?? "Add \(body.name)"
+        self.title = title ?? L("Add \(body.name)")
     }
 
     func apply(to document: inout DesignDocument) {
@@ -33,7 +33,7 @@ struct AddBodyCommand: DocumentCommand {
 }
 
 struct DeleteBodiesCommand: DocumentCommand {
-    let title = "Delete"
+    let title = L("Delete")
     /// Snapshots with original array indices so undo restores ordering.
     let removed: [(index: Int, body: Body)]
 
@@ -59,7 +59,7 @@ struct DeleteBodiesCommand: DocumentCommand {
 struct TransformBodiesCommand: DocumentCommand {
     /// Undo title: the tool that produced the transform ("Move" default;
     /// Scale/Rotate/Translate/Align pass their own).
-    var title: String = "Move"
+    var title: String = L("Move")
     let before: [BodyID: Transform3D]
     var after: [BodyID: Transform3D]
 
@@ -168,7 +168,7 @@ struct CompositeCommand: DocumentCommand {
 }
 
 struct AddSketchEntityCommand: DocumentCommand {
-    let title = "Sketch"
+    let title = L("Sketch")
     let sketchID: SketchID
     let entity: SketchEntity
     var rectangleSizingAnchor: RectangleSizingAnchor? = nil
@@ -205,7 +205,7 @@ struct AddSketchEntitiesCommand: DocumentCommand {
 
     init(
         sketchID: SketchID, entities: [SketchEntity],
-        title: String = "Sketch", asConstruction: Bool = false
+        title: String = L("Sketch"), asConstruction: Bool = false
     ) {
         self.sketchID = sketchID
         self.entities = entities
@@ -244,7 +244,7 @@ struct SetConstructionCommand: DocumentCommand {
         self.sketchID = sketchID
         self.isConstruction = isConstruction
         self.changedIDs = entityIDs.filter { sketch.isConstruction($0) != isConstruction }
-        self.title = isConstruction ? "Make Construction" : "Make Regular"
+        self.title = isConstruction ? L("Make Construction") : L("Make Regular")
     }
 
     private func set(_ flag: Bool, in document: inout DesignDocument) {
@@ -265,7 +265,7 @@ struct SetConstructionCommand: DocumentCommand {
 /// together with any solver-moved entity updates inside a `CompositeCommand`,
 /// so one undo removes the constraint AND restores the pre-solve geometry.
 struct AddSketchConstraintCommand: DocumentCommand {
-    let title = "Constraint"
+    let title = L("Constraint")
     let sketchID: SketchID
     let constraint: SketchConstraint
 
@@ -285,7 +285,7 @@ struct AddSketchConstraintCommand: DocumentCommand {
 /// `CompositeCommand`, so one undo removes the dimension AND restores the
 /// pre-solve geometry.
 struct AddSketchDimensionCommand: DocumentCommand {
-    let title = "Dimension"
+    let title = L("Dimension")
     let sketchID: SketchID
     let dimension: SketchDimension
 
@@ -303,7 +303,7 @@ struct AddSketchDimensionCommand: DocumentCommand {
 /// Change a driving dimension's value (plan §C2). Paired with the solver-moved
 /// entity updates in a `CompositeCommand` so editing a label is one undo step.
 struct UpdateSketchDimensionCommand: DocumentCommand {
-    let title = "Edit Dimension"
+    let title = L("Edit Dimension")
     let sketchID: SketchID
     let before: SketchDimension
     let after: SketchDimension
@@ -330,7 +330,7 @@ struct UpdateSketchDimensionCommand: DocumentCommand {
 /// Undo re-appends it at its original position so the relationship (and any
 /// re-solve it drove) is restored exactly.
 struct RemoveSketchConstraintCommand: DocumentCommand {
-    let title = "Delete Constraint"
+    let title = L("Delete Constraint")
     let sketchID: SketchID
     let constraint: SketchConstraint
     /// Original index so undo restores ordering.
@@ -351,7 +351,7 @@ struct RemoveSketchConstraintCommand: DocumentCommand {
 /// Remove a driving dimension from a sketch (plan §C2). Undo re-appends it at
 /// its original position.
 struct RemoveSketchDimensionCommand: DocumentCommand {
-    let title = "Delete Dimension"
+    let title = L("Delete Dimension")
     let sketchID: SketchID
     let dimension: SketchDimension
     let index: Int
@@ -371,7 +371,7 @@ struct RemoveSketchDimensionCommand: DocumentCommand {
 /// Drag-edit of a sketch entity (endpoint/center/body moves). Coalesced with
 /// `session.amend` during the drag, like TransformBodiesCommand.
 struct UpdateSketchEntityCommand: DocumentCommand {
-    let title = "Move"
+    let title = L("Move")
     let sketchID: SketchID
     let before: SketchEntity
     let after: SketchEntity
@@ -400,7 +400,7 @@ struct UpdateSketchEntityCommand: DocumentCommand {
 /// means to the user. Everything built from the sketch re-evaluates against the
 /// new orientation, so an extrude follows the sketch onto the new plane.
 struct ChangeSketchPlaneCommand: DocumentCommand {
-    let title = "Change Sketch Plane"
+    let title = L("Change Sketch Plane")
     let sketchID: SketchID
     let before: SketchPlane
     let after: SketchPlane
@@ -418,7 +418,7 @@ struct ChangeSketchPlaneCommand: DocumentCommand {
 /// Disconnect changes topology only; dimensions, geometry and unrelated
 /// relationships are deliberately outside this command's mutation scope.
 struct DisconnectSketchEndpointsCommand: DocumentCommand {
-    let title = "Disconnect"
+    let title = L("Disconnect")
     let sketchID: SketchID
     let beforeConstraints: [SketchConstraint]
     let afterConstraints: [SketchConstraint]
@@ -441,7 +441,7 @@ struct DisconnectSketchEndpointsCommand: DocumentCommand {
 /// amend-coalesces cleanly across drag frames — every frame re-applies the
 /// complete solved state, leaving no stale intermediate positions behind.
 struct UpdateSketchEntitiesCommand: DocumentCommand {
-    let title = "Move"
+    let title = L("Move")
     let sketchID: SketchID
     let before: [SketchEntity]
     let after: [SketchEntity]
@@ -469,7 +469,7 @@ struct UpdateSketchEntitiesCommand: DocumentCommand {
 
 /// A distance-type change with its own history identity; no geometry movement.
 struct SetLineDimensionKindCommand: DocumentCommand {
-    let title = "Distance Type"
+    let title = L("Distance Type")
     let sketchID: SketchID
     let entityID: UUID
     let before: DimensionKind?
@@ -531,7 +531,7 @@ private nonisolated func sketchPoint(_ entity: SketchEntity, role: PointRole) ->
 }
 
 struct RemoveSketchEntitiesCommand: DocumentCommand {
-    let title = "Delete"
+    let title = L("Delete")
     let sketchID: SketchID
     /// Snapshots with original array indices so undo restores ordering.
     let removed: [(index: Int, entity: SketchEntity)]
@@ -617,7 +617,7 @@ struct RemoveSketchEntitiesCommand: DocumentCommand {
 /// can't transfer is dropped (and restored by undo) rather than left
 /// dangling with a displayed value that drives nothing.
 struct TrimCommand: DocumentCommand {
-    let title = "Trim"
+    let title = L("Trim")
     let beforeDisconnected: [ConstraintRef]?
     let afterDisconnected: [ConstraintRef]?
     let beforeLineDimensionKinds: [UUID: DimensionKind]?
@@ -820,7 +820,7 @@ struct TrimCommand: DocumentCommand {
 /// (via `mirroredSketchEntity`), so apply/revert are deterministic across
 /// undo/redo and revert removes exactly what apply added.
 struct MirrorSketchEntitiesCommand: DocumentCommand {
-    let title = "Mirror"
+    let title = L("Mirror")
     let sketchID: SketchID
     /// Mirrored copies (fresh IDs), one per valid source entity.
     let addedEntities: [SketchEntity]
@@ -903,7 +903,7 @@ struct AppendFeatureCommand: DocumentCommand {
     let title: String
     let node: FeatureNode
 
-    init(node: FeatureNode, title: String = "Add Feature") {
+    init(node: FeatureNode, title: String = L("Add Feature")) {
         self.node = node
         self.title = title
     }
@@ -941,7 +941,7 @@ struct AppendFeatureCommand: DocumentCommand {
 /// `DeleteBodies` commands the re-evaluation produced, so ONE undo reverts both
 /// the parameter change and every downstream mesh it rebuilt.
 struct EditFeatureCommand: DocumentCommand {
-    let title = "Edit Feature"
+    let title = L("Edit Feature")
     let featureID: FeatureID
     let before: FeatureKind
     let after: FeatureKind
@@ -972,7 +972,7 @@ struct EditFeatureCommand: DocumentCommand {
 /// re-evaluation produced, so ONE undo reverts the spec, the ownership change,
 /// and every affected mesh.
 struct EditFeatureOutputsCommand: DocumentCommand {
-    let title = "Edit Feature"
+    let title = L("Edit Feature")
     let featureID: FeatureID
     let beforeKind: FeatureKind
     let afterKind: FeatureKind
@@ -1007,7 +1007,7 @@ struct SetFeatureSuppressedCommand: DocumentCommand {
         self.featureID = featureID
         self.before = before
         self.after = after
-        self.title = after ? "Suppress Feature" : "Unsuppress Feature"
+        self.title = after ? L("Suppress Feature") : L("Unsuppress Feature")
     }
 
     private func set(_ value: Bool, in document: inout DesignDocument) {
@@ -1029,7 +1029,7 @@ struct SetFeatureSuppressedCommand: DocumentCommand {
 /// bundles this with `RenameItemCommand`s so the node and its bodies rename in
 /// one undo step.
 struct RenameFeatureCommand: DocumentCommand {
-    let title = "Rename Feature"
+    let title = L("Rename Feature")
     let featureID: FeatureID
     let before: String
     let after: String
@@ -1048,7 +1048,7 @@ struct RenameFeatureCommand: DocumentCommand {
 /// `ReplaceBody`/`DeleteBodies` commands the re-evaluation produced, so one undo
 /// restores both the node (at its original position) and every affected mesh.
 struct RemoveFeatureCommand: DocumentCommand {
-    let title = "Delete Feature"
+    let title = L("Delete Feature")
     let index: Int
     let node: FeatureNode
     /// The rollback marker BEFORE the removal, captured at construction so revert
@@ -1082,7 +1082,7 @@ struct RemoveFeatureCommand: DocumentCommand {
 struct SetRollbackCommand: DocumentCommand {
     let before: Int?
     let after: Int?
-    var title: String { after == nil ? "Return to Latest" : "Roll Back" }
+    var title: String { after == nil ? L("Return to Latest") : L("Roll Back") }
 
     func apply(to document: inout DesignDocument) {
         document.features.rollbackIndex = after
@@ -1105,7 +1105,7 @@ struct SetRollbackCommand: DocumentCommand {
 /// move, so `remove(at:)`+`insert(at:)` is symmetric: apply inserts at `to`,
 /// revert (which finds the node's current index by id) inserts back at `from`.
 struct MoveFeatureCommand: DocumentCommand {
-    let title = "Reorder Feature"
+    let title = L("Reorder Feature")
     let featureID: FeatureID
     let from: Int
     let to: Int
@@ -1140,7 +1140,7 @@ func resolveVariableCache(_ document: inout DesignDocument) {
 /// `DocumentSession.variablesDidChange()` after performing this so the freshly
 /// resolved values and any dependent feature/sketch formulas rebuild.
 struct AddVariableCommand: DocumentCommand {
-    let title = "Add Variable"
+    let title = L("Add Variable")
     let variable: Variable
 
     func apply(to document: inout DesignDocument) {
@@ -1158,7 +1158,7 @@ struct AddVariableCommand: DocumentCommand {
 /// value snapshots both ways; `before`/`after` share the variable's identity, so
 /// this is a pure in-place replace located by `id`.
 struct EditVariableCommand: DocumentCommand {
-    let title = "Edit Variable"
+    let title = L("Edit Variable")
     let before: Variable
     let after: Variable
 
@@ -1182,7 +1182,7 @@ struct EditVariableCommand: DocumentCommand {
 /// original position so creation-order (and every downstream reference resolved
 /// against it) is restored exactly.
 struct RemoveVariableCommand: DocumentCommand {
-    let title = "Delete Variable"
+    let title = L("Delete Variable")
     let index: Int
     let variable: Variable
 
@@ -1220,14 +1220,14 @@ struct SetItemVisibilityCommand: DocumentCommand {
         self.item = item
         self.imageID = nil
         self.isHidden = isHidden
-        self.title = isHidden ? "Hide" : "Show"
+        self.title = isHidden ? L("Hide") : L("Show")
     }
 
     init(imageID: InsertedImageID, isHidden: Bool) {
         self.item = nil
         self.imageID = imageID
         self.isHidden = isHidden
-        self.title = isHidden ? "Hide" : "Show"
+        self.title = isHidden ? L("Hide") : L("Show")
     }
 
     private func setHidden(_ hidden: Bool, in document: inout DesignDocument) {
@@ -1261,7 +1261,7 @@ struct SetItemVisibilityCommand: DocumentCommand {
 }
 
 struct RenameItemCommand: DocumentCommand {
-    let title = "Rename"
+    let title = L("Rename")
     /// Body/sketch/plane target; nil when the target is an inserted image.
     let item: DocumentItemRef?
     /// Inserted-image target (plan §B10), mirroring SetItemVisibilityCommand.
@@ -1318,7 +1318,7 @@ struct AddSketchCommand: DocumentCommand {
     let title: String
     let sketch: Sketch
 
-    init(sketch: Sketch, title: String = "Add Sketch") {
+    init(sketch: Sketch, title: String = L("Add Sketch")) {
         self.sketch = sketch
         self.title = title
     }
@@ -1333,7 +1333,7 @@ struct AddSketchCommand: DocumentCommand {
 }
 
 struct DeleteSketchCommand: DocumentCommand {
-    let title = "Delete"
+    let title = L("Delete")
     let index: Int
     let sketch: Sketch
 
@@ -1353,7 +1353,7 @@ struct DeleteSketchCommand: DocumentCommand {
 }
 
 struct DeletePlaneCommand: DocumentCommand {
-    let title = "Delete"
+    let title = L("Delete")
     let index: Int
     let plane: ConstructionPlane
 
@@ -1376,7 +1376,7 @@ struct AddConstructionPlaneCommand: DocumentCommand {
     let title: String
     let plane: ConstructionPlane
 
-    init(plane: ConstructionPlane, title: String = "Offset Plane") {
+    init(plane: ConstructionPlane, title: String = L("Offset Plane")) {
         self.plane = plane
         self.title = title
     }
@@ -1396,7 +1396,7 @@ struct AddConstructionAxisCommand: DocumentCommand {
     let title: String
     let axis: ConstructionAxis
 
-    init(axis: ConstructionAxis, title: String = "Add Axis") {
+    init(axis: ConstructionAxis, title: String = L("Add Axis")) {
         self.axis = axis
         self.title = title
     }
@@ -1411,7 +1411,7 @@ struct AddConstructionAxisCommand: DocumentCommand {
 }
 
 struct DeleteAxisCommand: DocumentCommand {
-    let title = "Delete"
+    let title = L("Delete")
     let index: Int
     let axis: ConstructionAxis
 
@@ -1438,7 +1438,7 @@ struct SetAxisHiddenCommand: DocumentCommand {
     init(id: ConstructionAxisID, hidden: Bool) {
         self.id = id
         self.hidden = hidden
-        self.title = hidden ? "Hide Axis" : "Show Axis"
+        self.title = hidden ? L("Hide Axis") : L("Show Axis")
     }
 
     func apply(to document: inout DesignDocument) { set(&document, hidden) }
@@ -1451,7 +1451,7 @@ struct SetAxisHiddenCommand: DocumentCommand {
 }
 
 struct RenameAxisCommand: DocumentCommand {
-    let title = "Rename"
+    let title = L("Rename")
     let id: ConstructionAxisID
     let before: String
     let after: String
@@ -1482,7 +1482,7 @@ struct ResizePrimitiveCommand: DocumentCommand {
         self.bodyID = bodyID
         self.beforeSpec = beforeSpec
         self.afterSpec = afterSpec
-        self.title = "Edit \(afterSpec.displayName)"
+        self.title = L("Edit \(afterSpec.displayName)")
     }
 
     private func rebuild(_ document: inout DesignDocument, spec: PrimitiveSpec) {
@@ -1534,7 +1534,7 @@ struct ResizePrimitiveCommand: DocumentCommand {
 /// before-snapshots restore mixed prior materials on undo. The whole body
 /// takes it: its face materials go (and come back on undo).
 struct SetMaterialCommand: DocumentCommand {
-    let title = "Material"
+    let title = L("Material")
     /// Prior material per body (nil value = legacy default look).
     let before: [BodyID: BodyMaterialSpec?]
     let beforeFaces: [BodyID: [FaceMaterial]]
@@ -1575,7 +1575,7 @@ struct SetMaterialCommand: DocumentCommand {
 /// Sets the face materials of some bodies (spec §14): applying a material to
 /// picked faces, or resetting them. One undo step.
 struct SetFaceMaterialsCommand: DocumentCommand {
-    let title = "Face Material"
+    let title = L("Face Material")
     let before: [BodyID: [FaceMaterial]]
     let after: [BodyID: [FaceMaterial]]
 
@@ -1604,7 +1604,7 @@ struct SetFaceMaterialsCommand: DocumentCommand {
 // MARK: - Inserted images (plan §B10)
 
 struct AddImageCommand: DocumentCommand {
-    let title = "Insert Image"
+    let title = L("Insert Image")
     let image: InsertedImage
 
     func apply(to document: inout DesignDocument) {
@@ -1624,7 +1624,7 @@ struct UpdateImageCommand: DocumentCommand {
     let before: InsertedImage
     let after: InsertedImage
 
-    init(before: InsertedImage, after: InsertedImage, title: String = "Edit Image") {
+    init(before: InsertedImage, after: InsertedImage, title: String = L("Edit Image")) {
         self.before = before
         self.after = after
         self.title = title
@@ -1646,7 +1646,7 @@ struct UpdateImageCommand: DocumentCommand {
 }
 
 struct RemoveImageCommand: DocumentCommand {
-    let title = "Delete"
+    let title = L("Delete")
     let index: Int
     let image: InsertedImage
 
@@ -1668,7 +1668,7 @@ struct RemoveImageCommand: DocumentCommand {
 // MARK: - Symbols (plan §B16, spec §1.16)
 
 struct AddSymbolCommand: DocumentCommand {
-    let title = "Create Symbol"
+    let title = L("Create Symbol")
     let symbol: Symbol
 
     func apply(to document: inout DesignDocument) {
@@ -1681,7 +1681,7 @@ struct AddSymbolCommand: DocumentCommand {
 }
 
 struct RenameSymbolCommand: DocumentCommand {
-    let title = "Rename"
+    let title = L("Rename")
     let symbolID: SymbolID
     let before: String
     let after: String
@@ -1708,7 +1708,7 @@ struct RenameSymbolCommand: DocumentCommand {
 }
 
 struct RemoveSymbolCommand: DocumentCommand {
-    let title = "Delete"
+    let title = L("Delete")
     let index: Int
     let symbol: Symbol
 

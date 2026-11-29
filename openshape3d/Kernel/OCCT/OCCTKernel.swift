@@ -47,7 +47,7 @@ nonisolated enum OCCTOpError: Error, Equatable {
     case kernelRefused(String)
 
     init(_ status: OCCTOpStatus) {
-        let detail = status.detail ?? "no diagnostic"
+        let detail = status.detail ?? L("no diagnostic")
         switch status.code {
         case .noTargetMatched: self = .noTargetMatched(detail)
         case .partialResult:
@@ -65,10 +65,10 @@ nonisolated enum OCCTOpError: Error, Equatable {
             return detail
         case let .partialResult(failed, requested):
             return requested > 1
-                ? "\(failed) of \(requested) edges can't take this size — "
-                  + "try a smaller value or fewer edges"
-                : "this size is too large for the local geometry — "
-                  + "try a smaller value"
+                ? L("\(failed) of \(requested) edges can't take this size — "
+                  + "try a smaller value or fewer edges")
+                : L("this size is too large for the local geometry — "
+                  + "try a smaller value")
         case let .invalidResult(detail):
             return detail
         case let .kernelRefused(detail):
@@ -554,7 +554,7 @@ nonisolated enum OCCTKernel {
         _ handle: BRepHandle, at points: [SIMD3<Double>], tolerance: Double
     ) -> Result<BRepHandle, OCCTOpError> {
         guard !points.isEmpty else {
-            return .failure(.noTargetMatched("no face was picked"))
+            return .failure(.noTargetMatched(L("no face was picked")))
         }
         let status = OCCTOpStatus()
         guard let shape = OCCTBridge.defeaturedShape(
@@ -684,7 +684,7 @@ nonisolated enum OCCTKernel {
                              radius: Double, tolerance: Double)
         -> Result<BRepHandle, OCCTOpError> {
         guard !points.isEmpty, radius > 0 else {
-            return .failure(.kernelRefused("nothing to fillet"))
+            return .failure(.kernelRefused(L("nothing to fillet")))
         }
         let status = OCCTOpStatus()
         guard let shape = OCCTBridge.filletedShape(
@@ -713,7 +713,7 @@ nonisolated enum OCCTKernel {
                               distance: Double, tolerance: Double)
         -> Result<BRepHandle, OCCTOpError> {
         guard !points.isEmpty, distance > 0 else {
-            return .failure(.kernelRefused("nothing to chamfer"))
+            return .failure(.kernelRefused(L("nothing to chamfer")))
         }
         let status = OCCTOpStatus()
         guard let shape = OCCTBridge.chamferedShape(
@@ -840,7 +840,7 @@ nonisolated enum OCCTKernel {
     static func filletResult(_ handle: BRepHandle, edgeIndices: [Int],
                              radius: Double) -> Result<BRepHandle, OCCTOpError> {
         guard !edgeIndices.isEmpty, radius > 0 else {
-            return .failure(.kernelRefused("nothing to fillet"))
+            return .failure(.kernelRefused(L("nothing to fillet")))
         }
         let status = OCCTOpStatus()
         guard let shape = OCCTBridge.filletedShape(
@@ -859,7 +859,7 @@ nonisolated enum OCCTKernel {
     static func chamferResult(_ handle: BRepHandle, edgeIndices: [Int],
                               distance: Double) -> Result<BRepHandle, OCCTOpError> {
         guard !edgeIndices.isEmpty, distance > 0 else {
-            return .failure(.kernelRefused("nothing to chamfer"))
+            return .failure(.kernelRefused(L("nothing to chamfer")))
         }
         let status = OCCTOpStatus()
         guard let shape = OCCTBridge.chamferedShape(
@@ -893,7 +893,7 @@ nonisolated enum OCCTKernel {
                             thickness: Double, tolerance: Double)
         -> Result<BRepHandle, OCCTOpError> {
         guard abs(thickness) > 0 else {
-            return .failure(.kernelRefused("thickness must be non-zero"))
+            return .failure(.kernelRefused(L("thickness must be non-zero")))
         }
         let status = OCCTOpStatus()
         guard let shape = OCCTBridge.shelledShape(
@@ -920,7 +920,7 @@ nonisolated enum OCCTKernel {
                             neutralNormal: SIMD3<Double>, tolerance: Double)
         -> Result<BRepHandle, OCCTOpError> {
         guard !points.isEmpty, abs(degrees) > 1e-9, simd_length(neutralNormal) > 1e-9 else {
-            return .failure(.kernelRefused("nothing to draft"))
+            return .failure(.kernelRefused(L("nothing to draft")))
         }
         let n = simd_normalize(neutralNormal)
         let status = OCCTOpStatus()
@@ -960,7 +960,7 @@ nonisolated enum OCCTKernel {
         -> Result<BRepHandle, OCCTOpError> {
         guard abs(distance) > 1e-9,
               let point = interiorPoint(of: face.triangles, in: render) else {
-            return .failure(.kernelRefused("nothing to push or pull"))
+            return .failure(.kernelRefused(L("nothing to push or pull")))
         }
         let n = simd_normalize(SIMD3<Double>(
             Double(face.normal.x), Double(face.normal.y), Double(face.normal.z)))
@@ -991,7 +991,7 @@ nonisolated enum OCCTKernel {
                                           plane: SketchPlane)
         -> Result<(handle: BRepHandle, ancestry: ShapeAncestry), OCCTOpError> {
         let packed = packSegments(segments)
-        guard !packed.isEmpty else { return .failure(.kernelRefused("nothing to imprint")) }
+        guard !packed.isEmpty else { return .failure(.kernelRefused(L("nothing to imprint"))) }
         let tolerance = matchTolerance(for: handle)
         let status = OCCTOpStatus()
         let history = OCCTShapeHistory()

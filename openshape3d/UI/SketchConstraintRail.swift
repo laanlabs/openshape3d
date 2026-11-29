@@ -13,21 +13,21 @@ struct SketchConstraintRail: View {
         var id: String { kind.rawValue }
     }
     private let common: [Action] = [
-        .init(title: "Coincident", kind: .coincident, prerequisite: "Select two points, a point and line, or meeting lines"),
-        .init(title: "Horizontal", kind: .horizontal, prerequisite: "Select lines or two points"),
-        .init(title: "Vertical", kind: .vertical, prerequisite: "Select lines or two points"),
-        .init(title: "Parallel", kind: .parallel, prerequisite: "Select two or more lines"),
-        .init(title: "Perpendicular", kind: .perpendicular, prerequisite: "Select two lines"),
-        .init(title: "Tangent", kind: .tangent, prerequisite: "Select a line and circle/arc, or two circles"),
-        .init(title: "Lock", kind: .fixed, prerequisite: "Select geometry or a point")
+        .init(title: L("Coincident"), kind: .coincident, prerequisite: L("Select two points, a point and line, or meeting lines")),
+        .init(title: L("Horizontal"), kind: .horizontal, prerequisite: L("Select lines or two points")),
+        .init(title: L("Vertical"), kind: .vertical, prerequisite: L("Select lines or two points")),
+        .init(title: L("Parallel"), kind: .parallel, prerequisite: L("Select two or more lines")),
+        .init(title: L("Perpendicular"), kind: .perpendicular, prerequisite: L("Select two lines")),
+        .init(title: L("Tangent"), kind: .tangent, prerequisite: L("Select a line and circle/arc, or two circles")),
+        .init(title: L("Lock"), kind: .fixed, prerequisite: L("Select geometry or a point"))
     ]
     private let more: [Action] = [
-        .init(title: "Equal Length", kind: .equalLength, prerequisite: "Select two lines"),
-        .init(title: "Equal Radius", kind: .equalRadius, prerequisite: "Select two circular entities"),
-        .init(title: "Concentric", kind: .concentric, prerequisite: "Select two circular entities"),
-        .init(title: "Midpoint", kind: .midpoint, prerequisite: "Select one point and one line"),
-        .init(title: "Symmetric", kind: .symmetric, prerequisite: "Select two lines or circles, or two points and an axis line"),
-        .init(title: "Collinear", kind: .colinear, prerequisite: "Select two lines")
+        .init(title: L("Equal Length"), kind: .equalLength, prerequisite: L("Select two lines")),
+        .init(title: L("Equal Radius"), kind: .equalRadius, prerequisite: L("Select two circular entities")),
+        .init(title: L("Concentric"), kind: .concentric, prerequisite: L("Select two circular entities")),
+        .init(title: L("Midpoint"), kind: .midpoint, prerequisite: L("Select one point and one line")),
+        .init(title: L("Symmetric"), kind: .symmetric, prerequisite: L("Select two lines or circles, or two points and an axis line")),
+        .init(title: L("Collinear"), kind: .colinear, prerequisite: L("Select two lines"))
     ]
 
     var body: some View {
@@ -107,7 +107,7 @@ struct SketchConstraintRail: View {
     }
 
     private func title(_ action: Action) -> String {
-        action.kind == .fixed && viewModel.canUnlockSketchSelection ? "Unlock" : action.title
+        action.kind == .fixed && viewModel.canUnlockSketchSelection ? L("Unlock") : action.title
     }
 
     private func perform(_ action: Action) {

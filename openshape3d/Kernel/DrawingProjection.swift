@@ -20,13 +20,13 @@ nonisolated enum DrawingViewDirection: String, CaseIterable, Codable, Sendable {
 
     var title: String {
         switch self {
-        case .front: "Front"
-        case .back: "Back"
-        case .top: "Top"
-        case .bottom: "Bottom"
-        case .right: "Right"
-        case .left: "Left"
-        case .isometric: "Isometric"
+        case .front: L("Front")
+        case .back: L("Back")
+        case .top: L("Top")
+        case .bottom: L("Bottom")
+        case .right: L("Right")
+        case .left: L("Left")
+        case .isometric: L("Isometric")
         }
     }
 

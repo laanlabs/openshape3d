@@ -40,9 +40,9 @@ enum CreateTool: String, CaseIterable {
 /// rounds it. Both pick convex edges then apply one shared size.
 enum BlendKind: String, CaseIterable {
     case chamfer, fillet
-    var title: String { self == .chamfer ? "Chamfer" : "Fillet" }
+    var title: String { self == .chamfer ? L("Chamfer") : L("Fillet") }
     /// The size label shown in the blend bar / History (setback vs radius).
-    var valueLabel: String { self == .chamfer ? "Setback" : "Radius" }
+    var valueLabel: String { self == .chamfer ? L("Setback") : L("Radius") }
 }
 
 enum EditorMode: Equatable {

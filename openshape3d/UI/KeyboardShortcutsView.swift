@@ -140,12 +140,12 @@ struct KeyboardShortcutsView: View {
     private func assign(_ chord: KeyChord?, to command: AppCommand) {
         let displaced = settings.shortcuts.assign(chord, to: command.id)
         recording = nil
-        message = displaced.map { "\(chord?.label ?? "") was the shortcut for “\($0.title)”, which now has none." }
+        message = displaced.map { L("\(chord?.label ?? "") was the shortcut for “\($0.title)”, which now has none.") }
     }
 
     private func reset(_ command: AppCommand) {
         let displaced = settings.shortcuts.reset(command.id)
-        message = displaced.map { "“\($0.title)” gave up its shortcut to “\(command.title)”." }
+        message = displaced.map { L("“\($0.title)” gave up its shortcut to “\(command.title)”.") }
     }
 }
 

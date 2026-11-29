@@ -38,7 +38,7 @@ struct VisualizationPanelView: View {
                     .accessibilityIdentifier("VisualizeDone")
             }
             Picker("Panel", selection: $viewModel.visualizationTab) {
-                ForEach(EditorViewModel.VisualizationTab.allCases, id: \.self) { Text($0.rawValue).tag($0) }
+                ForEach(EditorViewModel.VisualizationTab.allCases, id: \.self) { Text(LKey($0.rawValue)).tag($0) }
             }
             .pickerStyle(.segmented)
             .accessibilityIdentifier("VisualizeTab")
@@ -94,11 +94,11 @@ struct VisualizationPanelView: View {
             }
             let used = viewModel.usedMaterials
             if !used.isEmpty {
-                header("Used Materials")
+                header(L("Used Materials"))
                 swatchGrid(used.map { spec in (MaterialPreset.named(spec)?.name ?? "Custom", spec) },
                            idPrefix: "UsedMaterial")
             }
-            header("Library")
+            header(L("Library"))
             TextField("Search Materials", text: $query)
                 .textFieldStyle(.roundedBorder)
                 .autocorrectionDisabled()
@@ -106,7 +106,7 @@ struct VisualizationPanelView: View {
             Picker("Category", selection: $category) {
                 Text("All Categories").tag(MaterialPreset.Category?.none)
                 ForEach(MaterialPreset.Category.allCases, id: \.self) {
-                    Text($0.rawValue).tag(MaterialPreset.Category?.some($0))
+                    Text($0.title).tag(MaterialPreset.Category?.some($0))
                 }
             }
             .accessibilityIdentifier("MaterialCategory")
@@ -187,7 +187,7 @@ struct VisualizationPanelView: View {
         #if DEBUG
         // The UI suite cannot drive the system pickers: a test image instead.
         if ProcessInfo.processInfo.environment["OS3D_DEBUG_DECAL"] != nil {
-            viewModel.beginDecal(name: "Test Decal", image: EditorViewModel.debugSeedImagePNG, aspect: 0.75)
+            viewModel.beginDecal(name: L("Test Decal"), image: EditorViewModel.debugSeedImagePNG, aspect: 0.75)
             return
         }
         #endif
@@ -224,16 +224,16 @@ struct VisualizationPanelView: View {
             .contentShape(Rectangle())
             .onTapGesture { viewModel.selectedDecalID = selected ? nil : decal.id }
             if selected {
-                decalSlider("Size", value: log10(decal.width), in: -1...4,
+                decalSlider(L("Size"), value: log10(decal.width), in: -1...4,
                             format: AppSettings.shared.unit.compactLengthString(fromMM: decal.width),
                             id: "DecalSize") { v, live in
                     viewModel.updateDecal(decal.id, live: live) { $0.width = DecalKit.tidyWidth(pow(10, v)) }
                 }
-                decalSlider("Rotation", value: decal.rotation, in: -180...180,
+                decalSlider(L("Rotation"), value: decal.rotation, in: -180...180,
                             format: "\(Int(decal.rotation.rounded()))°", id: "DecalRotation") { v, live in
                     viewModel.updateDecal(decal.id, live: live) { $0.rotation = v }
                 }
-                decalSlider("Opacity", value: decal.opacity, in: 0...1,
+                decalSlider(L("Opacity"), value: decal.opacity, in: 0...1,
                             format: "\(Int((decal.opacity * 100).rounded()))%", id: "DecalOpacity") { v, live in
                     viewModel.updateDecal(decal.id, live: live) { $0.opacity = v }
                 }
@@ -300,7 +300,7 @@ struct VisualizationPanelView: View {
     private var environment: some View {
         let environment = viewModel.visualizationEnvironment
         return Group {
-            header("Environment")
+            header(L("Environment"))
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 3), spacing: 8) {
                 ForEach(EnvironmentPreset.library) { preset in
                     Button {
@@ -315,7 +315,7 @@ struct VisualizationPanelView: View {
                                 .overlay(RoundedRectangle(cornerRadius: 8)
                                     .stroke(environment.preset == preset.name ? Color.accentColor : .clear, lineWidth: 2))
                                 .frame(height: 44)
-                            Text(preset.name).font(.system(size: 10)).foregroundStyle(.primary)
+                            Text(LKey(preset.name)).font(.system(size: 10)).foregroundStyle(.primary)
                         }
                     }
                     .buttonStyle(.plain)
@@ -323,14 +323,14 @@ struct VisualizationPanelView: View {
                     .accessibilityAddTraits(environment.preset == preset.name ? .isSelected : [])
                 }
             }
-            header("Light")
-            slider("Light Rotation", \.lightRotation, in: 0...360, format: { "\(Int($0.rounded()))°" },
+            header(L("Light"))
+            slider(L("Light Rotation"), \.lightRotation, in: 0...360, format: { "\(Int($0.rounded()))°" },
                    id: "EnvironmentRotation")
-            slider("Sun Elevation", \.sunElevation, in: 0...90, format: { "\(Int($0.rounded()))°" },
+            slider(L("Sun Elevation"), \.sunElevation, in: 0...90, format: { "\(Int($0.rounded()))°" },
                    id: "EnvironmentElevation")
-            slider("Light Intensity", \.lightIntensity, in: 0...2, format: { "\(Int(($0 * 100).rounded()))%" },
+            slider(L("Light Intensity"), \.lightIntensity, in: 0...2, format: { "\(Int(($0 * 100).rounded()))%" },
                    id: "EnvironmentIntensity")
-            header("Background")
+            header(L("Background"))
             Picker("Background", selection: binding(\.background)) {
                 ForEach(VisualizationEnvironment.Background.allCases, id: \.self) { Text($0.title).tag($0) }
             }
@@ -354,17 +354,17 @@ struct VisualizationPanelView: View {
             Toggle("Ground Shadow", isOn: binding(\.groundShadow))
                 .font(.caption)
                 .accessibilityIdentifier("EnvironmentGroundShadow")
-            header("Camera")
+            header(L("Camera"))
             Toggle("Depth of Field", isOn: binding(\.depthOfField))
                 .font(.caption)
                 .accessibilityIdentifier("EnvironmentDepthOfField")
             if environment.depthOfField {
-                slider("Blur", \.blur, in: 0...1, format: { "\(Int(($0 * 100).rounded()))%" },
+                slider(L("Blur"), \.blur, in: 0...1, format: { "\(Int(($0 * 100).rounded()))%" },
                        id: "EnvironmentBlur")
                 Button {
                     viewModel.visualizePicksFocus.toggle()
                 } label: {
-                    Label(viewModel.visualizePicksFocus ? "Tap the Model to Focus…" : "Pick Focus Point",
+                    Label(viewModel.visualizePicksFocus ? L("Tap the Model to Focus…") : L("Pick Focus Point"),
                           systemImage: "scope")
                         .font(.caption)
                 }

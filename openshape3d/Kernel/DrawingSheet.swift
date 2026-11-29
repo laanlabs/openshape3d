@@ -21,8 +21,8 @@ nonisolated enum DrawingSheetSize: String, CaseIterable, Codable, Sendable {
         switch self {
         case .a4: "A4"
         case .a3: "A3"
-        case .letter: "Letter"
-        case .tabloid: "Tabloid"
+        case .letter: L("Letter")
+        case .tabloid: L("Tabloid")
         }
     }
 
@@ -43,7 +43,7 @@ nonisolated enum DrawingStandard: String, CaseIterable, Codable, Sendable {
     /// First-angle projection (Europe and most of the world).
     case iso
 
-    var title: String { self == .ansi ? "ANSI (third angle)" : "ISO (first angle)" }
+    var title: String { self == .ansi ? L("ANSI (third angle)") : L("ISO (first angle)") }
 }
 
 /// The title block in the sheet's bottom-right corner.
@@ -57,9 +57,9 @@ nonisolated enum DrawingTitleBlock: String, CaseIterable, Codable, Sendable {
 
     var title: String {
         switch self {
-        case .simple: "Simple"
-        case .detailed: "Detailed"
-        case .none: "None"
+        case .simple: L("Simple")
+        case .detailed: L("Detailed")
+        case .none: L("None")
         }
     }
 
@@ -79,24 +79,24 @@ nonisolated enum DrawingTitleBlock: String, CaseIterable, Codable, Sendable {
 
         var title: String {
             switch self {
-            case .company: "Company"
-            case .partNumber: "Part Number"
-            case .revision: "Revision"
-            case .material: "Material"
-            case .drawnBy: "Drawn By"
-            case .checkedBy: "Checked By"
+            case .company: L("Company")
+            case .partNumber: L("Part Number")
+            case .revision: L("Revision")
+            case .material: L("Material")
+            case .drawnBy: L("Drawn By")
+            case .checkedBy: L("Checked By")
             }
         }
 
         /// As the block heads its cell.
         var label: String {
             switch self {
-            case .company: "COMPANY"
-            case .partNumber: "PART NO."
-            case .revision: "REV"
-            case .material: "MATERIAL"
-            case .drawnBy: "DRAWN BY"
-            case .checkedBy: "CHECKED BY"
+            case .company: L("COMPANY")
+            case .partNumber: L("PART NO.")
+            case .revision: L("REV")
+            case .material: L("MATERIAL")
+            case .drawnBy: L("DRAWN BY")
+            case .checkedBy: L("CHECKED BY")
             }
         }
     }
@@ -215,7 +215,7 @@ nonisolated struct DrawingTitleTemplate: Codable, Equatable, Sendable {
 }
 
 nonisolated struct DrawingOptions: Equatable, Codable, Sendable {
-    var title = "Drawing"
+    var title = L("Drawing")
     var sheet: DrawingSheetSize = .a4
     var standard: DrawingStandard = .iso
     var includeIsometric = true
@@ -235,7 +235,7 @@ nonisolated struct DrawingOptions: Equatable, Codable, Sendable {
     /// A logo by the title (Simple) or the company name (Detailed).
     var titleLogo: DrawingTitleLogo?
 
-    init(title: String = "Drawing") { self.title = title }
+    init(title: String = L("Drawing")) { self.title = title }
 
     /// Custom fields per row, and the 11 mm rows they take.
     static let customFieldsPerRow = 4
@@ -455,7 +455,7 @@ nonisolated enum DrawingSheet {
         let drawing = whole.onSheet(sheetIndex)
         let options = drawing.options
         let sheetLabel = whole.sheetCount > 1
-            ? "\(options.sheet.title), \(min(max(sheetIndex, 0), whole.sheetCount - 1) + 1) of \(whole.sheetCount)"
+            ? L("\(options.sheet.title), \(min(max(sheetIndex, 0), whole.sheetCount - 1) + 1) of \(whole.sheetCount)")
             : options.sheet.title
         let paper = options.sheet.size
         var out = DrawingLayout(size: paper)
@@ -496,7 +496,7 @@ nonisolated enum DrawingSheet {
             let view = cache.view(cutKey) { DrawingViewKit.section(bodies, cut: cut) }
             guard !view.isEmpty else { continue }
             extras.append(ExtraView(key: viewKey(section: section.id),
-                                    label: "SECTION \(section.label)-\(section.label)", view: view,
+                                    label: L("SECTION \(section.label)-\(section.label)"), view: view,
                                     magnification: 1, isSection: true, showHidden: false))
         }
         var circles: [(detail: DrawingDetailView, center: SIMD2<Double>, radius: Double)] = []
@@ -506,7 +506,7 @@ nonisolated enum DrawingSheet {
             let circle = DrawingViewKit.detailCircle(detail, baseView: base)
             circles.append((detail, circle.center, circle.radius))
             let magnification = Swift.max(1, detail.magnification)
-            extras.append(ExtraView(key: viewKey(detail: detail.id), label: "DETAIL \(detail.label)",
+            extras.append(ExtraView(key: viewKey(detail: detail.id), label: L("DETAIL \(detail.label)"),
                                     view: DrawingViewKit.detail(detail, baseView: base),
                                     magnification: magnification, isSection: false,
                                     showHidden: options.showHiddenLines && detail.base != .isometric,
@@ -896,7 +896,7 @@ nonisolated enum DrawingSheet {
         let height = 3.5
         let tip = transform.sheet(note.b)
         let pointsLeft = note.leader && tip.x < at.x
-        let lines = note.text.isEmpty ? ["Note"] : note.text.split(separator: "\n", omittingEmptySubsequences: false).map(String.init)
+        let lines = note.text.isEmpty ? [L("Note")] : note.text.split(separator: L("\n"), omittingEmptySubsequences: false).map(String.init)
         for (i, line) in lines.enumerated() {
             out.texts.append(DrawingText(position: at - SIMD2(0, Double(i) * height * 1.4), height: height,
                                          string: line, anchor: pointsLeft || !note.leader ? .start : .end))
@@ -1071,7 +1071,7 @@ nonisolated enum DrawingSheet {
         let tbLo = SIMD2(hi.x - block.size.x, lo.y), tbHi = SIMD2(hi.x, lo.y + block.size.y)
         let top = lo.y + options.titleBlockSize.y
         rect(tbLo, SIMD2(tbHi.x, top), .border)
-        let projection = options.standard == .ansi ? "Third angle" : "First angle"
+        let projection = options.standard == .ansi ? L("Third angle") : L("First angle")
         func rule(_ a: SIMD2<Double>, _ b: SIMD2<Double>) { out.lines.append(DrawingLine(a: a, b: b, style: .thin)) }
         /// A row of cells from `y`, `height` tall: each a small label over its
         /// value (smaller in an 11 mm row, so the two keep apart).
@@ -1106,8 +1106,8 @@ nonisolated enum DrawingSheet {
             out.texts.append(fitted(options.title, at: SIMD2(tbLo.x + 3 + inset, split + 5), height: 5,
                                     width: block.size.x - 6 - inset))
             let w = block.size.x / 4
-            row(tbLo.y, height: 14, [(w, "SCALE", scale), (w, "SHEET", sheet),
-                                     (w, "PROJECTION", projection), (w, "DATE", date)])
+            row(tbLo.y, height: 14, [(w, L("SCALE"), scale), (w, L("SHEET"), sheet),
+                                     (w, L("PROJECTION"), projection), (w, L("DATE"), date)])
         case .detailed:
             // Company and title (14 mm) over who and what (11 mm) over the
             // sheet's own fields (11 mm).
@@ -1131,8 +1131,8 @@ nonisolated enum DrawingSheet {
                                   (40, DrawingTitleBlock.Field.checkedBy.label, options[.checkedBy]),
                                   (50, DrawingTitleBlock.Field.material.label, options[.material]),
                                   (50, DrawingTitleBlock.Field.partNumber.label, options[.partNumber])])
-            row(tbLo.y, height: 11, [(32, "SCALE", scale), (32, "SHEET", sheet),
-                                     (44, "PROJECTION", projection), (44, "DATE", date),
+            row(tbLo.y, height: 11, [(32, L("SCALE"), scale), (32, L("SHEET"), sheet),
+                                     (44, L("PROJECTION"), projection), (44, L("DATE"), date),
                                      (28, DrawingTitleBlock.Field.revision.label, options[.revision])])
         case .none:
             break

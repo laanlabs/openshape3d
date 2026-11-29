@@ -31,8 +31,8 @@ extension EditorViewModel {
 
     /// What the next tap does, under the panel.
     var decalHint: String? {
-        if pendingDecal != nil { return "Tap the model where the decal goes." }
-        if movingDecalID != nil { return "Tap the model where the decal moves to." }
+        if pendingDecal != nil { return L("Tap the model where the decal goes.") }
+        if movingDecalID != nil { return L("Tap the model where the decal moves to.") }
         return nil
     }
 
@@ -51,13 +51,13 @@ extension EditorViewModel {
             next.append(decal)
             pendingDecal = nil
             selectedDecalID = decal.id
-            setDecals(next, title: "Add Decal")
+            setDecals(next, title: L("Add Decal"))
         } else if let id = movingDecalID, let i = next.firstIndex(where: { $0.id == id }) {
             next[i].bodyID = body.id
             next[i].center = point
             next[i].normal = anchor.normal
             movingDecalID = nil
-            setDecals(next, title: "Move Decal")
+            setDecals(next, title: L("Move Decal"))
         }
     }
 
@@ -72,20 +72,20 @@ extension EditorViewModel {
         if live {
             decalsDraft = next
         } else {
-            setDecals(next, title: "Edit Decal")
+            setDecals(next, title: L("Edit Decal"))
         }
     }
 
     func removeDecal(_ id: UUID) {
         if selectedDecalID == id { selectedDecalID = nil }
         if movingDecalID == id { movingDecalID = nil }
-        setDecals(decals.filter { $0.id != id }, title: "Remove Decal")
+        setDecals(decals.filter { $0.id != id }, title: L("Remove Decal"))
     }
 
     /// Save a dragged slider's value.
     func commitDecals() {
         guard let draft = decalsDraft else { return }
-        setDecals(draft, title: "Edit Decal")
+        setDecals(draft, title: L("Edit Decal"))
     }
 
     private func setDecals(_ new: [Decal], title: String) {

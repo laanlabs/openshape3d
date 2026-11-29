@@ -77,52 +77,52 @@ nonisolated enum CommandAvailability {
 
     /// What stops command `id` in `context`, or nil when nothing here does.
     static func blocker(for id: String, in context: CommandContext) -> CommandBlocker? {
-        func selected(_ count: Int) -> String { count == 0 ? "nothing is selected" : "\(count) are selected" }
+        func selected(_ count: Int) -> String { count == 0 ? L("nothing is selected") : L("\(count) are selected") }
         let oneBody = CommandBlocker(
             code: "needs_one_body_selected",
-            message: "Select exactly one body first (\(selected(context.selectionCount))).")
+            message: L("Select exactly one body first (\(selected(context.selectionCount)))."))
 
         if sketchTools.contains(id) {
             return context.isSketching ? nil : CommandBlocker(
                 code: "needs_open_sketch",
-                message: "This is a sketch tool: it works while a sketch is open for drawing, and none is.")
+                message: L("This is a sketch tool: it works while a sketch is open for drawing, and none is."))
         }
         if creators.contains(id) {
             guard context.visibleProfileSketches == 0 else { return nil }
             if context.hiddenProfileSketches > 0 {
-                let which = context.hiddenProfileSketches == 1 ? "The one sketch with a closed profile is hidden"
-                    : "All \(context.hiddenProfileSketches) sketches with a closed profile are hidden"
+                let which = context.hiddenProfileSketches == 1 ? L("The one sketch with a closed profile is hidden")
+                    : L("All \(context.hiddenProfileSketches) sketches with a closed profile are hidden")
                 return CommandBlocker(code: "profiles_hidden",
-                                      message: "\(which). Show a sketch first: a hidden sketch is not offered as a profile.")
+                                      message: L("\(which). Show a sketch first: a hidden sketch is not offered as a profile."))
             }
             if context.sketchCount == 0 {
-                return CommandBlocker(code: "no_sketch", message: "There is no sketch yet. Draw a closed outline first.")
+                return CommandBlocker(code: "no_sketch", message: L("There is no sketch yet. Draw a closed outline first."))
             }
             return CommandBlocker(code: "no_closed_profile",
-                                  message: "No sketch has a closed profile. An outline's ends must meet before it can be used.")
+                                  message: L("No sketch has a closed profile. An outline's ends must meet before it can be used."))
         }
         if needABody.contains(id) {
-            return context.bodyCount > 0 ? nil : CommandBlocker(code: "no_bodies", message: "There are no bodies yet.")
+            return context.bodyCount > 0 ? nil : CommandBlocker(code: "no_bodies", message: L("There are no bodies yet."))
         }
         if needASection.contains(id) {
             return context.sectionActive ? nil : CommandBlocker(
-                code: "no_section", message: "The section view is off. Turn it on first (view.section).")
+                code: "no_section", message: L("The section view is off. Turn it on first (view.section)."))
         }
 
         switch id {
         case "sketch.construction":
             if !context.isSketching {
                 return CommandBlocker(code: "needs_open_sketch",
-                                      message: "Construction applies to entities of an open sketch, and no sketch is open.")
+                                      message: L("Construction applies to entities of an open sketch, and no sketch is open."))
             }
             return context.sketchSelectionCount > 0 ? nil : CommandBlocker(
-                code: "needs_sketch_selection", message: "Select the sketch entities to switch first.")
+                code: "needs_sketch_selection", message: L("Select the sketch entities to switch first."))
         case "sketch.onHoveredPlane":
             if context.isSketching || context.isPickingSketchPlane {
-                return CommandBlocker(code: "already_sketching", message: "A sketch is already open or being placed.")
+                return CommandBlocker(code: "already_sketching", message: L("A sketch is already open or being placed."))
             }
             return context.hasHover ? nil : CommandBlocker(
-                code: "needs_pointer", message: "This starts a sketch on the plane under the pointer, and the pointer is not over the model.")
+                code: "needs_pointer", message: L("This starts a sketch on the plane under the pointer, and the pointer is not over the model."))
 
         case "model.imprint":
             return context.selectionCount == 1 ? nil : oneBody
@@ -133,42 +133,42 @@ nonisolated enum CommandAvailability {
 
         case "model.move":
             return context.selectionCount > 0 || context.hasModelSketchSelection ? nil : CommandBlocker(
-                code: "needs_selection", message: "Select what to move first: nothing is selected.")
+                code: "needs_selection", message: L("Select what to move first: nothing is selected."))
         case "transform.scaleUniform":
             return context.selectionCount > 0 ? nil : CommandBlocker(
-                code: "needs_selection", message: "Select what to scale first: nothing is selected.")
+                code: "needs_selection", message: L("Select what to scale first: nothing is selected."))
         case "transform.pattern":
             return context.canBeginPattern ? nil : CommandBlocker(
                 code: "needs_one_body_selected",
-                message: "Select exactly one body to pattern (\(selected(context.selectionCount))), or arm a profile for extrude to pattern its sketch.")
+                message: L("Select exactly one body to pattern (\(selected(context.selectionCount))), or arm a profile for extrude to pattern its sketch."))
 
         case "edit.undo":
-            return context.canUndo ? nil : CommandBlocker(code: "nothing_to_undo", message: "There is nothing to undo.")
+            return context.canUndo ? nil : CommandBlocker(code: "nothing_to_undo", message: L("There is nothing to undo."))
         case "edit.redo":
-            return context.canRedo ? nil : CommandBlocker(code: "nothing_to_redo", message: "There is nothing to redo.")
+            return context.canRedo ? nil : CommandBlocker(code: "nothing_to_redo", message: L("There is nothing to redo."))
         case "edit.delete":
             return context.selectionCount > 0 || context.sketchSelectionCount > 0 ? nil : CommandBlocker(
-                code: "needs_selection", message: "Select what to delete first: nothing is selected.")
+                code: "needs_selection", message: L("Select what to delete first: nothing is selected."))
         case "edit.cut", "edit.copy":
             if context.isSketching {
                 return context.sketchSelectionCount > 0 ? nil : CommandBlocker(
-                    code: "needs_sketch_selection", message: "Select sketch entities first: none is selected.")
+                    code: "needs_sketch_selection", message: L("Select sketch entities first: none is selected."))
             }
             return context.selectionCount > 0 ? nil : CommandBlocker(
-                code: "needs_selection", message: "Select a body first: nothing is selected.")
+                code: "needs_selection", message: L("Select a body first: nothing is selected."))
         case "edit.paste":
             return context.canPaste ? nil : CommandBlocker(
                 code: "nothing_to_paste",
-                message: context.isSketching ? "Nothing copied can be pasted into a sketch."
-                                             : "Nothing copied can be pasted here.")
+                message: context.isSketching ? L("Nothing copied can be pasted into a sketch.")
+                                             : L("Nothing copied can be pasted here."))
 
         case "view.accuracyReport":
             return context.bodyCount >= 2 ? nil : CommandBlocker(
-                code: "needs_two_bodies", message: "An accuracy report compares two bodies, and the design has \(context.bodyCount).")
+                code: "needs_two_bodies", message: L("An accuracy report compares two bodies, and the design has \(context.bodyCount)."))
         case "view.deviationPreview":
             if context.deviationPreviewShowing { return nil }
             return context.hasDeviationPair ? nil : CommandBlocker(
-                code: "needs_two_bodies", message: "The deviation preview compares a body with a reference, and there is no such pair.")
+                code: "needs_two_bodies", message: L("The deviation preview compares a body with a reference, and there is no such pair."))
 
         default:
             return nil

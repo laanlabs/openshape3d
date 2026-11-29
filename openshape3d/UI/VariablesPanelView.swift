@@ -19,9 +19,9 @@ struct VariablesPanelView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 2) {
-                sectionHeader("Variables")
+                sectionHeader(L("Variables"))
                 if viewModel.variableRows.isEmpty {
-                    emptyRow("No variables yet")
+                    emptyRow(L("No variables yet"))
                 }
                 ForEach(viewModel.variableRows) { row in
                     VariableRowView(
@@ -106,7 +106,7 @@ private struct VariableRowView: View {
                     Image(systemName: "exclamationmark.triangle")
                         .font(.system(size: 14))
                         .foregroundStyle(.orange)
-                        .help(row.errorText ?? "Error")
+                        .help(row.errorText ?? L("Error"))
                         .accessibilityIdentifier("VariableError-\(row.name)")
                 }
                 Button(action: onDelete) {

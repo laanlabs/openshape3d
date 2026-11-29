@@ -1983,13 +1983,13 @@ nonisolated extension FeatureGraph {
     static func replaceRefusalText(_ error: Error) -> String {
         switch error as? ReplaceFaceKit.Refusal {
         case .targetNotParallel:
-            return "the target face isn't parallel to the one being replaced"
+            return L("the target face isn't parallel to the one being replaced")
         case .noChange:
-            return "the target plane passes through the face — nothing to replace"
+            return L("the target plane passes through the face — nothing to replace")
         case .degenerateFace:
-            return "that face has no usable outline"
+            return L("that face has no usable outline")
         case nil:
-            return "replace face failed"
+            return L("replace face failed")
         }
     }
 

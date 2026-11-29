@@ -117,9 +117,9 @@ struct ToolPaletteView: View {
         // Offset Edge sits with the sketch tools, matching the manual's order
         // (…Polygon, Offset Edge, …). Sketch-only: there is nothing to offset
         // from outside a sketch, so it is absent from the body-mode group.
-        + [.item(sketchTool("Offset", "square.on.square.dashed", .offset)),
-           .item(sketchTool("Trim", "scissors", .trim)),
-           .item(sketchTool("Project", "square.on.square.dashed", .project)),
+        + [.item(sketchTool(L("Offset"), "square.on.square.dashed", .offset)),
+           .item(sketchTool(L("Trim"), "scissors", .trim)),
+           .item(sketchTool(L("Project"), "square.on.square.dashed", .project)),
            .group(constrainGroup),
            .group(symbolGroup),
            .item(constructItem),
@@ -133,41 +133,41 @@ struct ToolPaletteView: View {
     // MARK: - Groups
 
     private var sketchGroup: ToolGroup {
-        ToolGroup(id: "Sketch", label: "Sketch", icon: "pencil.line", items: drawItems + [
-            sketchTool("Project", "square.on.square.dashed", .project),
+        ToolGroup(id: "Sketch", label: L("Sketch"), icon: "pencil.line", items: drawItems + [
+            sketchTool(L("Project"), "square.on.square.dashed", .project),
         ])
     }
 
     private var modifyGroup: ToolGroup {
-        ToolGroup(id: "Modify", label: "Modify", icon: "cube", items: [
-            modifyItem("Extrude", "arrow.up.to.line", .extrude, "ExtrudeButton"),
-            modifyItem("Revolve", "arrow.trianglehead.2.clockwise.rotate.90", .revolve, "RevolveButton"),
-            modifyItem("Sweep", "scribble.variable", .sweep, "SweepButton"),
-            modifyItem("Loft", "square.stack.3d.up", .loft, "LoftButton"),
-            modifyItem("Helix", "tornado", .helix, "HelixButton"),
-            toggleItem("Chamfer", "square.on.circle", "ChamferButton",
+        ToolGroup(id: "Modify", label: L("Modify"), icon: "cube", items: [
+            modifyItem(L("Extrude"), "arrow.up.to.line", .extrude, "ExtrudeButton"),
+            modifyItem(L("Revolve"), "arrow.trianglehead.2.clockwise.rotate.90", .revolve, "RevolveButton"),
+            modifyItem(L("Sweep"), "scribble.variable", .sweep, "SweepButton"),
+            modifyItem(L("Loft"), "square.stack.3d.up", .loft, "LoftButton"),
+            modifyItem(L("Helix"), "tornado", .helix, "HelixButton"),
+            toggleItem(L("Chamfer"), "square.on.circle", "ChamferButton",
                        active: isMode { if case .pickingBlendEdges(.chamfer) = $0 { return true }; return false },
                        enabled: !viewModel.session.document.bodies.isEmpty, tint: .blue,
                        begin: { viewModel.beginBlend(.chamfer) }, cancel: { viewModel.cancelBlend() }),
-            toggleItem("Fillet", "circle.circle", "FilletButton",
+            toggleItem(L("Fillet"), "circle.circle", "FilletButton",
                        active: isMode { if case .pickingBlendEdges(.fillet) = $0 { return true }; return false },
                        enabled: !viewModel.session.document.bodies.isEmpty, tint: .blue,
                        begin: { viewModel.beginBlend(.fillet) }, cancel: { viewModel.cancelBlend() }),
-            toggleItem("Shell", "cube.transparent", "ShellButton",
+            toggleItem(L("Shell"), "cube.transparent", "ShellButton",
                        active: isMode { if case .pickingShellFaces = $0 { return true }; return false },
                        enabled: !viewModel.session.document.bodies.isEmpty, tint: .blue,
                        begin: { viewModel.beginShell() }, cancel: { viewModel.cancelShell() }),
-            toggleItem("Replace Face", "arrow.up.and.down.square", "ReplaceFaceButton",
+            toggleItem(L("Replace Face"), "arrow.up.and.down.square", "ReplaceFaceButton",
                        active: isMode { if case .pickingReplaceFace = $0 { return true }; return false },
                        enabled: !viewModel.session.document.bodies.isEmpty, tint: .blue,
                        begin: { viewModel.beginReplaceFace() },
                        cancel: { viewModel.cancelReplaceFace() }),
-            toggleItem("Imprint Edge", "square.dashed.inset.filled", "ImprintButton",
+            toggleItem(L("Imprint Edge"), "square.dashed.inset.filled", "ImprintButton",
                        active: isMode { if case .pickingImprintSketch = $0 { return true }; return false },
                        enabled: viewModel.selection.count == 1, tint: .blue,
                        begin: { viewModel.beginImprint() },
                        cancel: { viewModel.cancelImprint() }),
-            toggleItem("Delete Face", "square.slash", "DeleteFaceButton",
+            toggleItem(L("Delete Face"), "square.slash", "DeleteFaceButton",
                        active: isMode { if case .pickingDeleteFaces = $0 { return true }; return false },
                        enabled: !viewModel.session.document.bodies.isEmpty, tint: .blue,
                        begin: { viewModel.beginDeleteFace() },
@@ -176,30 +176,30 @@ struct ToolPaletteView: View {
     }
 
     private var transformGroup: ToolGroup {
-        ToolGroup(id: "Transform", label: "Transform", icon: "move.3d", items: [
-            toggleItem("Scale", "arrow.down.left.and.arrow.up.right", "ScaleButton",
+        ToolGroup(id: "Transform", label: L("Transform"), icon: "move.3d", items: [
+            toggleItem(L("Scale"), "arrow.down.left.and.arrow.up.right", "ScaleButton",
                        active: viewModel.isScaleToolActive,
                        enabled: !viewModel.selection.isEmpty, tint: .purple,
                        begin: { viewModel.beginScaleTool() }, cancel: { viewModel.cancelScaleTool() }),
-            ToolItem(id: "Mirror", label: "Mirror", icon: "rectangle.on.rectangle",
+            ToolItem(id: "Mirror", label: L("Mirror"), icon: "rectangle.on.rectangle",
                      enabled: viewModel.selection.count == 1, menu: .mirror),
-            toggleItem("Move", "arrow.up.and.down.and.arrow.left.and.right", "TranslateButton",
+            toggleItem(L("Move"), "arrow.up.and.down.and.arrow.left.and.right", "TranslateButton",
                        active: viewModel.isMoveToolActive,
                        enabled: !viewModel.selection.isEmpty, tint: .purple,
                        begin: { viewModel.beginMoveTool() }, cancel: { viewModel.cancelMoveTool() }),
-            toggleItem("Rotate", "arrow.clockwise", "RotateAxisButton",
+            toggleItem(L("Rotate"), "arrow.clockwise", "RotateAxisButton",
                        active: viewModel.isRotateToolActive,
                        enabled: !viewModel.selection.isEmpty, tint: .purple,
                        begin: { viewModel.beginRotateTool() }, cancel: { viewModel.cancelRotateTool() }),
-            toggleItem("Align", "point.3.connected.trianglepath.dotted", "AlignButton",
+            toggleItem(L("Align"), "point.3.connected.trianglepath.dotted", "AlignButton",
                        active: isMode { if case .aligning = $0 { return true }; return false },
                        enabled: viewModel.session.document.bodies.count >= 2, tint: .purple,
                        begin: { viewModel.beginAlignPick() }, cancel: { viewModel.cancelAlign() }),
-            toggleItem("Split", "square.split.1x2", "SplitButton",
+            toggleItem(L("Split"), "square.split.1x2", "SplitButton",
                        active: isMode { if case .pickingSplitCutter = $0 { return true }; return false },
                        enabled: viewModel.selection.count == 1, tint: .purple,
                        begin: { viewModel.beginSplitCutterPick() }, cancel: { viewModel.cancelSplitCutterPick() }),
-            toggleItem("Pattern", "square.grid.3x3", "PatternButton",
+            toggleItem(L("Pattern"), "square.grid.3x3", "PatternButton",
                        active: isMode { if case .patterning = $0 { return true }; return false },
                        enabled: viewModel.canBeginPattern, tint: .blue,
                        begin: { viewModel.beginPattern() }, cancel: { viewModel.cancelPattern() }),
@@ -207,19 +207,19 @@ struct ToolPaletteView: View {
     }
 
     private var combineGroup: ToolGroup {
-        ToolGroup(id: "Combine", label: "Combine", icon: "square.on.square.dashed", items: [
-            booleanItem("Union", "plus.square.on.square", .union),
-            booleanItem("Subtract", "minus.square", .subtract),
-            booleanItem("Intersect", "square.on.square.intersection.dashed", .intersect),
+        ToolGroup(id: "Combine", label: L("Combine"), icon: "square.on.square.dashed", items: [
+            booleanItem(L("Union"), "plus.square.on.square", .union),
+            booleanItem(L("Subtract"), "minus.square", .subtract),
+            booleanItem(L("Intersect"), "square.on.square.intersection.dashed", .intersect),
         ])
     }
 
     private var constrainGroup: ToolGroup {
-        ToolGroup(id: "Constrain", label: "Constrain", icon: "link", items: [
-            ToolItem(id: "Constrain", label: "Constrain", icon: "link",
+        ToolGroup(id: "Constrain", label: L("Constrain"), icon: "link", items: [
+            ToolItem(id: "Constrain", label: L("Constrain"), icon: "link",
                      enabled: viewModel.mode.isSketching,
                      accessibilityID: "ConstraintsMenu", menu: .constrain),
-            ToolItem(id: "Dimension", label: "Dimension", icon: "ruler",
+            ToolItem(id: "Dimension", label: L("Dimension"), icon: "ruler",
                      enabled: viewModel.canDimensionSelection,
                      accessibilityID: "DimensionButton",
                      run: { viewModel.beginDimensionForSelection() },
@@ -228,11 +228,11 @@ struct ToolPaletteView: View {
     }
 
     private var symbolGroup: ToolGroup {
-        ToolGroup(id: "Symbol", label: "Symbol", icon: "rectangle.stack", items: [
-            ToolItem(id: "Symbol", label: "Symbol", icon: "rectangle.stack.badge.plus",
+        ToolGroup(id: "Symbol", label: L("Symbol"), icon: "rectangle.stack", items: [
+            ToolItem(id: "Symbol", label: L("Symbol"), icon: "rectangle.stack.badge.plus",
                      enabled: viewModel.canMakeSymbol, accessibilityID: "MakeSymbolButton",
                      run: { viewModel.showMakeSymbolPrompt = true }),
-            ToolItem(id: "Insert", label: "Insert", icon: "rectangle.stack",
+            ToolItem(id: "Insert", label: L("Insert"), icon: "rectangle.stack",
                      enabled: viewModel.mode.isSketching && !viewModel.session.document.symbols.isEmpty,
                      active: viewModel.pendingSymbolID != nil,
                      accessibilityID: "InsertSymbolMenu", menu: .insert),
@@ -242,57 +242,57 @@ struct ToolPaletteView: View {
     // MARK: - Standalone items
 
     private var drawItems: [ToolItem] {
-        [sketchTool("Line", "line.diagonal", .line),
-         sketchTool("Spline", "point.bottomleft.forward.to.point.topright.scurvepath", .spline),
-         sketchTool("Rectangle", "rectangle", .rect),
-         sketchTool("Circle", "circle", .circle),
-         sketchTool("Arc", "point.topleft.down.to.point.bottomright.curvepath", .arc),
-         sketchTool("Ellipse", "oval", .ellipse),
-         sketchTool("Polygon", "hexagon", .polygon),
-         sketchTool("Text", "textformat", .text)]
+        [sketchTool(L("Line"), "line.diagonal", .line),
+         sketchTool(L("Spline"), "point.bottomleft.forward.to.point.topright.scurvepath", .spline),
+         sketchTool(L("Rectangle"), "rectangle", .rect),
+         sketchTool(L("Circle"), "circle", .circle),
+         sketchTool(L("Arc"), "point.topleft.down.to.point.bottomright.curvepath", .arc),
+         sketchTool(L("Ellipse"), "oval", .ellipse),
+         sketchTool(L("Polygon"), "hexagon", .polygon),
+         sketchTool(L("Text"), "textformat", .text)]
     }
 
     /// Construct (spec §6.1–6.2): Plane and Axis, each a menu of the
     /// constructions it offers. Construction geometry, so it sits with the
     /// reference tools rather than inside Modify — nothing it makes is a body.
     private var constructGroup: ToolGroup {
-        ToolGroup(id: "Construct", label: "Construct", icon: "square.3.layers.3d", items: [
-            ToolItem(id: "Plane", label: "Plane", icon: "square.3.layers.3d.top.filled",
+        ToolGroup(id: "Construct", label: L("Construct"), icon: "square.3.layers.3d", items: [
+            ToolItem(id: "Plane", label: L("Plane"), icon: "square.3.layers.3d.top.filled",
                      active: isMode { if case .pickingPlaneReferences = $0 { return true }; return false },
                      accessibilityID: "PlaneButton", menu: .plane),
-            ToolItem(id: "Axis", label: "Axis", icon: "line.diagonal.arrow",
+            ToolItem(id: "Axis", label: L("Axis"), icon: "line.diagonal.arrow",
                      active: isMode { if case .pickingAxisReferences = $0 { return true }; return false },
                      accessibilityID: "AxisButton", menu: .axis),
         ])
     }
 
     private var measureItem: ToolItem {
-        ToolItem(id: "Measure", label: "Measure", icon: "ruler",
+        ToolItem(id: "Measure", label: L("Measure"), icon: "ruler",
                  active: isMode { if case .measuring = $0 { return true }; return false },
                  accessibilityID: "MeasureButton", run: { viewModel.toggleMeasure() })
     }
 
     private var materialItem: ToolItem {
-        ToolItem(id: "Material", label: "Material", icon: "paintpalette",
+        ToolItem(id: "Material", label: L("Material"), icon: "paintpalette",
                  enabled: !viewModel.selection.isEmpty, accessibilityID: "MaterialButton",
                  run: { viewModel.showMaterialSheet = true })
     }
 
     private var selectItem: ToolItem {
-        ToolItem(id: "Select", label: "Select", icon: "cursorarrow.and.square.on.square.dashed",
+        ToolItem(id: "Select", label: L("Select"), icon: "cursorarrow.and.square.on.square.dashed",
                  active: viewModel.selectModeActive, accessibilityID: "SelectModeButton",
                  run: { viewModel.toggleSelectMode() })
     }
 
     private var constructItem: ToolItem {
-        ToolItem(id: "Construct", label: "Construct", icon: "square.dashed",
+        ToolItem(id: "Construct", label: L("Construct"), icon: "square.dashed",
                  enabled: viewModel.mode.isSketching && !viewModel.selectedSketchEntityIDs.isEmpty,
                  active: viewModel.selectionIsConstruction, accessibilityID: "ConstructionButton",
                  run: { viewModel.toggleConstructionOnSelection() })
     }
 
     private var deleteItem: ToolItem {
-        ToolItem(id: "Delete", label: "Delete", icon: "trash",
+        ToolItem(id: "Delete", label: L("Delete"), icon: "trash",
                  enabled: viewModel.mode.isSketching
                     ? (!viewModel.selectedSketchEntityIDs.isEmpty || viewModel.hasSketchGlyphSelection)
                     : (!viewModel.selection.isEmpty || viewModel.selectedImage != nil
@@ -310,7 +310,7 @@ struct ToolPaletteView: View {
         // Tapping the active tool deselects it (same toggle as CreateTool):
         // with no tool armed, empty-space drags orbit the sketch view.
         return ToolItem(id: label, label: label, icon: icon, active: active,
-                        accessibilityID: tool == .rect ? "Rect" : nil,
+                        accessibilityID: tool == .rect ? L("Rect") : nil,
                         run: {
                             if active {
                                 viewModel.deselectSketchTool()
@@ -445,7 +445,7 @@ struct ToolPaletteView: View {
                 .accessibilityIdentifier("DimensionKind-" + kind.rawValue)
             }
         } label: {
-            paletteIcon("ruler", label: "Dimension")
+            paletteIcon("ruler", label: L("Dimension"))
                 .foregroundStyle(Color.primary)
         }
         .disabled(!viewModel.canDimensionSelection)
@@ -454,9 +454,9 @@ struct ToolPaletteView: View {
 
     private func dimensionKindTitle(_ kind: DimensionKind) -> String {
         switch kind {
-        case .distance: "Absolute"
-        case .horizontal: "Horizontal"
-        case .vertical: "Vertical"
+        case .distance: L("Absolute")
+        case .horizontal: L("Horizontal")
+        case .vertical: L("Vertical")
         default: EditorViewModel.dimensionTitle(.init(kind: kind, refs: [], value: 0))
         }
     }
@@ -508,7 +508,7 @@ struct ToolPaletteView: View {
                 }
             }
         } label: {
-            paletteIcon("rectangle.on.rectangle", label: "Mirror")
+            paletteIcon("rectangle.on.rectangle", label: L("Mirror"))
                 .foregroundStyle(Color.primary)
         }
         .disabled(viewModel.selection.count != 1)
@@ -524,7 +524,7 @@ struct ToolPaletteView: View {
                 }
             }
         } label: {
-            paletteIcon("rectangle.stack", label: "Insert")
+            paletteIcon("rectangle.stack", label: L("Insert"))
                 .foregroundStyle(armed ? Color.blue : Color.primary)
         }
         .disabled(!viewModel.mode.isSketching || viewModel.session.document.symbols.isEmpty)
@@ -537,19 +537,19 @@ struct ToolPaletteView: View {
 
     private var constraintsMenu: some View {
         Menu {
-            constraintItem("Coincident", .coincident, key: "c")
-            constraintItem("Horizontal", .horizontal, key: "h")
-            constraintItem("Vertical", .vertical, key: "v")
-            constraintItem("Parallel", .parallel, key: "p")
-            constraintItem("Perpendicular", .perpendicular, key: "e")
-            constraintItem("Equal Length", .equalLength, key: "q")
-            constraintItem("Equal Radius", .equalRadius, key: "r")
-            constraintItem("Concentric", .concentric, key: "o")
-            constraintItem("Midpoint", .midpoint, key: "m")
-            constraintItem("Symmetric", .symmetric, key: "y")
-            constraintItem("Tangent", .tangent, key: "t")
-            constraintItem("Colinear", .colinear, key: "l")
-            constraintItem("Lock", .fixed, key: "k")
+            constraintItem(L("Coincident"), .coincident, key: "c")
+            constraintItem(L("Horizontal"), .horizontal, key: "h")
+            constraintItem(L("Vertical"), .vertical, key: "v")
+            constraintItem(L("Parallel"), .parallel, key: "p")
+            constraintItem(L("Perpendicular"), .perpendicular, key: "e")
+            constraintItem(L("Equal Length"), .equalLength, key: "q")
+            constraintItem(L("Equal Radius"), .equalRadius, key: "r")
+            constraintItem(L("Concentric"), .concentric, key: "o")
+            constraintItem(L("Midpoint"), .midpoint, key: "m")
+            constraintItem(L("Symmetric"), .symmetric, key: "y")
+            constraintItem(L("Tangent"), .tangent, key: "t")
+            constraintItem(L("Colinear"), .colinear, key: "l")
+            constraintItem(L("Lock"), .fixed, key: "k")
 
             Divider()
             Button("Delete Constraint") { viewModel.deleteSelectedConstraint() }
@@ -560,7 +560,7 @@ struct ToolPaletteView: View {
             Button("Auto-Constrain Settings…") { viewModel.showConstraintSettings = true }
                 .accessibilityIdentifier("ConstraintSettingsItem")
         } label: {
-            paletteIcon("link", label: "Constrain")
+            paletteIcon("link", label: L("Constrain"))
                 .foregroundStyle(Color.primary)
         }
         .disabled(!viewModel.mode.isSketching)

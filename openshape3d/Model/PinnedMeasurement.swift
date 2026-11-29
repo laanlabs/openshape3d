@@ -60,7 +60,7 @@ nonisolated struct PinnedMeasurement: Identifiable, Codable, Equatable, Sendable
 }
 
 struct PinMeasurementCommand: DocumentCommand {
-    let title = "Pin Measurement"
+    let title = L("Pin Measurement")
     let measurement: PinnedMeasurement
 
     func apply(to document: inout DesignDocument) {
@@ -73,7 +73,7 @@ struct PinMeasurementCommand: DocumentCommand {
 }
 
 struct UnpinMeasurementCommand: DocumentCommand {
-    let title = "Unpin Measurement"
+    let title = L("Unpin Measurement")
     let measurement: PinnedMeasurement
     let index: Int
 

@@ -20,7 +20,7 @@ nonisolated struct DrawingSectionView: Identifiable, Codable, Equatable, Sendabl
         /// The cutting line runs across the base view; the section looks from above.
         case horizontal
 
-        var title: String { self == .vertical ? "Vertical" : "Horizontal" }
+        var title: String { self == .vertical ? L("Vertical") : L("Horizontal") }
     }
 
     var id = UUID()

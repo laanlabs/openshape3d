@@ -143,7 +143,7 @@ struct CommandSearchView: View {
                 .font(.callout)
                 .foregroundStyle(Color.primary)
             Spacer(minLength: 8)
-            Text(command.category.rawValue.capitalized)
+            Text(LKey(command.category.rawValue.capitalized))
                 .font(.caption2)
                 .foregroundStyle(.barLabel)
             if let chord = command.chord {
@@ -176,7 +176,7 @@ struct CommandSearchView: View {
     private func run(_ command: AppCommand?) {
         guard let command else { return }
         if !viewModel.runCommandFromSearch(command.id) {
-            refusal = "“\(command.title)” isn't available right now."
+            refusal = L("“\(command.title)” isn't available right now.")
         }
     }
 }

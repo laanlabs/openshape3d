@@ -27,7 +27,7 @@ struct AIAssistantSettingsSection: View {
                             .font(.system(.footnote, design: .monospaced))
                             .textSelection(.enabled)
                             .accessibilityIdentifier("SettingsAIPairingCode")
-                        Button("Copy") { copy(control.pairingCode, saying: "Pairing code copied.") }
+                        Button("Copy") { copy(control.pairingCode, saying: L("Pairing code copied.")) }
                             .buttonStyle(.bordered).controlSize(.small)
                             .accessibilityIdentifier("SettingsAICopyCode")
                     }
@@ -35,23 +35,23 @@ struct AIAssistantSettingsSection: View {
                 Button("Add to Claude Desktop…") { addToClaude() }
                     .accessibilityIdentifier("SettingsAIAddToClaude")
                 Button("Copy Address for ChatGPT") {
-                    copy(control.address ?? "", saying: "Address copied. In ChatGPT (Codex), add it as an MCP server "
-                         + "and use the pairing code as the bearer token.")
+                    copy(control.address ?? "", saying: L("Address copied. In ChatGPT (Codex), add it as an MCP server "
+                         + "and use the pairing code as the bearer token."))
                 }
                 .disabled(control.address == nil)
                 .accessibilityIdentifier("SettingsAICopyAddress")
                 Button("New Pairing Code", role: .destructive) {
                     control.replacePairingCode()
-                    notice = "New code made. Assistants paired with the old one need the new code."
+                    notice = L("New code made. Assistants paired with the old one need the new code.")
                 }
                 .accessibilityIdentifier("SettingsAINewCode")
             }
         } header: {
             Text("AI Assistant")
         } footer: {
-            Text(notice ?? "Ask Claude or ChatGPT on this Mac for a part — “design a flowerpot I can 3D print” — and it "
+            Text(notice ?? L("Ask Claude or ChatGPT on this Mac for a part — “design a flowerpot I can 3D print” — and it "
                  + "models it here, then saves an STL to Downloads. Only apps on this Mac that have your pairing "
-                 + "code can connect, and only while this is on.")
+                 + "code can connect, and only while this is on."))
         }
     }
 
@@ -81,7 +81,7 @@ struct AIAssistantSettingsSection: View {
         guard let bundled = Bundle.main.url(forResource: "OpenShape3D", withExtension: "mcpb"),
               let data = try? Data(contentsOf: bundled),
               let folder = FileManager.default.urls(for: .downloadsDirectory, in: .userDomainMask).first else {
-            notice = "The Claude Desktop extension is missing from this build."
+            notice = L("The Claude Desktop extension is missing from this build.")
             return
         }
         let target = folder.appendingPathComponent("OpenShape 3D.mcpb")
@@ -89,16 +89,16 @@ struct AIAssistantSettingsSection: View {
             try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
             try data.write(to: target, options: .atomic)
         } catch {
-            notice = "Couldn't save the extension to Downloads: \(error.localizedDescription)"
+            notice = L("Couldn't save the extension to Downloads: \(error.localizedDescription)")
             return
         }
         UIPasteboard.general.string = control.pairingCode
         UIApplication.shared.open(target) { opened in
             notice = opened
-                ? "In Claude: click Install, paste the pairing code (already copied), Save, then switch the "
-                  + "extension to Enabled."
-                : "Saved “OpenShape 3D.mcpb” to Downloads. Double-click it, click Install, paste the pairing "
-                  + "code (already copied), Save, then switch the extension to Enabled."
+                ? L("In Claude: click Install, paste the pairing code (already copied), Save, then switch the "
+                  + "extension to Enabled.")
+                : L("Saved “OpenShape 3D.mcpb” to Downloads. Double-click it, click Install, paste the pairing "
+                  + "code (already copied), Save, then switch the extension to Enabled.")
         }
     }
 }

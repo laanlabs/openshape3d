@@ -131,7 +131,7 @@ nonisolated extension OCCTKernel {
         _ handle: BRepHandle, edgeIndices: [Int], radius: Double
     ) -> Result<(handle: BRepHandle, ancestry: ShapeAncestry), OCCTOpError> {
         guard !edgeIndices.isEmpty, radius > 0 else {
-            return .failure(.kernelRefused("nothing to fillet"))
+            return .failure(.kernelRefused(L("nothing to fillet")))
         }
         let status = OCCTOpStatus()
         let history = OCCTShapeHistory()
@@ -152,7 +152,7 @@ nonisolated extension OCCTKernel {
         _ handle: BRepHandle, edgeIndices: [Int], distance: Double
     ) -> Result<(handle: BRepHandle, ancestry: ShapeAncestry), OCCTOpError> {
         guard !edgeIndices.isEmpty, distance > 0 else {
-            return .failure(.kernelRefused("nothing to chamfer"))
+            return .failure(.kernelRefused(L("nothing to chamfer")))
         }
         let status = OCCTOpStatus()
         let history = OCCTShapeHistory()
@@ -174,7 +174,7 @@ nonisolated extension OCCTKernel {
         thickness: Double, tolerance: Double
     ) -> Result<(handle: BRepHandle, ancestry: ShapeAncestry), OCCTOpError> {
         guard abs(thickness) > 0 else {  // signed: negative grows outward
-            return .failure(.kernelRefused("thickness must be non-zero"))
+            return .failure(.kernelRefused(L("thickness must be non-zero")))
         }
         let status = OCCTOpStatus()
         let history = OCCTShapeHistory()
@@ -197,7 +197,7 @@ nonisolated extension OCCTKernel {
         _ handle: BRepHandle, at points: [SIMD3<Double>], tolerance: Double
     ) -> Result<(handle: BRepHandle, ancestry: ShapeAncestry), OCCTOpError> {
         guard !points.isEmpty else {
-            return .failure(.noTargetMatched("no face was picked"))
+            return .failure(.noTargetMatched(L("no face was picked")))
         }
         let status = OCCTOpStatus()
         let history = OCCTShapeHistory()
