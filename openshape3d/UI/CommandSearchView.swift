@@ -143,7 +143,7 @@ struct CommandSearchView: View {
                 .font(.callout)
                 .foregroundStyle(Color.primary)
             Spacer(minLength: 8)
-            Text(LKey(command.category.rawValue.capitalized))
+            Text(LKey(command.category.rawValue.capitalized, context: "category"))
                 .font(.caption2)
                 .foregroundStyle(.barLabel)
             if let chord = command.chord {

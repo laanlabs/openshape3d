@@ -50,9 +50,14 @@ class Literal:
         An LFormat literal is a printf format already and is its own key."""
         if self.callee == "LFormat":
             return unescape(self.static_text, self.multiline)
+        if self.multiline:
+            # Indentation is stripped from the literal as a whole, not piece by piece.
+            mark = "\x00"
+            whole = strip_multiline_indent("".join(raw if kind == "text" else mark for kind, raw in self.parts))
+            return "%@".join(unescape(piece).replace("%", "%%") for piece in whole.split(mark))
         out = []
         for kind, raw in self.parts:
-            out.append(unescape(raw, self.multiline).replace("%", "%%") if kind == "text" else "%@")
+            out.append(unescape(raw).replace("%", "%%") if kind == "text" else "%@")
         return "".join(out)
 
 

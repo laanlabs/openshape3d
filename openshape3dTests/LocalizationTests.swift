@@ -116,11 +116,43 @@ final class LocalizationTests: XCTestCase {
         names += MaterialPreset.Category.allCases.map(\.rawValue)
         names += MaterialPreset.library.map(\.name)
         names += EnvironmentPreset.library.map(\.name)
-        names += AppCommand.Category.allCases.map(\.rawValue.capitalized)
         names += CreateTool.allCases.map(\.rawValue.capitalized)
-        for name in Set(names).sorted() {
+        // A command category is its own meaning of the word ("Project", "Edit").
+        let categories = Set(AppCommand.Category.allCases.map(\.rawValue.capitalized))
+        for name in Set(names).subtracting(categories).sorted() {
             XCTAssertTrue(Localization.isKnown(name), "“\(name)” is shown through LKey but is not in Localizable.xcstrings")
         }
+        for name in categories.sorted() {
+            XCTAssertTrue(Localization.isKnown(name + " [category]"), "the category “\(name)” is not in Localizable.xcstrings")
+        }
+    }
+
+    /// The catalog's keys are read from the source by a script; these are the
+    /// shapes it could get wrong (a multi-line literal, a second meaning, a
+    /// sentence joined with +, a printf format).
+    func testKeysTheScriptCouldMisreadAreInTheCatalog() {
+        for key in [
+            "This project was saved by a newer version of the app. It opens read-only here — changes will not be saved. Update the app to edit it.",
+            "%@ item(s) in this project couldn't be read by this version of the app. They stay safely stored and are hidden from the editor; nothing has been deleted.",
+            "Back [navigation]",
+            "Project [category]",
+            "Within %.2f mm",
+            "%@ faces selected",
+        ] {
+            XCTAssertTrue(Localization.isKnown(key), "not in the catalog: \(key)")
+        }
+    }
+
+    func testASecondMeaningFallsBackToThePlainEnglish() {
+        XCTAssertEqual(L("Back", context: "navigation"), "Back")
+        XCTAssertEqual(L("No such sentence anywhere", context: "nowhere"), "No such sentence anywhere")
+        XCTAssertEqual(LKey("Project", context: "category"), "Project")
+    }
+
+    func testDrawingTextStaysEnglishAndNamesKeepTheirCase() {
+        XCTAssertEqual(Localization.inEnglish { L("Front") }, "Front")
+        XCTAssertFalse(Localization.writingEnglish)
+        XCTAssertEqual(Localization.midSentence("Fillet"), "fillet")
     }
 
     /// Every language's table answers for a command title, a sentence with a

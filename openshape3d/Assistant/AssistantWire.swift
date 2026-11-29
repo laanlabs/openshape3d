@@ -39,13 +39,13 @@ nonisolated enum AnthropicWire {
 
     static let models: [AssistantModel] = [
         AssistantModel(id: "claude-opus-5-5", name: "Claude Opus 5.5",
-                       note: "Recommended", retriesDeclines: true),
+                       note: L("Recommended"), retriesDeclines: true),
         AssistantModel(id: "claude-sonnet-5-5", name: "Claude Sonnet 5.5",
-                       note: "Faster, lower cost", retriesDeclines: true),
+                       note: L("Faster, lower cost"), retriesDeclines: true),
         AssistantModel(id: "claude-haiku-5-5", name: "Claude Haiku 5.5",
-                       note: "Fastest, lowest cost", retriesDeclines: false),
+                       note: L("Fastest, lowest cost"), retriesDeclines: false),
         AssistantModel(id: "claude-fable-5-2", name: "Claude Fable 5.2",
-                       note: "Most capable, highest cost", retriesDeclines: true),
+                       note: L("Most capable, highest cost"), retriesDeclines: true),
     ]
     static let defaultModelID = "claude-opus-5-5"
 
@@ -277,21 +277,21 @@ nonisolated enum AnthropicWire {
         func with(_ lead: String) -> String { detail.isEmpty ? lead : lead + " (" + detail + ")" }
         switch status {
         case 401:
-            return "Anthropic did not accept this API key. Check the key in the assistant's settings."
+            return L("Anthropic did not accept this API key. Check the key in the assistant's settings.")
         case 402:
-            return with("Anthropic reports a billing problem on this key's account.")
+            return with(L("Anthropic reports a billing problem on this key's account."))
         case 403:
-            return with("This key is not allowed to do that.")
+            return with(L("This key is not allowed to do that."))
         case 404:
-            return with("This model is not available to this key. Pick another model in the assistant's settings.")
+            return with(L("This model is not available to this key. Pick another model in the assistant's settings."))
         case 413:
-            return "The conversation has grown too large to send. Start a new chat."
+            return L("The conversation has grown too large to send. Start a new chat.")
         case 429:
-            return with("The key's rate or spending limit was reached. Wait a moment and send again.")
+            return with(L("The key's rate or spending limit was reached. Wait a moment and send again."))
         case 500...599:
-            return with("Anthropic's service is busy or had a problem. Try again in a moment.")
+            return with(L("Anthropic's service is busy or had a problem. Try again in a moment."))
         default:
-            return detail.isEmpty ? "The request failed (HTTP \(status))." : detail
+            return detail.isEmpty ? L("The request failed (HTTP \(status)).") : detail
         }
     }
 
@@ -435,7 +435,7 @@ nonisolated struct AnthropicStream {
 
         case "error":
             let error = event["error"] as? [String: Any] ?? [:]
-            let message = error["message"] as? String ?? "The reply was interrupted."
+            let message = error["message"] as? String ?? L("The reply was interrupted.")
             failure = message
             return .failed(message)
 

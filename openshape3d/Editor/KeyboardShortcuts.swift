@@ -133,13 +133,13 @@ extension CommandRegistry {
 extension AppCommand.Category {
     var title: String {
         switch self {
-        case .sketch: L("Sketch")
-        case .modeling: L("Modeling")
-        case .boolean: L("Combine")
-        case .transform: L("Transform")
-        case .view: L("View")
-        case .edit: L("Edit")
-        case .project: L("Project")
+        case .sketch: L("Sketch", context: "category")
+        case .modeling: L("Modeling", context: "category")
+        case .boolean: L("Combine", context: "category")
+        case .transform: L("Transform", context: "category")
+        case .view: L("View", context: "category")
+        case .edit: L("Edit", context: "category")
+        case .project: L("Project", context: "category")
         }
     }
 }

@@ -1203,8 +1203,10 @@ final class EditorViewModel {
         }
         var notice = ""
         if bodies.count > 1 || textured > 0 {
-            notice = LCount(bodies.count, one: "Imported \(bodies.count) part", other: "Imported \(bodies.count) parts")
-                     + (textured > 0 ? L(", \(textured) textured") : "") + "."
+            notice = textured > 0
+                ? LCount(bodies.count, one: "Imported \(bodies.count) part, \(textured) textured.",
+                         other: "Imported \(bodies.count) parts, \(textured) textured.")
+                : LCount(bodies.count, one: "Imported \(bodies.count) part.", other: "Imported \(bodies.count) parts.")
         }
         if !open.isEmpty {
             notice += (notice.isEmpty ? "" : " ")
@@ -4727,7 +4729,7 @@ final class EditorViewModel {
         guard !mesh.polygons.isEmpty else {
             // The mesh blend refuses (empty) rather than ship a broken solid:
             // a size past the rim's curvature, or a result with holes in it.
-            blendPreviewFailure = L("This \(kind.title.lowercased()) can't be built on "
+            blendPreviewFailure = L("This \(Localization.midSentence(kind.title)) can't be built on "
                 + "these edges at this size — try a smaller value.")
             return nil
         }
@@ -5062,7 +5064,7 @@ final class EditorViewModel {
         } else if let computed = blendedBody(kind, source: source, revision: 0) {
             after = computed
         } else {
-            reportFailure(L("The \(kind.title.lowercased()) produced no geometry."))
+            reportFailure(L("The \(Localization.midSentence(kind.title)) produced no geometry."))
             cancelBlend()
             return
         }
@@ -5849,8 +5851,8 @@ final class EditorViewModel {
         } else {
             let outcome = replacedBody(source: source, revision: 0)
             guard let computed = outcome.body else {
-                reportFailure(L("Couldn't replace that face — ")
-                    + (outcome.refusal ?? L("the operation failed")) + ".")
+                let reason = outcome.refusal ?? L("the operation failed")
+                reportFailure(L("Couldn't replace that face — \(reason)."))
                 return
             }
             after = computed
@@ -8336,7 +8338,7 @@ final class EditorViewModel {
             return false
         }
         guard let source = session.inputBody(for: id, bodyID: face.body.bodyID) else {
-            reportFailure(L("Couldn't rebuild the shape this \(node.name.lowercased()) started from."))
+            reportFailure(L("Couldn't rebuild the shape this \(Localization.midSentence(node.name)) started from."))
             return false
         }
         cancelTransientPicks()
@@ -8515,7 +8517,7 @@ final class EditorViewModel {
         if let ownerIndex = session.document.features.index(of: owner.id),
            let selfIndex = session.document.features.index(of: featureID),
            ownerIndex >= selfIndex {
-            errorMessage = L("Pick a body created before this \(node.name.lowercased()) in the history.")
+            errorMessage = L("Pick a body created before this \(Localization.midSentence(node.name)) in the history.")
             return
         }
         let ref = BodyRef(producer: owner.id, bodyID: hit.bodyID)
@@ -9694,7 +9696,7 @@ final class EditorViewModel {
         case .subtract, .intersect:
             guard !touched.isEmpty else {
                 // Keep the tool active so the user can adjust and retry.
-                errorMessage = L("The \(LKey(context.booleanOverride.rawValue).lowercased()) result is empty — the tool doesn't touch any body.")
+                errorMessage = L("The \(Localization.midSentence(LKey(context.booleanOverride.rawValue))) result is empty — the tool doesn't touch any body.")
                 return
             }
             kind = context.booleanOverride == .subtract ? .subtract : .intersect
@@ -19055,7 +19057,7 @@ final class EditorViewModel {
         case let .extrude(_, _, distance, _, boolean, _):
             let verb: String
             switch boolean.op {
-            case .subtract: verb = L("Cut")
+            case .subtract: verb = L("Cut", context: "extrude that removes material")
             case .union: verb = L("Extrude +")
             case .intersect: verb = L("Extrude ∩")
             case .newBody: verb = L("Extrude")

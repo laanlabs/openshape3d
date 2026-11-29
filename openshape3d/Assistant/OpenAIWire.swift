@@ -23,10 +23,10 @@ nonisolated enum OpenAIWire {
     static let endpoint = URL(string: "https://api.openai.com/v1/responses")!
 
     static let models: [AssistantModel] = [
-        AssistantModel(id: "gpt-6.2-sol", name: "GPT-6.2 Sol", note: "Recommended", retriesDeclines: false),
-        AssistantModel(id: "gpt-6.2-astra", name: "GPT-6.2 Astra", note: "Most capable, highest cost", retriesDeclines: false),
-        AssistantModel(id: "gpt-6.1-terra", name: "GPT-6.1 Terra", note: "Faster, lower cost", retriesDeclines: false),
-        AssistantModel(id: "gpt-6-luna", name: "GPT-6 Luna", note: "Fastest, lowest cost", retriesDeclines: false),
+        AssistantModel(id: "gpt-6.2-sol", name: "GPT-6.2 Sol", note: L("Recommended"), retriesDeclines: false),
+        AssistantModel(id: "gpt-6.2-astra", name: "GPT-6.2 Astra", note: L("Most capable, highest cost"), retriesDeclines: false),
+        AssistantModel(id: "gpt-6.1-terra", name: "GPT-6.1 Terra", note: L("Faster, lower cost"), retriesDeclines: false),
+        AssistantModel(id: "gpt-6-luna", name: "GPT-6 Luna", note: L("Fastest, lowest cost"), retriesDeclines: false),
     ]
     static let defaultModelID = "gpt-6.2-sol"
 
@@ -118,22 +118,22 @@ nonisolated enum OpenAIWire {
         func with(_ lead: String) -> String { detail.isEmpty ? lead : lead + " (" + detail + ")" }
         switch status {
         case 401:
-            return "OpenAI did not accept this API key. Check the key in the assistant's settings."
+            return L("OpenAI did not accept this API key. Check the key in the assistant's settings.")
         case 403:
-            return with("This key is not allowed to do that.")
+            return with(L("This key is not allowed to do that."))
         case 404:
-            return with("This model is not available to this key. Pick another model in the assistant's settings.")
+            return with(L("This model is not available to this key. Pick another model in the assistant's settings."))
         case 413:
-            return "The conversation has grown too large to send. Start a new chat."
+            return L("The conversation has grown too large to send. Start a new chat.")
         case 429:
             if kind.contains("insufficient_quota") || kind.contains("credit") || kind.contains("billing") {
-                return with("This key's OpenAI account is out of credit or over its spending limit.")
+                return with(L("This key's OpenAI account is out of credit or over its spending limit."))
             }
-            return with("The key's rate limit was reached. Wait a moment and send again.")
+            return with(L("The key's rate limit was reached. Wait a moment and send again."))
         case 500...599:
-            return with("OpenAI's service is busy or had a problem. Try again in a moment.")
+            return with(L("OpenAI's service is busy or had a problem. Try again in a moment."))
         default:
-            return detail.isEmpty ? "The request failed (HTTP \(status))." : detail
+            return detail.isEmpty ? L("The request failed (HTTP \(status)).") : detail
         }
     }
 
@@ -186,12 +186,12 @@ nonisolated struct OpenAIStream {
             let response = event["response"] as? [String: Any] ?? [:]
             finished = response
             let message = (response["error"] as? [String: Any])?["message"] as? String
-            failure = message ?? "The reply failed."
+            failure = message ?? L("The reply failed.")
             return .failed(failure ?? "")
 
         case "error":
             let nested = event["error"] as? [String: Any]
-            let message = event["message"] as? String ?? nested?["message"] as? String ?? "The reply was interrupted."
+            let message = event["message"] as? String ?? nested?["message"] as? String ?? L("The reply was interrupted.")
             failure = message
             return .failed(message)
 

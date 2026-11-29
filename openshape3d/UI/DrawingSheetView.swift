@@ -350,7 +350,7 @@ struct DrawingSheetView: View {
                     ForEach(DrawingStandard.allCases, id: \.self) { Text($0.title).tag($0) }
                 }
                 .accessibilityIdentifier("DrawingStandardPicker")
-                Picker("Scale", selection: $viewModel.drawingOptions.scale) {
+                Picker(L("Scale", context: "drawing scale"), selection: $viewModel.drawingOptions.scale) {
                     Text("Automatic").tag(Double?.none)
                     ForEach(DrawingSheet.standardScales, id: \.self) { scale in
                         Text(DrawingSheet.scaleLabel(scale)).tag(Double?.some(scale))

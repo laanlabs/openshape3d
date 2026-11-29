@@ -43,32 +43,32 @@ enum AssistantTools {
     /// app's own vocabulary rather than the operation's name.
     nonisolated static func label(op: String, args: [String: Any]) -> String {
         switch op {
-        case "health", "commands": return "Checking the app"
-        case "guide": return "Reading the modelling guide"
-        case "state": return "Reading the design"
-        case "faces": return "Listing faces"
-        case "edges": return "Listing edges"
-        case "sketches": return "Reading the sketches"
-        case "check": return "Checking the solid"
-        case "screenshot": return "Looking at the viewport"
-        case "accuracy", "accuracy.image": return "Comparing with the reference"
-        case "view.deviationPreview": return "Deviation preview"
-        case "sketch.create": return "New sketch"
-        case "sketch.addEntities": return "Drawing in the sketch"
-        case "body.setMaterial": return "Material"
-        case "item.setHidden": return "Show or hide"
-        case "item.select": return "Selection"
-        case "item.rename": return "Rename"
+        case "health", "commands": return L("Checking the app")
+        case "guide": return L("Reading the modelling guide")
+        case "state": return L("Reading the design")
+        case "faces": return L("Listing faces")
+        case "edges": return L("Listing edges")
+        case "sketches": return L("Reading the sketches")
+        case "check": return L("Checking the solid")
+        case "screenshot": return L("Looking at the viewport")
+        case "accuracy", "accuracy.image": return L("Comparing with the reference")
+        case "view.deviationPreview": return L("Deviation preview")
+        case "sketch.create": return L("New sketch")
+        case "sketch.addEntities": return L("Drawing in the sketch")
+        case "body.setMaterial": return L("Material")
+        case "item.setHidden": return L("Show or hide")
+        case "item.select": return L("Selection")
+        case "item.rename": return L("Rename")
         case "document.export":
             let format = (args["format"] as? String ?? "stl").uppercased()
-            return "Export \(format)"
+            return L("Export \(format)")
         case "command.run":
             switch args["id"] as? String ?? "" {
-            case "edit.undo": return "Undo"
-            case "edit.redo": return "Redo"
-            case "view.fit": return "Fit the view"
-            case let id where id.hasPrefix("view."): return "Change the view"
-            case let id: return id.isEmpty ? "Command" : "Command \(id)"
+            case "edit.undo": return L("Undo")
+            case "edit.redo": return L("Redo")
+            case "view.fit": return L("Fit the view")
+            case let id where id.hasPrefix("view."): return L("Change the view")
+            case let id: return id.isEmpty ? L("Command") : L("Command \(id)")
             }
         default:
             // feature.pushPull → "Push pull", feature.extrude → "Extrude"
@@ -78,7 +78,7 @@ enum AssistantTools {
                 if character.isUppercase, !words.isEmpty { words.append(" ") }
                 words.append(contentsOf: words.isEmpty ? character.uppercased() : character.lowercased())
             }
-            return words.isEmpty ? "Working" : words
+            return words.isEmpty ? L("Working") : words
         }
     }
 }

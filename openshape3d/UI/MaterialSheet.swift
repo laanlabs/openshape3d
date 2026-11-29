@@ -90,7 +90,7 @@ struct MaterialSheet: View {
                     )
                 }
                 Section("Texture Mapping") {
-                    Picker("Pattern", selection: Binding(get: { pattern }, set: { next in
+                    Picker(L("Pattern", context: "texture"), selection: Binding(get: { pattern }, set: { next in
                         // A new pattern starts at its own size.
                         if next != pattern { patternSize = next.defaultSize }
                         pattern = next

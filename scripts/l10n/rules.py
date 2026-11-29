@@ -26,7 +26,7 @@ SKIP_LABELS = {
     "accessibilityIdentifier", "sliderID", "valueID", "format", "forResource", "withExtension", "ofType",
     "forHTTPHeaderField", "icon", "symbol", "image", "imageName", "category", "subsystem", "table",
     "rawValue", "tag", "op", "kind", "type", "path", "pathExtension", "fileExtension", "ext",
-    "dateFormat", "separator", "terminator", "of", "with", "by", "prefix", "suffix", "verbatim",
+    "dateFormat", "separator", "terminator", "of", "with", "by", "prefix", "suffix", "verbatim", "context",
 }
 
 

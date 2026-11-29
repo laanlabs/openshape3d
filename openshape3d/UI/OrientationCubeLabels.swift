@@ -21,7 +21,7 @@ struct OrientationCubeLabels: View {
         let _ = viewModel.cameraEpoch
         ZStack(alignment: .topLeading) {
             ForEach(viewModel.cameraControl?.orientationCubeLabels() ?? []) { label in
-                Text(label.name)
+                Text(label.title)
                     .font(.system(size: 10, weight: .semibold))
                     .foregroundStyle(.black.opacity(0.75))
                     .shadow(color: .white.opacity(0.6), radius: 0.5)

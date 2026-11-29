@@ -73,6 +73,15 @@ nonisolated func L(_ text: LocalizedText) -> String {
     Localization.fill(Localization.translation(for: text.key), text.arguments)
 }
 
+/// The same English with a second meaning: `L("Back", context: "navigation")`
+/// is looked up as "Back [navigation]", so it can be translated apart from
+/// the "Back" view. Without a translation it reads as the plain English.
+nonisolated func L(_ text: LocalizedText, context: String) -> String {
+    let key = text.key + " [" + context + "]"
+    let found = Localization.translation(for: key)
+    return Localization.fill(found == key ? Localization.translation(for: text.key) : found, text.arguments)
+}
+
 /// A sentence that reads differently for one thing and for several.
 nonisolated func LCount(_ count: Int, one: LocalizedText, other: LocalizedText) -> String {
     L(count == 1 ? one : other)
@@ -88,14 +97,19 @@ nonisolated func LFormat(_ format: String) -> String {
 /// Marks a name that is stored or compared in English (a material preset, an
 /// environment) so it is collected for translation; returns it unchanged.
 /// Show it with `LKey`.
-nonisolated func LMark(_ text: LocalizedText) -> String {
+nonisolated func LMark(_ text: LocalizedText, context: String? = nil) -> String {
     Localization.fill(text.key, text.arguments)
 }
 
 /// Translates a name that was marked with `LMark`, or a `title` that is an
 /// enum's raw value. Anything unknown comes back as it went in.
-nonisolated func LKey(_ english: String) -> String {
+nonisolated func LKey(_ english: String, context: String? = nil) -> String {
     let key = english.contains("%") ? english.replacingOccurrences(of: "%", with: "%%") : english
+    if let context {
+        let specific = key + " [" + context + "]"
+        let found = Localization.translation(for: specific)
+        if found != specific { return Localization.fill(found, []) }
+    }
     return Localization.fill(Localization.translation(for: key), [])
 }
 
@@ -108,7 +122,33 @@ nonisolated enum Localization {
     /// The languages the app is translated into, as BCP 47 tags.
     static let languages = ["en", "de", "es", "fr", "ja", "ko", "zh-Hans"]
 
+    /// The language in use, as one of `languages`.
+    nonisolated(unsafe) static var language: String = {
+        #if canImport(Darwin)
+        Bundle.main.preferredLocalizations.first ?? "en"
+        #else
+        "en"
+        #endif
+    }()
+
+    /// A name put in the middle of a sentence: lower case, except where the
+    /// language writes its nouns with a capital (German).
+    static func midSentence(_ name: String) -> String {
+        language.hasPrefix("de") ? name : name.lowercased()
+    }
+
+    /// True while text is produced for a drawing. A drawing's PDF is written
+    /// with a Latin-only font, so what is drawn on the sheet (view captions,
+    /// the sheet size's name) stays English whatever the language.
+    @TaskLocal static var writingEnglish = false
+
+    /// Runs `body` with every `L()` giving the English as written.
+    static func inEnglish<T>(_ body: () throws -> T) rethrows -> T {
+        try $writingEnglish.withValue(true, operation: body)
+    }
+
     static func translation(for key: String) -> String {
+        if writingEnglish { return key }
         #if canImport(Darwin)
         if table.isEmpty {
             return Bundle.main.localizedString(forKey: key, value: nil, table: nil)
@@ -142,8 +182,10 @@ nonisolated enum Localization {
         LMark("Metal"), LMark("Plastic"), LMark("Rubber"), LMark("Wood"), LMark("Glass"),
         LMark("Stone"), LMark("Ceramic"), LMark("Fabric"), LMark("Paint"), LMark("Emissive"),
         // AppCommand.Category
-        LMark("Sketch"), LMark("Modeling"), LMark("Boolean"), LMark("Transform"), LMark("View"),
-        LMark("Edit"), LMark("Project"),
+        LMark("Sketch", context: "category"), LMark("Modeling", context: "category"),
+        LMark("Boolean", context: "category"), LMark("Transform", context: "category"),
+        LMark("View", context: "category"), LMark("Edit", context: "category"),
+        LMark("Project", context: "category"),
         // CreateTool
         LMark("Extrude"), LMark("Revolve"), LMark("Sweep"), LMark("Loft"), LMark("Helix"),
     ]

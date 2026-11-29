@@ -559,7 +559,7 @@ struct EditorView: View {
                     .accessibilityIdentifier("BlendFailureHint")
             } else {
                 Text(viewModel.blendSelectedEdges.isEmpty
-                     ? L("Tap edges to \(kind.title.lowercased())")
+                     ? L("Tap edges to \(Localization.midSentence(kind.title))")
                      : LCount(viewModel.blendSelectedEdges.count,
                               one: "\(viewModel.blendSelectedEdges.count) edge selected",
                               other: "\(viewModel.blendSelectedEdges.count) edges selected"))
@@ -1737,11 +1737,11 @@ struct EditorView: View {
                             HStack(spacing: 12) {
                                 Menu {
                                     ForEach(RectangleType.allCases, id: \.self) { type in
-                                        Button(type.title + L(" Rectangle")) { viewModel.setRectangleType(type) }
+                                        Button(L("\(type.title) Rectangle")) { viewModel.setRectangleType(type) }
                                             .accessibilityIdentifier("RectangleType-" + type.rawValue)
                                     }
                                 } label: {
-                                    Label(viewModel.rectangleType.title + L(" Rectangle"), systemImage: "chevron.down")
+                                    Label(L("\(viewModel.rectangleType.title) Rectangle"), systemImage: "chevron.down")
                                 }
                                 .accessibilityIdentifier("RectangleTypeMenu")
                                 Text(viewModel.rectangleInstruction).font(.caption)

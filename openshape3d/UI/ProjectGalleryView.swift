@@ -470,7 +470,7 @@ struct ProjectGalleryView: View {
                 Button {
                     history.goBack()
                 } label: {
-                    Label("Back", systemImage: "chevron.left")
+                    Label(L("Back", context: "navigation"), systemImage: "chevron.left")
                 }
                 .disabled(!history.canGoBack)
                 .keyboardShortcut("[", modifiers: .command)
@@ -594,12 +594,15 @@ struct ProjectGalleryView: View {
         let doomed = Set([folder.folderID] + tree.descendants(of: folder.folderID).map(\.id))
         let designs = projects.filter { listedFolderID(of: $0).map(doomed.contains) ?? false }.count
         let subfolders = doomed.count - 1
-        var parts: [String] = []
-        if designs > 0 { parts.append(LCount(designs, one: "\(designs) design", other: "\(designs) designs")) }
-        if subfolders > 0 { parts.append(LCount(subfolders, one: "\(subfolders) subfolder", other: "\(subfolders) subfolders")) }
-        if parts.isEmpty { return L("The folder is empty.") }
-        return L("This permanently deletes the folder and everything in it: ")
-            + parts.joined(separator: " and ") + "."
+        let designText = LCount(designs, one: "\(designs) design", other: "\(designs) designs")
+        let folderText = LCount(subfolders, one: "\(subfolders) subfolder", other: "\(subfolders) subfolders")
+        switch (designs > 0, subfolders > 0) {
+        case (false, false): return L("The folder is empty.")
+        case (true, false): return L("This permanently deletes the folder and everything in it: \(designText).")
+        case (false, true): return L("This permanently deletes the folder and everything in it: \(folderText).")
+        case (true, true):
+            return L("This permanently deletes the folder and everything in it: \(designText) and \(folderText).")
+        }
     }
 
     /// Deleting a folder deletes its whole subtree, designs included (the

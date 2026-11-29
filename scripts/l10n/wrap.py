@@ -11,6 +11,7 @@ import collections, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import swift_strings as ss
 import classify
+import rules
 
 SRC = classify.SRC
 
@@ -42,7 +43,9 @@ def main() -> None:
             decisions = {d for d, _ in chain}
             if "wrapped" in decisions or "auto" in decisions:
                 continue
-            wrap = "wrap" in decisions or any(lit.line in wanted for _, lit in chain)
+            wrap = "wrap" in decisions or any(
+                lit.line in wanted and rules.looks_like_text(lit) and lit.label not in ("name", "id")
+                for _, lit in chain)
             if not wrap:
                 continue
             edits.append((chain[0][1].start, chain[-1][1].end))

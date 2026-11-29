@@ -49,6 +49,11 @@ def source_keys(root: pathlib.Path = SRC) -> dict[str, str]:
 
         for lit in ss.scan(path, source):
             if not lit.wrapped:
+                # L("Back", context: "navigation") is the key "Back [navigation]".
+                if chain and lit.label == "context" and lit.callee in ("L", "LMark"):
+                    key = "".join(l.key() for l in chain) + f" [{lit.static_text}]"
+                    keys.setdefault(key, f"{path.relative_to(root)}:{chain[0].line}")
+                    chain.clear()
                 flush()
                 continue
             if chain and not re.fullmatch(r"\s*\+\s*", source[chain[-1].end:lit.start]):

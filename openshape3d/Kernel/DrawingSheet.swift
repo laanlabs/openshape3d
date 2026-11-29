@@ -82,7 +82,7 @@ nonisolated enum DrawingTitleBlock: String, CaseIterable, Codable, Sendable {
             case .company: L("Company")
             case .partNumber: L("Part Number")
             case .revision: L("Revision")
-            case .material: L("Material")
+            case .material: L("Material", context: "title block field")
             case .drawnBy: L("Drawn By")
             case .checkedBy: L("Checked By")
             }
@@ -452,10 +452,23 @@ nonisolated enum DrawingSheet {
         formatFixed: (Double, Int) -> String = DrawingAnnotationKit.fixedNumber,
         date: String = "", cache: DrawingViewCache = DrawingViewCache()
     ) -> DrawingLayout {
+        // What is drawn on the sheet is written in English: the PDF's font is
+        // Latin only, so a translated caption would come out as "?".
+        Localization.inEnglish {
+            layoutSheet(bodies: bodies, drawing: whole, sheet: sheetIndex, formatLength: formatLength,
+                        formatFixed: formatFixed, date: date, cache: cache)
+        }
+    }
+
+    private static func layoutSheet(
+        bodies: [DrawingBodyInput], drawing whole: SavedDrawing, sheet sheetIndex: Int,
+        formatLength: (Double) -> String, formatFixed: (Double, Int) -> String,
+        date: String, cache: DrawingViewCache
+    ) -> DrawingLayout {
         let drawing = whole.onSheet(sheetIndex)
         let options = drawing.options
         let sheetLabel = whole.sheetCount > 1
-            ? L("\(options.sheet.title), \(min(max(sheetIndex, 0), whole.sheetCount - 1) + 1) of \(whole.sheetCount)")
+            ? "\(options.sheet.title), \(min(max(sheetIndex, 0), whole.sheetCount - 1) + 1) of \(whole.sheetCount)"
             : options.sheet.title
         let paper = options.sheet.size
         var out = DrawingLayout(size: paper)
@@ -896,7 +909,7 @@ nonisolated enum DrawingSheet {
         let height = 3.5
         let tip = transform.sheet(note.b)
         let pointsLeft = note.leader && tip.x < at.x
-        let lines = note.text.isEmpty ? [L("Note")] : note.text.split(separator: L("\n"), omittingEmptySubsequences: false).map(String.init)
+        let lines = note.text.isEmpty ? ["Note"] : note.text.split(separator: "\n", omittingEmptySubsequences: false).map(String.init)
         for (i, line) in lines.enumerated() {
             out.texts.append(DrawingText(position: at - SIMD2(0, Double(i) * height * 1.4), height: height,
                                          string: line, anchor: pointsLeft || !note.leader ? .start : .end))
@@ -1071,7 +1084,7 @@ nonisolated enum DrawingSheet {
         let tbLo = SIMD2(hi.x - block.size.x, lo.y), tbHi = SIMD2(hi.x, lo.y + block.size.y)
         let top = lo.y + options.titleBlockSize.y
         rect(tbLo, SIMD2(tbHi.x, top), .border)
-        let projection = options.standard == .ansi ? L("Third angle") : L("First angle")
+        let projection = options.standard == .ansi ? "Third angle" : "First angle"
         func rule(_ a: SIMD2<Double>, _ b: SIMD2<Double>) { out.lines.append(DrawingLine(a: a, b: b, style: .thin)) }
         /// A row of cells from `y`, `height` tall: each a small label over its
         /// value (smaller in an 11 mm row, so the two keep apart).
@@ -1106,8 +1119,8 @@ nonisolated enum DrawingSheet {
             out.texts.append(fitted(options.title, at: SIMD2(tbLo.x + 3 + inset, split + 5), height: 5,
                                     width: block.size.x - 6 - inset))
             let w = block.size.x / 4
-            row(tbLo.y, height: 14, [(w, L("SCALE"), scale), (w, L("SHEET"), sheet),
-                                     (w, L("PROJECTION"), projection), (w, L("DATE"), date)])
+            row(tbLo.y, height: 14, [(w, "SCALE", scale), (w, "SHEET", sheet),
+                                     (w, "PROJECTION", projection), (w, "DATE", date)])
         case .detailed:
             // Company and title (14 mm) over who and what (11 mm) over the
             // sheet's own fields (11 mm).
@@ -1131,8 +1144,8 @@ nonisolated enum DrawingSheet {
                                   (40, DrawingTitleBlock.Field.checkedBy.label, options[.checkedBy]),
                                   (50, DrawingTitleBlock.Field.material.label, options[.material]),
                                   (50, DrawingTitleBlock.Field.partNumber.label, options[.partNumber])])
-            row(tbLo.y, height: 11, [(32, L("SCALE"), scale), (32, L("SHEET"), sheet),
-                                     (44, L("PROJECTION"), projection), (44, L("DATE"), date),
+            row(tbLo.y, height: 11, [(32, "SCALE", scale), (32, "SHEET", sheet),
+                                     (44, "PROJECTION", projection), (44, "DATE", date),
                                      (28, DrawingTitleBlock.Field.revision.label, options[.revision])])
         case .none:
             break
