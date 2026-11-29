@@ -101,7 +101,8 @@ nonisolated struct STEPPart: Sendable, Equatable {
     static let maximumFaces = 128
     var appearance: (body: SIMD4<Double>?, faces: [Face]) {
         func same(_ a: SIMD4<Double>, _ b: SIMD4<Double>) -> Bool {
-            simd_reduce_max(simd_abs(a - b)) < 1.0 / 512
+            let d = a - b
+            return max(abs(d.x), abs(d.y), abs(d.z), abs(d.w)) < 1.0 / 512
         }
         var body = color
         if body == nil, !faces.isEmpty {
