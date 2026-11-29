@@ -21,21 +21,24 @@ struct NumericInputBar: View {
     /// Extrude button applies whatever is typed before committing — a
     /// formatted field only flushed on Return, so a tap on Extrude used to
     /// commit the stale value silently (gotcha 37).
-    @State private var extrudeDistanceText: String = ""
-    @State private var extrudeDistancePadOpen = false
-    @State private var extrudeDistanceUsesKeyboard = AppSettings.prefersSystemKeyboard
-    @FocusState private var extrudeDistanceFocused: Bool
+    ///
+    /// The text lives in `extrudeEntry`, which the field (a view of its own,
+    /// `ExtrudeDistanceField`) shows and the bar's buttons read when tapped.
+    /// The bar itself never reads it while building its body: the text
+    /// changes on every step of an arrow drag, and only the field should be
+    /// evaluated again for that (#139).
+    @State private var extrudeEntry = ExtrudeDistanceEntry()
 
     private func submitExtrudeDistance() {
         if applyExtrudeDistanceText() {
             viewModel.commitTool()
         } else {
             viewModel.errorMessage =
-                "Couldn't read \"\(extrudeDistanceText)\" as a distance."
+                "Couldn't read \"\(extrudeEntry.text)\" as a distance."
         }
     }
 
-    private func extrudeDistanceDisplay(_ mm: Double?) -> String {
+    fileprivate static func extrudeDistanceDisplay(_ mm: Double?) -> String {
         let shown = AppSettings.shared.unit.display(fromMM: mm ?? 0)
         if abs(shown - shown.rounded()) < 1e-6 { return String(Int(shown.rounded())) }
         return String(format: "%g", (shown * 100).rounded() / 100)
@@ -45,7 +48,7 @@ struct NumericInputBar: View {
     /// Returns false when the text is not a number, leaving the tool alone.
     @discardableResult
     private func applyExtrudeDistanceText() -> Bool {
-        guard let typed = ExpressionEvaluator.evaluate(extrudeDistanceText) else { return false }
+        guard let typed = ExpressionEvaluator.evaluate(extrudeEntry.text) else { return false }
         viewModel.setExtrudeDistance(AppSettings.shared.unit.mm(fromDisplay: typed))
         return true
     }
@@ -69,28 +72,32 @@ struct NumericInputBar: View {
             patternBar(state)
         } else if let image = viewModel.selectedImage {
             imageBar(image)
-        } else if let context = viewModel.toolContext, viewModel.mode != .pickingRevolveAxis,
-                  !context.curvedRegion,
+        } else if let outline = viewModel.toolOutline, viewModel.mode != .pickingRevolveAxis,
+                  !outline.curvedRegion,
                   !viewModel.faceMoveActive, !viewModel.faceScaleActive, !viewModel.faceRotateActive {
+            // The tool in outline, not `toolContext`: that one changes on
+            // every step of an arrow drag, and reading it here rebuilt the
+            // whole bar each time (#139). The fields read their own numbers.
+            //
             // While a face Move/Scale/Rotate tool is armed, the extrude bar is
             // hidden — only that gizmo (which deforms the solid) is shown.
-            switch context.kind {
+            switch outline.kind {
             case .extrude:
                 // While the sweep path pick is armed but empty, the sweep bar
                 // carries the prompt/cancel instead of the extrude controls.
                 if viewModel.mode == .pickingSweepPath {
-                    sweepBar(context)
+                    sweepBar(outline)
                 } else {
-                    extrudeBar(context)
+                    extrudeBar(outline)
                 }
             case .revolve:
-                revolveBar(context)
+                revolveBar
             case .offsetPlane:
-                offsetPlaneBar(context)
+                offsetPlaneBar
             case .sweep:
-                sweepBar(context)
+                sweepBar(outline)
             case .loft:
-                loftBar(context)
+                loftBar(outline)
             }
         } else if case .sketching(_, .some(.polygon)) = viewModel.mode {
             polygonBar
@@ -530,7 +537,7 @@ struct NumericInputBar: View {
     }
 
     /// Radial push/pull on a cylinder edits the diameter (Shapr3D Offset Face).
-    private func diameterBar(_ context: EditorViewModel.ToolContext, radius: Double) -> some View {
+    private func diameterBar(radius: Double) -> some View {
         AdaptiveBar {
             Text("Diameter")
                 .font(.headline)
@@ -540,16 +547,10 @@ struct NumericInputBar: View {
                     .font(.caption)
                     .foregroundStyle(.barLabel)
                     .fixedSize()
-                ExpressionValueField(
-                    placeholder: "Diameter",
-                    value: Binding(
-                        get: { 2 * (radius + (viewModel.toolContext?.distance ?? 0)) },
-                        set: { viewModel.setExtrudeDistance($0 / 2 - radius) }
-                    ),
-                    kind: .length,
-                    clamp: nil,
-                    width: 100,
-                    identifier: "RadialDiameterField",
+                ToolNumberField(
+                    placeholder: "Diameter", kind: .length, width: 100, identifier: "RadialDiameterField",
+                    get: { 2 * (radius + (viewModel.toolContext?.distance ?? 0)) },
+                    set: { viewModel.setExtrudeDistance($0 / 2 - radius) },
                     onSubmit: { viewModel.commitTool() }
                 )
             }
@@ -561,14 +562,18 @@ struct NumericInputBar: View {
         }
     }
 
-    private func extrudeBar(_ context: EditorViewModel.ToolContext) -> some View {
-        if let cyl = context.cylinderFace {
-            return AnyView(diameterBar(context, radius: cyl.radius))
+    private func extrudeBar(_ outline: EditorViewModel.ToolOutline) -> some View {
+        if let radius = outline.cylinderRadius {
+            return AnyView(diameterBar(radius: radius))
         }
-        return AnyView(extrudeBarBody(context))
+        return AnyView(extrudeBarBody(outline))
     }
 
-    private func extrudeBarBody(_ context: EditorViewModel.ToolContext) -> some View {
+    /// The tool's distance as it stands, for a button that has just been
+    /// tapped (never read while building the bar).
+    private var currentExtrudeDistance: Double? { viewModel.toolContext?.distance }
+
+    private func extrudeBarBody(_ outline: EditorViewModel.ToolOutline) -> some View {
         AdaptiveBar {
             Text("Extrude")
                 .font(.headline)
@@ -579,39 +584,9 @@ struct NumericInputBar: View {
                     .font(.caption)
                     .foregroundStyle(.barLabel)
                     .fixedSize()
-                TextField("Distance", text: $extrudeDistanceText)
-                .keyboardType(.numbersAndPunctuation)
-                .autocorrectionDisabled()
-                .textFieldStyle(.roundedBorder)
-                .frame(width: 90)
-                .focused($extrudeDistanceFocused)
-                .onAppear { extrudeDistanceText = extrudeDistanceDisplay(context.distance) }
-                // A drag on the arrow moves the distance under the field;
-                // mirror it unless the person is mid-edit.
-                .onChange(of: viewModel.toolContext?.distance) { _, new in
-                    if !extrudeDistanceFocused && !extrudeDistancePadOpen {
-                        extrudeDistanceText = extrudeDistanceDisplay(new)
-                    }
+                ExtrudeDistanceField(viewModel: viewModel, entry: extrudeEntry) {
+                    submitExtrudeDistance()
                 }
-                .onSubmit { submitExtrudeDistance() }
-                .allowsHitTesting(extrudeDistanceUsesKeyboard)
-                .contentShape(Rectangle())
-                .onTapGesture {
-                    if !extrudeDistanceUsesKeyboard { extrudeDistancePadOpen = true }
-                }
-                .numericKeypad(
-                    isPresented: $extrudeDistancePadOpen,
-                    text: $extrudeDistanceText,
-                    onCommit: {
-                        extrudeDistancePadOpen = false
-                        submitExtrudeDistance()
-                    },
-                    onSwitchToSystemKeyboard: {
-                        extrudeDistancePadOpen = false
-                        extrudeDistanceUsesKeyboard = true
-                        extrudeDistanceFocused = true
-                    }
-                )
             }
 
             // End condition: Through All / Up To Next resolve to a distance
@@ -621,13 +596,14 @@ struct NumericInputBar: View {
                 ForEach(ExtrudeEnd.allCases, id: \.self) { end in
                     Button(end.title) {
                         if end == .blind { return }
+                        extrudeEntry.settle(Self.extrudeDistanceDisplay(currentExtrudeDistance))
                         // Text typed but not yet submitted still decides the
                         // direction (its sign), so apply it first.
-                        if extrudeDistanceText != extrudeDistanceDisplay(context.distance) {
+                        if extrudeEntry.text != Self.extrudeDistanceDisplay(currentExtrudeDistance) {
                             _ = applyExtrudeDistanceText()
                         }
                         if let mm = viewModel.resolveExtrudeEnd(end) {
-                            extrudeDistanceText = extrudeDistanceDisplay(mm)
+                            extrudeEntry.text = Self.extrudeDistanceDisplay(mm)
                         }
                     }
                 }
@@ -639,17 +615,17 @@ struct NumericInputBar: View {
 
             // Symmetric sides: distance is per-side, total depth 2×.
             Button("Symmetric") {
-                viewModel.setExtrudeSymmetric(!context.symmetric)
+                viewModel.setExtrudeSymmetric(!outline.symmetric)
             }
             .buttonStyle(.bordered)
             // Concrete grey, not hierarchical `.secondary` — see `.barLabel`.
-            .tint(context.symmetric ? Color.accentColor : .barLabel)
+            .tint(outline.symmetric ? Color.accentColor : .barLabel)
 
             Spacer()
         } actions: {
             // Sketch profiles can revolve about one of their lines, sweep
             // along a path, loft to more profiles, or coil into a helix.
-            if context.sketchID != nil {
+            if outline.hasSketch {
                 Button("Revolve") {
                     viewModel.beginRevolveAxisPick()
                 }
@@ -664,7 +640,7 @@ struct NumericInputBar: View {
                 }
             }
             // Face pulls can become an offset construction plane instead.
-            if context.sourceBody != nil {
+            if outline.hasSourceBody {
                 Button("Offset Plane") {
                     viewModel.beginOffsetPlane()
                 }
@@ -675,9 +651,11 @@ struct NumericInputBar: View {
             Button("Extrude") {
                 // Whatever is in the field is what the person means, even
                 // without a Return first.
-                if extrudeDistanceFocused || extrudeDistanceText != extrudeDistanceDisplay(context.distance) {
+                extrudeEntry.settle(Self.extrudeDistanceDisplay(currentExtrudeDistance))
+                if extrudeEntry.isFocused
+                    || extrudeEntry.text != Self.extrudeDistanceDisplay(currentExtrudeDistance) {
                     guard applyExtrudeDistanceText() else {
-                        viewModel.errorMessage = "Couldn't read \"\(extrudeDistanceText)\" as a distance."
+                        viewModel.errorMessage = "Couldn't read \"\(extrudeEntry.text)\" as a distance."
                         return
                     }
                 }
@@ -692,7 +670,9 @@ struct NumericInputBar: View {
                     .foregroundStyle(.barLabel)
                     .fixedSize()
                 Picker("Result", selection: Binding(
-                    get: { viewModel.toolContext?.booleanOverride ?? .auto },
+                    // (Making a Binding reads its value there and then, so
+                    // this must not be `toolContext` either.)
+                    get: { viewModel.toolOutline?.booleanOverride ?? .auto },
                     set: { viewModel.setBooleanOverride($0) }
                 )) {
                     ForEach(BooleanOverride.allCases, id: \.self) { kind in
@@ -712,8 +692,8 @@ struct NumericInputBar: View {
 
     /// Sweep path builder (plan §B1): taps chain sketch lines/arcs into the
     /// spine; commit sweeps the armed profile along it.
-    private func sweepBar(_ context: EditorViewModel.ToolContext) -> some View {
-        let count = context.sweepPathEntityIDs.count
+    private func sweepBar(_ outline: EditorViewModel.ToolOutline) -> some View {
+        let count = outline.sweepPathCount
         return AdaptiveBar {
             Text("Sweep")
                 .font(.headline)
@@ -741,8 +721,8 @@ struct NumericInputBar: View {
 
     /// Loft section collector (plan §B2): taps append profile fills in order;
     /// commit lofts through them.
-    private func loftBar(_ context: EditorViewModel.ToolContext) -> some View {
-        let count = context.loftProfiles.count
+    private func loftBar(_ outline: EditorViewModel.ToolOutline) -> some View {
+        let count = outline.loftProfileCount
         return AdaptiveBar {
             Text("Loft")
                 .font(.headline)
@@ -766,7 +746,7 @@ struct NumericInputBar: View {
         }
     }
 
-    private func offsetPlaneBar(_ context: EditorViewModel.ToolContext) -> some View {
+    private var offsetPlaneBar: some View {
         AdaptiveBar {
             Text("Offset Plane")
                 .font(.headline)
@@ -778,16 +758,10 @@ struct NumericInputBar: View {
                     .font(.caption)
                     .foregroundStyle(.barLabel)
                     .fixedSize()
-                ExpressionValueField(
-                    placeholder: "Distance",
-                    value: Binding(
-                        get: { viewModel.toolContext?.distance ?? 0 },
-                        set: { viewModel.setOffsetPlaneDistance($0) }
-                    ),
-                    kind: .length,
-                    clamp: nil,
-                    width: 90,
-                    identifier: "OffsetPlaneDistanceField",
+                ToolNumberField(
+                    placeholder: "Distance", kind: .length, width: 90, identifier: "OffsetPlaneDistanceField",
+                    get: { viewModel.toolContext?.distance ?? 0 },
+                    set: { viewModel.setOffsetPlaneDistance($0) },
                     onSubmit: { viewModel.commitTool() }
                 )
             }
@@ -804,7 +778,7 @@ struct NumericInputBar: View {
         }
     }
 
-    private func revolveBar(_ context: EditorViewModel.ToolContext) -> some View {
+    private var revolveBar: some View {
         AdaptiveBar {
             Text("Revolve")
                 .font(.headline)
@@ -816,16 +790,10 @@ struct NumericInputBar: View {
                     .font(.caption)
                     .foregroundStyle(.barLabel)
                     .fixedSize()
-                ExpressionValueField(
-                    placeholder: "Angle",
-                    value: Binding(
-                        get: { viewModel.toolContext?.angle ?? 360 },
-                        set: { viewModel.setRevolveAngle($0) }
-                    ),
-                    kind: .plain,
-                    clamp: nil,
-                    width: 90,
-                    identifier: "RevolveAngleField",
+                ToolNumberField(
+                    placeholder: "Angle", kind: .plain, width: 90, identifier: "RevolveAngleField",
+                    get: { viewModel.toolContext?.angle ?? 360 },
+                    set: { viewModel.setRevolveAngle($0) },
                     onSubmit: { viewModel.commitTool() }
                 )
             }
@@ -886,6 +854,158 @@ struct NumericInputBar: View {
         default:
             return nil
         }
+    }
+}
+
+/// A field for one of the armed tool's numbers (a diameter, a plane's
+/// distance, an angle), which a drag changes on every step.
+///
+/// A view of its own because making a `Binding` from a getter reads the
+/// value there and then: built in the bar's body, the binding made the whole
+/// bar depend on `toolContext`, and the bar was rebuilt on every step of the
+/// drag (#139). Built here, only this field is.
+private struct ToolNumberField: View {
+    let placeholder: String
+    let kind: ExpressionValueField.Kind
+    let width: CGFloat
+    let identifier: String
+    let get: () -> Double
+    let set: (Double) -> Void
+    let onSubmit: () -> Void
+
+    var body: some View {
+        ExpressionValueField(
+            placeholder: placeholder,
+            value: Binding(get: get, set: set),
+            kind: kind,
+            clamp: nil,
+            width: width,
+            identifier: identifier,
+            onSubmit: onSubmit
+        )
+    }
+}
+
+/// What is typed in the extrude bar's Distance field, kept where both the
+/// field and the bar's buttons reach it (see `NumericInputBar.extrudeEntry`).
+@MainActor
+@Observable
+final class ExtrudeDistanceEntry {
+    var text = ""
+    var padOpen = false
+    var usesKeyboard = AppSettings.prefersSystemKeyboard
+    /// The field's focus, mirrored for the Extrude button.
+    var isFocused = false
+
+    /// How often the field follows a distance that is changing under it.
+    static let mirrorInterval: TimeInterval = 0.1
+    @ObservationIgnored private var lastMirror: TimeInterval = 0
+    @ObservationIgnored private var pendingMirror: Task<Void, Never>?
+
+    /// The distance changed under the field (a drag on the arrow): show it,
+    /// at once if the field has been still for a moment and otherwise a
+    /// tenth of a second later with whatever the distance is by then.
+    ///
+    /// Setting a text field's text is not cheap, and a drag changes the
+    /// distance on every step; the pill on the arrow is what shows the value
+    /// under the finger (#139). Nothing is shown while the person is typing.
+    func mirror(_ current: @escaping @MainActor () -> String) {
+        guard !isFocused, !padOpen else { return }
+        let now = ProcessInfo.processInfo.systemUptime
+        if now - lastMirror >= Self.mirrorInterval {
+            pendingMirror?.cancel()
+            pendingMirror = nil
+            lastMirror = now
+            text = current()
+            return
+        }
+        guard pendingMirror == nil else { return }
+        pendingMirror = Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .seconds(Self.mirrorInterval))
+            guard let self, !Task.isCancelled else { return }
+            self.pendingMirror = nil
+            guard !self.isFocused, !self.padOpen else { return }
+            self.lastMirror = ProcessInfo.processInfo.systemUptime
+            self.text = current()
+        }
+    }
+
+    /// Before a button reads the field: if the last change is still on its
+    /// way, the text is an older distance and not something typed, so bring
+    /// it up to date first.
+    func settle(_ current: String) {
+        guard pendingMirror != nil else { return }
+        pendingMirror?.cancel()
+        pendingMirror = nil
+        text = current
+    }
+}
+
+/// The extrude bar's Distance field.
+///
+/// A view of its own so that an arrow drag, which changes the distance on
+/// every step, evaluates this one field again and nothing around it (#139).
+private struct ExtrudeDistanceField: View {
+    let viewModel: EditorViewModel
+    @Bindable var entry: ExtrudeDistanceEntry
+    /// Return in the field, or Done on the keypad.
+    let onSubmit: () -> Void
+
+    @FocusState private var focused: Bool
+
+    var body: some View {
+        TextField("Distance", text: $entry.text)
+            .keyboardType(.numbersAndPunctuation)
+            .autocorrectionDisabled()
+            .textFieldStyle(.roundedBorder)
+            .frame(width: 90)
+            .focused($focused)
+            .onAppear { entry.text = NumericInputBar.extrudeDistanceDisplay(viewModel.toolContext?.distance) }
+            .onChange(of: focused) { _, now in entry.isFocused = now }
+            // The distance is watched from behind the field, not from this
+            // body: reading it here would rebuild the text field on every
+            // step of a drag, whether or not its text is about to change.
+            .background(ExtrudeDistanceWatcher(viewModel: viewModel, entry: entry))
+            .onSubmit { onSubmit() }
+            .allowsHitTesting(entry.usesKeyboard)
+            .contentShape(Rectangle())
+            .onTapGesture {
+                if !entry.usesKeyboard { entry.padOpen = true }
+            }
+            .numericKeypad(
+                isPresented: $entry.padOpen,
+                text: $entry.text,
+                onCommit: {
+                    entry.padOpen = false
+                    onSubmit()
+                },
+                onSwitchToSystemKeyboard: {
+                    entry.padOpen = false
+                    entry.usesKeyboard = true
+                    focused = true
+                }
+            )
+    }
+}
+
+/// Watches the armed tool's distance for `ExtrudeDistanceField` and hands
+/// each change to the entry, which decides when the field shows it. Draws
+/// nothing; it is the one view evaluated on every step of an arrow drag.
+private struct ExtrudeDistanceWatcher: View {
+    let viewModel: EditorViewModel
+    let entry: ExtrudeDistanceEntry
+
+    var body: some View {
+        Color.clear
+            // A drag on the arrow moves the distance under the field;
+            // mirror it unless the person is mid-edit (`mirror` checks).
+            .onChange(of: viewModel.toolContext?.distance) { _, _ in
+                entry.mirror { [viewModel] in
+                    NumericInputBar.extrudeDistanceDisplay(viewModel.toolContext?.distance)
+                }
+            }
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
     }
 }
 

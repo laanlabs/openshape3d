@@ -1860,7 +1860,7 @@ struct EditorView: View {
                     }
                 } else if case .pickingSweepPath = viewModel.mode {
                     // Pill mirrors the sweep bar's segment count (plan §B1).
-                    let count = viewModel.toolContext?.sweepPathEntityIDs.count ?? 0
+                    let count = viewModel.toolOutline?.sweepPathCount ?? 0
                     statusPill(
                         icon: "point.topleft.down.to.point.bottomright.curvepath",
                         text: count == 0
@@ -1875,7 +1875,7 @@ struct EditorView: View {
                     }
                 } else if case .pickingLoftProfiles = viewModel.mode {
                     // Pill mirrors the loft bar's section count (plan §B2).
-                    let count = viewModel.toolContext?.loftProfiles.count ?? 0
+                    let count = viewModel.toolOutline?.loftProfileCount ?? 0
                     statusPill(
                         icon: "square.stack.3d.up",
                         text: count < 2
@@ -1986,7 +1986,7 @@ struct EditorView: View {
                                 ? "Scale face — drag to taper the solid"
                                 : viewModel.faceRotateActive
                                     ? "Rotate face — drag a ring to tilt the solid"
-                                    : viewModel.toolContext?.curvedRegion == true
+                                    : viewModel.toolOutline?.curvedRegion == true
                                         ? "Curved face — no push/pull or transform"
                                         : "Face selected — drag it to push or pull")
                     ) {

@@ -198,7 +198,7 @@ final class EditorViewModel {
     /// The selection is a curved face, so the planar-only tools (push/pull, and
     /// the Move/Scale/Rotate face transforms) can't act on it.
     var selectionIsCurvedFace: Bool {
-        if case .faceSelected = mode { return toolContext?.curvedRegion == true }
+        if case .faceSelected = mode { return toolOutline?.curvedRegion == true }
         return false
     }
 
@@ -1021,10 +1021,14 @@ final class EditorViewModel {
         // parts before any of them reach the real document.
         var document = session.document
         var bodies: [Body] = []
-        for handle in solids {
-            let name = document.uniqueBodyName(base: base)
-            guard let body = STEPKit.body(
+        for (index, handle) in solids.enumerated() {
+            // The file's own name and colours for this solid, when it has
+            // them (#133); otherwise the file name, as before.
+            let part = index < read.parts.count ? read.parts[index] : STEPPart()
+            let name = document.uniqueBodyName(base: part.usableName ?? base)
+            guard var body = STEPKit.body(
                 from: handle, name: name, revision: document.nextRevision()) else { continue }
+            STEPKit.apply(part, to: &body)
             document.bodies.append(body)
             bodies.append(body)
         }
@@ -6174,8 +6178,9 @@ final class EditorViewModel {
     /// sketch profile armed in the extrude tool.
     var canBeginPattern: Bool {
         if selection.count == 1 { return true }
-        if case .extruding = mode, let context = toolContext,
-           case .extrude = context.kind, context.sketchID != nil {
+        // The outline, not `toolContext`: the palette reads this, and must
+        // not be rebuilt on every step of an arrow drag (#139).
+        if case .extruding = mode, let outline = toolOutline, outline.kind == .extrude, outline.hasSketch {
             return true
         }
         return false
@@ -8754,7 +8759,63 @@ final class EditorViewModel {
         }
     }
 
-    var toolContext: ToolContext?
+    var toolContext: ToolContext? {
+        didSet {
+            // Kept in step, and written only when it differs: a drag on the
+            // arrow sets `toolContext` on every step and leaves this alone.
+            let outline = toolContext.map(ToolOutline.init)
+            if outline != toolOutline { toolOutline = outline }
+        }
+    }
+
+    /// What is armed and on what, without the numbers a drag changes.
+    ///
+    /// `toolContext` is written on every step of an arrow drag (the distance,
+    /// the preview), and SwiftUI evaluates again every view whose body read
+    /// it: the tool palette and the whole bottom bar were rebuilt sixty times
+    /// a second while the arrow moved (#139). A view that only needs to know
+    /// *that* Extrude is armed, or whether it is symmetric, reads this, which
+    /// changes when one of those facts does and at no other time. The
+    /// numbers themselves (`toolContext.distance`, the angle) belong in the
+    /// small views that show them.
+    struct ToolOutline: Equatable {
+        enum Kind: Equatable { case extrude, revolve, offsetPlane, sweep, loft }
+        var kind: Kind
+        /// The profile came from a sketch (not a face of a body).
+        var hasSketch: Bool
+        /// A face of a body is being pushed or pulled.
+        var hasSourceBody: Bool
+        /// The radius of the cylinder whose side is being pulled, if that is
+        /// what the tool is on.
+        var cylinderRadius: Double?
+        var curvedRegion: Bool
+        var symmetric: Bool
+        var booleanOverride: BooleanOverride
+        var sweepPathCount: Int
+        var loftProfileCount: Int
+
+        init(_ context: ToolContext) {
+            switch context.kind {
+            case .extrude: kind = .extrude
+            case .revolve: kind = .revolve
+            case .offsetPlane: kind = .offsetPlane
+            case .sweep: kind = .sweep
+            case .loft: kind = .loft
+            }
+            hasSketch = context.sketchID != nil
+            hasSourceBody = context.sourceBody != nil
+            cylinderRadius = context.cylinderFace?.radius
+            curvedRegion = context.curvedRegion
+            symmetric = context.symmetric
+            booleanOverride = context.booleanOverride
+            sweepPathCount = context.sweepPathEntityIDs.count
+            loftProfileCount = context.loftProfiles.count
+        }
+    }
+
+    /// `toolContext` in outline; nil when no tool is armed.
+    private(set) var toolOutline: ToolOutline?
+
     /// A 3D-create operation armed from the body-mode "Modify" palette group,
     /// waiting for the user to tap a sketch region to apply it (Shapr3D: pick
     /// the tool, then the profile). Consumed by the next viewport tap.
