@@ -141,8 +141,12 @@ give them to whoever translates new text so the terms stay the same.
   (palette, toolbar, gallery title).
 - UI tests were not run in another language; they find controls by English
   labels in places and are expected to need work before they could.
-- The App Store listing (description, keywords, screenshots) is English only.
-- Not in a store build: 1.5 (7) was already in review when this was written.
+- App Store screenshots are English only.
+- Store: 1.6 (build 8) was uploaded for iOS and Mac on 2026-11-29, version
+  1.6 created with build 8, and the listing pushed in en-US, de-DE, es-ES,
+  es-MX, fr-FR, ja, ko and zh-Hans (`marketing/listing.<locale>.md`, pushed
+  with `asc push shape --locale all`). It was NOT submitted for review: that
+  step was left to the owner.
 - Traditional Chinese is not included.
 
 ## Mission log — 2026-11-29, the three open issues (#133, #139, #117)
