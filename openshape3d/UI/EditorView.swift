@@ -1335,6 +1335,7 @@ struct EditorView: View {
                     SketchDimensionOverlay(viewModel: viewModel)
                 }
             }
+            .stackErased()
             .overlay {
                 if !viewModel.isPickingSymmetryAxis {
                     SketchTransformControlsOverlay(viewModel: viewModel)
@@ -1382,6 +1383,7 @@ struct EditorView: View {
                 // CommandShortcutsView for why the shortcuts ride on buttons.
                 CommandShortcutsView(viewModel: viewModel)
             }
+            .stackErased()
             .overlay {
                 // Command Search (spec §8.4). An overlay rather than a sheet:
                 // it must be openable from anywhere, and two sheets cannot be
@@ -1430,6 +1432,7 @@ struct EditorView: View {
                 .measuringBottomBarHeight()
                 }
             }
+            .stackErased()
             .onPreferenceChange(BottomBarHeightKey.self) { height in
                 bottomBarHeight = height
             }
@@ -1475,6 +1478,7 @@ struct EditorView: View {
                         .padding(.top, 8)
                 }
             }
+            .stackErased()
             .overlay(alignment: .topLeading) {
                 // Feature history / timeline panel (Phase D, Task C3). Anchored
                 // leading so it clears the Items panel at .topTrailing.
@@ -1517,6 +1521,7 @@ struct EditorView: View {
                         .padding(.bottom, 8)
                 }
             }
+            .stackErased()
             .overlay(alignment: .bottomTrailing) {
                 // Copy badge (spec §5.1): next gizmo drag moves a duplicate.
                 if viewModel.gizmoOrigin != nil {
@@ -1674,7 +1679,9 @@ struct EditorView: View {
                     .padding(.bottom, bottomBarInset)
                 }
             }
+            .stackErased()
             .overlay(alignment: .top) {
+                let _ = EditorStackBudget.check()
                 if let tool = viewModel.pendingCreateTool {
                     // Modify group armed (pick the operation, then the region).
                     statusPill(
@@ -2004,6 +2011,7 @@ struct EditorView: View {
             // Transient explanation (e.g. a tool refusing a curved face). Its OWN
             // overlay, pushed below the status pill — sharing the pill's overlay
             // would stack the two at the same .top alignment, hiding this one.
+            .stackErased()
             .overlay(alignment: .top) {
                 if let notice = viewModel.notice {
                     Label(notice, systemImage: "exclamationmark.circle.fill")
@@ -2034,6 +2042,7 @@ struct EditorView: View {
                     .shadow(color: .black.opacity(0.2), radius: 12, y: 4)
                 }
             }
+            .stackErased()
             .toolbar {
                 ToolbarItemGroup(placement: .primaryAction) {
                     Button {
@@ -2318,6 +2327,7 @@ struct EditorView: View {
                     .accessibilityIdentifier("SettingsButton")
                 }
             }
+            .stackErased()
             .dismissibleSheet(isPresented: $showSettings) {
                 SettingsView(settings: AppSettings.shared)
             }
@@ -2342,6 +2352,7 @@ struct EditorView: View {
                     },
                     draft: bugReportDraft)
             }
+            .stackErased()
     }
 
     /// The one Import-menu completion handler; `importRequest` says which
@@ -2394,6 +2405,7 @@ struct EditorView: View {
     private func editorContent(_ viewModel: EditorViewModel) -> some View {
         viewportChrome(viewModel)
             // ONE importer for every Import-menu entry (see `ImportRequest`).
+            .stackErased()
             .fileImporter(
                 isPresented: $showImporter,
                 allowedContentTypes: importRequest.contentTypes
@@ -2449,6 +2461,7 @@ struct EditorView: View {
                     }
                 }
             }
+            .stackErased()
             .dismissibleSheet(
                 isPresented: $showScreenshotOptions,
                 onDismiss: {
@@ -2508,6 +2521,7 @@ struct EditorView: View {
                     viewModel.errorMessage = L("Export failed — please try again.")
                 }
             }
+            .stackErased()
             .dismissibleSheet(isPresented: Binding(
                 get: { arPreviewURL != nil },
                 set: { if !$0 { arPreviewURL = nil } }
@@ -2536,6 +2550,7 @@ struct EditorView: View {
                                                   set: { if !$0 { viewModel.closeDrawing() } })) {
                 DrawingSheetView(viewModel: viewModel)
             }
+            .stackErased()
             .dismissibleSheet(isPresented: Binding(
                 get: { viewModel.showMaterialSheet },
                 set: { viewModel.showMaterialSheet = $0 }
@@ -2567,6 +2582,7 @@ struct EditorView: View {
                 // Auto-constrain inference settings (plan §B, contract D).
                 ConstraintSettingsView(viewModel: viewModel)
             }
+            .stackErased()
             .fileExporter(
                 isPresented: Binding(
                     get: { exportDocument != nil },
@@ -2609,6 +2625,7 @@ struct EditorView: View {
             } message: {
                 Text("Keep the design as it is now. Named versions are listed in the gallery under Versions… and are never removed to make room.")
             }
+            .stackErased()
             .overlay(alignment: .top) {
                 if let notice = versionSavedNotice {
                     Text(notice)
@@ -2645,6 +2662,7 @@ struct EditorView: View {
             } message: {
                 Text("Save the selected sketch entities as a reusable symbol.")
             }
+            .stackErased()
             .alert(
                 "Something Went Wrong",
                 isPresented: Binding(
@@ -2711,4 +2729,46 @@ private struct ToolbarLabel: View {
             Label(title, systemImage: systemImage)
         }
     }
+}
+
+extension View {
+    /// Boxes the view built so far. The editor's chrome is one long chain of
+    /// overlays, sheets and alerts; every further modifier copies the whole
+    /// value built before it onto the stack, and unbroken the chain needed
+    /// about 970 KB of the main thread's 1 MB (it overflowed on iPadOS 27.2).
+    /// Boxing every few modifiers keeps each copy small.
+    func stackErased() -> AnyView { AnyView(self) }
+}
+
+/// The main thread has 1 MB of stack on iPhone and iPad (8 MB on the Mac and
+/// in the simulator, where an overflow never shows). Building the editor's
+/// chrome is the deepest SwiftUI call in the app; this is checked at its
+/// deepest closure in debug builds, so a chain that grows back toward the
+/// limit stops a simulator run long before it can crash a device.
+enum EditorStackBudget {
+    /// Debug builds use more stack than release ones; release measured about
+    /// 130 KB here when this was written, debug about 150 KB.
+    static let limitKB = 400
+
+    static func usedKB() -> Int {
+        var marker = 0
+        let top = UInt(bitPattern: pthread_get_stackaddr_np(pthread_self()))
+        let here = withUnsafePointer(to: &marker) { UInt(bitPattern: $0) }
+        return Int((top &- here) / 1024)
+    }
+
+    @inline(__always) static func check() {
+        #if DEBUG
+        let used = usedKB()
+        if used > peakKB {
+            peakKB = used
+            NSLog("[stack] editor chrome built %d KB deep (limit %d)", used, limitKB)
+        }
+        assert(used < limitKB, "The editor's view chain uses \(used) KB of stack; devices have 1 MB. Add a .stackErased() break.")
+        #endif
+    }
+
+    #if DEBUG
+    nonisolated(unsafe) private static var peakKB = 0
+    #endif
 }
