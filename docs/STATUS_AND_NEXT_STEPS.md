@@ -147,7 +147,33 @@ give them to whoever translates new text so the terms stay the same.
   es-MX, fr-FR, ja, ko and zh-Hans (`marketing/listing.<locale>.md`, pushed
   with `asc push shape --locale all`). It was NOT submitted for review: that
   step was left to the owner.
+- Store, 2026-12-01: 1.6 (build 9, iOS) carries the fix for the crash below
+  and replaced build 8 on the iOS version; the Mac version keeps build 8
+  (the Mac never crashed). Both were submitted for review that day.
 - Traditional Chinese is not included.
+
+## Mission log — 2026-12-01, the crash when a project opens (#165)
+
+- **What happened.** On iPhones and iPads running 27.2 and later, 1.5
+  (build 7) closed the moment a project was opened or created. Reported by
+  email (iPad Air M4, 27.2.1) and as #165 (iPad Pro 12.9" 4th gen, 27.3
+  beta); reproduced on an iPhone 17 Pro on 27.2.1 with debug and release
+  builds. `EXC_BAD_ACCESS` in the stack guard, `swift_getTypeByMangledName`
+  under closure #21 of `EditorView.viewportChrome`.
+- **Cause.** A main-thread stack overflow. `viewportChrome` and
+  `editorContent` were one chain of about fifty overlays, sheets and alerts;
+  each modifier copies the whole view built so far, so a release build was
+  970 KB deep at the top overlay, of the 1 MB a device's main thread has.
+- **Fix (PR #166).** `.stackErased()` (an `AnyView` box) every few modifiers
+  in both chains: 131 KB at the same point. `EditorStackBudget.check()`
+  asserts 400 KB there in debug builds.
+- **Tested.** The fixed release build opens a project on the phone; unit
+  suite 2,160 / 0 failures; 30 UI tests over gallery, extrude, boolean,
+  import/export, compact bars, assistant, bug report, deviation preview,
+  command search and items, 0 failures.
+- **Not done.** Other large views were not measured one by one (the gallery
+  and the sheets are far smaller chains); the 1.6 "What's New" text does not
+  mention the crash.
 
 ## Mission log — 2026-11-29, the three open issues (#133, #139, #117)
 
@@ -5861,6 +5887,15 @@ first differing frame is the one you want.
     reloads the page to change language; and a multi-line `"""` literal's
     key is the text with its indentation and line continuations removed,
     which `catalog.py` reproduces (`swift_strings.Literal.key`).
+72. **A device's main thread has 1 MB of stack; the simulator and the Mac
+    have 8 MB** (2026-12-01, #165). A long SwiftUI modifier chain costs stack
+    in proportion to its length times the size of the view, and nothing
+    warns until a device crashes on opening the screen. Break long chains
+    with `.stackErased()`; `EditorStackBudget` asserts the editor's budget
+    in debug builds. To test on a device: `xcrun devicectl device install
+    app` / `process launch` (the phone must be unlocked), and crash logs
+    come back with `devicectl device copy from --domain-type
+    systemCrashLogs`.
 
 ## 4. Next missions (prioritized)
 
