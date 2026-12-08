@@ -75,6 +75,9 @@ final class Project {
     /// Items Manager folders (spec §11) as one JSON blob (`[ItemFolder]`);
     /// `nil` = none. A defaulted scalar so old stores migrate lightly.
     var itemFoldersData: Data? = nil
+    /// `DesignDocument.deletedFeatureBodyIDs` as a JSON array of UUIDs; nil
+    /// when nothing the history produces was deleted.
+    var deletedBodyIDsData: Data? = nil
 
     /// Pinned measurements (spec §16.3) as one JSON blob
     /// (`[PinnedMeasurement]`); `nil` = none. Defaulted, so stores migrate lightly.

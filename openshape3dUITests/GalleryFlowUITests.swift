@@ -17,6 +17,8 @@ final class GalleryFlowUITests: XCTestCase {
     func testOpenDesignAndReturnToGallery() throws {
         let app = XCUIApplication()
         app.launchEnvironment["OS3D_AUTO_OPEN"] = "1"
+        // Logs the main thread's peak stack depth ("[stack] peak …").
+        app.launchEnvironment["OS3D_STACK_WATCH"] = "1"
         app.launch()
 
         // In the editor (auto-opened).

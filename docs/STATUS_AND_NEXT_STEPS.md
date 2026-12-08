@@ -152,6 +152,47 @@ give them to whoever translates new text so the terms stay the same.
   (the Mac never crashed). Both were submitted for review that day.
 - Traditional Chinese is not included.
 
+## Mission log — 2026-12-07, the in-app bug reports
+
+Read with `SSL_CERT_FILE=/etc/ssl/cert.pem python3 scripts/bug_reports.py
+list` (the framework Python has no root certificates; the owner signs in
+with `gcloud auth login` first). About 75 open reports that day.
+
+- **A deleted body came back** (five reports: "deleted items reappear",
+  "can't permanently delete"). Delete removed the body from the document but
+  its feature stayed in the history, and every rebuild adds whatever the
+  history produces. The document now keeps `deletedFeatureBodyIDs`:
+  `DeleteBodiesCommand(…, byUser: true)` adds to it, undo takes it out,
+  `RebuildPlanner` never re-adds a listed body, and it is saved as
+  `Project.deletedBodyIDsData` (and in `.os3d` archives). A design saved
+  before this gets the list worked out by the load-time replay. Tests:
+  `RebuildPlannerTests` (four new). Checked live through the bridge:
+  extrude, `item.select` + `edit.delete`, extrude again leaves one body.
+  **The web app has the same fault until its engine is synced.**
+- **The view jumped when a two-finger scroll or a pinch ended** (four
+  reports). The two-finger pan read the middle of the touches, which moves
+  by half the finger spacing when one finger lifts first.
+  `ViewportGestureController.handlePan` now starts again from the new point
+  when the number of touches changes. Not verified on a device: the
+  simulator cannot lift one of two fingers.
+- **"App crash at the back button" (iPhone, 1.6 build 9)**: one report, not
+  reproduced. The open-then-back flow peaks at about 245 KB of stack on the
+  iPhone simulator. The gallery's view chain got `.stackErased()` breaks
+  anyway (235 KB to about 97 KB in Debug).
+- **`OS3D_STACK_WATCH=1`** (Debug): `App/MainStackWatch.swift` samples the
+  main thread from a second thread and logs every new peak of stack depth
+  with the app's frames, to the console and to `tmp/os3d-stack.log` in the
+  app's container. `GalleryFlowUITests` switches it on.
+- The crash-on-open reports stop after 2026-12-01 (1.6 build 9). "Recent
+  update wiped all projects" (one report, 1.6): the reporter saw the welcome
+  sheet again, which only shows when the app's preferences are gone too, so
+  the app was most likely deleted and reinstalled during the 1.5 crash; the
+  store's location and schema did not change in 1.6.
+- Apple's disk-write reports for 1.4 put about 90 % of flagged writes in
+  `DocumentSession.save()` from autosave (one iPhone over 1 GB). Suspect:
+  `save()` assigns every body's mesh and B-rep blob on every autosave. Not
+  measured, not changed.
+
 ## Mission log — 2026-12-01, the crash when a project opens (#165)
 
 - **What happened.** On iPhones and iPads running 27.2 and later, 1.5

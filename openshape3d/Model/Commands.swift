@@ -36,19 +36,35 @@ struct DeleteBodiesCommand: DocumentCommand {
     let title = L("Delete")
     /// Snapshots with original array indices so undo restores ordering.
     let removed: [(index: Int, body: Body)]
+    /// The removed bodies a feature produces, when the PERSON deleted them:
+    /// remembered in `deletedFeatureBodyIDs` so a later rebuild leaves them
+    /// deleted. Empty when a rebuild removes a body the history no longer
+    /// makes (a consumed boolean tool, a deleted feature).
+    let keptDeleted: Set<BodyID>
 
-    init(ids: Set<BodyID>, document: DesignDocument) {
+    /// `byUser`: the person asked for these bodies to go (Delete, the Items
+    /// panel), as opposed to a rebuild tidying up after the history.
+    init(ids: Set<BodyID>, document: DesignDocument, byUser: Bool = false) {
         removed = document.bodies.enumerated()
             .filter { ids.contains($0.element.id) }
             .map { (index: $0.offset, body: $0.element) }
+        if byUser {
+            let produced = Set(document.features.nodes.flatMap(\.outputBodyIDs))
+            keptDeleted = Set(removed.map(\.body.id)).intersection(produced)
+                .subtracting(document.deletedFeatureBodyIDs)
+        } else {
+            keptDeleted = []
+        }
     }
 
     func apply(to document: inout DesignDocument) {
         let ids = Set(removed.map(\.body.id))
         document.bodies.removeAll { ids.contains($0.id) }
+        document.deletedFeatureBodyIDs.formUnion(keptDeleted)
     }
 
     func revert(in document: inout DesignDocument) {
+        document.deletedFeatureBodyIDs.subtract(keptDeleted)
         for entry in removed.sorted(by: { $0.index < $1.index }) {
             let index = min(entry.index, document.bodies.count)
             document.bodies.insert(entry.body, at: index)

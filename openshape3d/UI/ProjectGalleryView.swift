@@ -107,6 +107,8 @@ struct ProjectGalleryView: View {
                     content
                 }
             }
+            // `.stackErased()` below: each modifier copies the whole view built
+            // so far onto the stack, and a device's main thread has 1 MB (#165).
             .navigationTitle(navigationTitle)
             .onChange(of: navigationTitle) { _, title in MacWindowTitle.want(title) }
             // Inline: a large title would sit over the sidebar column.
@@ -122,6 +124,7 @@ struct ProjectGalleryView: View {
             } message: {
                 Text("This permanently deletes the selected designs.")
             }
+            .stackErased()
             .alert(
                 "Delete “\(deletingFolder?.name ?? "")”?",
                 isPresented: Binding(
@@ -154,6 +157,7 @@ struct ProjectGalleryView: View {
                 }
                 importArchive(archive, fallbackName: url.deletingPathExtension().lastPathComponent)
             }
+            .stackErased()
             .alert(
                 "Something Went Wrong",
                 isPresented: Binding(
@@ -199,6 +203,7 @@ struct ProjectGalleryView: View {
                 #endif
                 applyStartWith()
             }
+            .stackErased()
             .alert("Rename Design", isPresented: renameProjectBinding) {
                 TextField("Name", text: $renameText)
                 Button("Cancel", role: .cancel) { renamingProject = nil }
@@ -223,6 +228,7 @@ struct ProjectGalleryView: View {
                     renamingFolder = nil
                 }
             }
+            .stackErased()
             .alert("New Folder", isPresented: $creatingFolder) {
                 TextField("Name", text: $newFolderName)
                 Button("Cancel", role: .cancel) { creatingFolder = false }
@@ -242,6 +248,7 @@ struct ProjectGalleryView: View {
                 )
                 .onAppear { AppSettings.shared.hasSeenWelcome = true }
             }
+            .stackErased()
             .dismissibleSheet(isPresented: $showBugReport) {
                 BugReportSheet(
                     context: .current(documentName: nil, bodyCount: 0, featureCount: 0,

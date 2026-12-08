@@ -110,7 +110,10 @@ enum RebuildPlanner {
                 after.material = existing.material
                 after.faceMaterials = existing.faceMaterials
                 commands.append(ReplaceBodyCommand(title: title, before: existing, after: after))
-            } else {
+            } else if !document.deletedFeatureBodyIDs.contains(body.id) {
+                // A body the person deleted stays deleted: the replay still
+                // makes it (later features may build on it), but it does not
+                // come back into the document.
                 commands.append(AddBodyCommand(body: body, title: title))
             }
         }

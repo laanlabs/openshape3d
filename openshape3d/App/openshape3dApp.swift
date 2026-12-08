@@ -17,6 +17,7 @@ struct openshape3dApp: App {
         SpaceMouseHIDMonitor.shared.start()
         #endif
         #if DEBUG
+        MainStackWatch.startIfRequested()
         // Input-latency numbers from the first touch (`GET /v1/latency`).
         // Started once the window exists: it taps the window's touches.
         if ProcessInfo.processInfo.environment["OS3D_LATENCY"] != nil {

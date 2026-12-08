@@ -169,4 +169,60 @@ final class RebuildPlannerTests: XCTestCase {
         XCTAssertEqual(plan.commands.count, 1)
         XCTAssertTrue(plan.commands[0] is EditFeatureCommand)
     }
+
+    // MARK: - Bodies the person deleted
+
+    /// Reported five times from the field ("deleted items come back",
+    /// "can't permanently delete"): delete a body, extrude something new,
+    /// and the rebuild put the deleted body back.
+    func testABodyThePersonDeletedStaysDeletedThroughARebuild() {
+        let f = Fixture(), s = MiniSession()
+        s.rebuild(f.graph(withB: false), sketches: f.sketches)
+        DeleteBodiesCommand(ids: [f.bodyA], document: s.doc, byUser: true).apply(to: &s.doc)
+        XCTAssertEqual(s.doc.deletedFeatureBodyIDs, [f.bodyA])
+
+        let plan = s.rebuild(f.graph(), sketches: f.sketches)
+        XCTAssertEqual(kinds(plan).add, 1, "only the new extrude's body")
+        XCTAssertEqual(s.doc.bodies.map(\.id), [f.bodyB])
+
+        // Editing the deleted body's own feature does not bring it back either.
+        s.rebuild(f.graph(distanceA: 25), sketches: f.sketches)
+        XCTAssertEqual(s.doc.bodies.map(\.id), [f.bodyB])
+    }
+
+    func testUndoingTheDeleteLetsTheBodyRebuildAgain() throws {
+        let f = Fixture(), s = MiniSession()
+        s.rebuild(f.graph(withB: false), sketches: f.sketches)
+        let delete = DeleteBodiesCommand(ids: [f.bodyA], document: s.doc, byUser: true)
+        delete.apply(to: &s.doc)
+        delete.revert(in: &s.doc)
+        XCTAssertTrue(s.doc.deletedFeatureBodyIDs.isEmpty)
+        XCTAssertEqual(s.doc.bodies.map(\.id), [f.bodyA])
+
+        let plan = s.rebuild(f.graph(distanceA: 25), sketches: f.sketches)
+        XCTAssertEqual(kinds(plan).replace, 1)
+    }
+
+    /// A rebuild that removes a body the history stopped making must not
+    /// mark it deleted: taking the union away again brings the tool back.
+    func testABodyARebuildRemovedIsNotRemembered() {
+        let f = Fixture(), s = MiniSession()
+        s.rebuild(f.graph(), sketches: f.sketches)
+        s.rebuild(f.graph(withUnion: true), sketches: f.sketches)
+        XCTAssertEqual(s.doc.bodies.map(\.id), [f.bodyA])
+        XCTAssertTrue(s.doc.deletedFeatureBodyIDs.isEmpty)
+
+        s.rebuild(f.graph(), sketches: f.sketches)
+        XCTAssertEqual(Set(s.doc.bodies.map(\.id)), [f.bodyA, f.bodyB])
+    }
+
+    /// An imported body has no feature, so there is nothing to remember.
+    func testDeletingABodyWithNoFeatureRemembersNothing() {
+        let f = Fixture(), s = MiniSession()
+        s.rebuild(f.graph(withB: false), sketches: f.sketches)
+        s.doc.features = FeatureGraph(nodes: [])   // the body now has no feature
+        DeleteBodiesCommand(ids: [f.bodyA], document: s.doc, byUser: true).apply(to: &s.doc)
+        XCTAssertTrue(s.doc.deletedFeatureBodyIDs.isEmpty)
+        XCTAssertTrue(s.doc.bodies.isEmpty)
+    }
 }
