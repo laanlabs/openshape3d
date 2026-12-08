@@ -249,6 +249,7 @@
 				de,
 				es,
 				fr,
+				it,
 				ja,
 				ko,
 				"zh-Hans",
