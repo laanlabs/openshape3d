@@ -103,7 +103,12 @@ final class ViewportGestureController: NSObject {
         // releasing the button to the face lighting up). This one acts on
         // the click itself and reads a second click as the double-click.
         let click = UITapGestureRecognizer(target: self, action: #selector(handleClick(_:)))
-        click.allowedTouchTypes = [NSNumber(value: UITouch.TouchType.indirectPointer.rawValue)]
+        // On the Mac every touch is the pointer, whichever type the system
+        // reports it as (that depends on UIApplicationSupportsIndirectInputEvents).
+        click.allowedTouchTypes = Self.everyTouchIsAPointer
+            ? [NSNumber(value: UITouch.TouchType.indirectPointer.rawValue),
+               NSNumber(value: UITouch.TouchType.direct.rawValue)]
+            : [NSNumber(value: UITouch.TouchType.indirectPointer.rawValue)]
         click.delegate = self
         clickRecognizer = click
         view.addGestureRecognizer(click)
@@ -432,6 +437,7 @@ final class ViewportGestureController: NSObject {
     /// comes from a mouse or trackpad.
     private var tapTouchIsPointer = false
     private var lastClick: (time: TimeInterval, point: CGPoint)?
+    private static let everyTouchIsAPointer = ProcessInfo.processInfo.isMacCatalystApp
     /// The system's default double-click interval, and how far the pointer
     /// may wander between the two clicks.
     static let doubleClickInterval: TimeInterval = 0.5
@@ -503,7 +509,7 @@ extension ViewportGestureController: UIGestureRecognizerDelegate {
             if let view { orbitTouchDown = touch.location(in: view) }
         }
         if gestureRecognizer === tapRecognizer || gestureRecognizer === doubleTapRecognizer {
-            tapTouchIsPointer = touch.type == .indirectPointer
+            tapTouchIsPointer = touch.type == .indirectPointer || Self.everyTouchIsAPointer
         }
         return true
     }
