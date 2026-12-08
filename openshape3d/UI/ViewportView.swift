@@ -16,6 +16,7 @@ struct ViewportView: UIViewRepresentable {
     /// Nil frames against the whole viewport.
     var paletteFrame: CGRect? = nil
     var paletteOnRight = false
+    @Environment(\.colorScheme) private var colorScheme
 
     func makeCoordinator() -> ViewportCoordinator {
         ViewportCoordinator(viewModel: viewModel)
@@ -30,6 +31,10 @@ struct ViewportView: UIViewRepresentable {
     func updateUIView(_ view: MTKView, context: Context) {
         context.coordinator.sceneDidChange()
         context.coordinator.setPalette(frame: paletteFrame, onRight: paletteOnRight)
+        if let renderer = context.coordinator.renderer, renderer.darkWorkspace != (colorScheme == .dark) {
+            renderer.darkWorkspace = colorScheme == .dark
+            view.setNeedsDisplay()
+        }
     }
 }
 
@@ -341,6 +346,11 @@ final class ViewportCoordinator: NSObject, ViewportGestureDelegate, ViewportCame
             at: point, armed: viewModel.gizmoRepositionArmed, project: project)
     }
 
+    func gestureAllowsImmediateClick() -> Bool {
+        if case .sketching = viewModel.mode { return false }
+        return true
+    }
+
     func gestureDoubleTapped(at point: CGPoint) {
         guard let ray = ray(at: point) else { return }
         viewModel.handle(.doubleTap(ray: ray))
@@ -454,7 +464,7 @@ final class ViewportCoordinator: NSObject, ViewportGestureDelegate, ViewportCame
         // drawing — so you can reframe the sketch mid-stroke without switching
         // tools. Finger-only users (no Pencil seen) keep drawing with a finger.
         if viewModel.mode.isSketching {
-            if !isPencil && viewModel.sawApplePencil {
+            if !isPencil && (viewModel.sawApplePencil || AppSettings.shared.pencilOnlyDrawing) {
                 return false // let the finger orbit the camera
             }
             return viewModel.beginSketchStroke(ray: ray)

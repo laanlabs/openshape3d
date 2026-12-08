@@ -2028,6 +2028,11 @@ final class EditorViewModel {
             // Origin tiles go in unscaled: the renderer resolves their size
             // per frame from its camera (see `worldPlaneTiles`).
             scene.planePickers = PlanePicking.originTiles + constructionPlaneTiles
+        case .pickingPlaneReferences where planeNextSlot == .face:
+            // Construct ▸ Plane waiting for a face: the three base planes are
+            // references too (reported from the field as "can't offset XYZ
+            // planes" — with no body there was nothing to tap).
+            scene.planePickers = PlanePicking.originTiles
         default:
             break
         }
@@ -12415,7 +12420,9 @@ final class EditorViewModel {
     /// Construct ▸ Plane and the explicit Construct ▸ Axis entries.
     func constructionPick(_ kind: ConstructionPickKind, ray: Ray) -> ConstructionPick? {
         let bodyHit = HitTester.pickBody(ray: ray, in: scene)
-        let tileHit = PlanePicking.pick(ray: ray, tiles: constructionPlaneTiles)
+        var tiles = constructionPlaneTiles
+        if kind == .face, case .pickingPlaneReferences = mode { tiles += worldPlaneTiles }
+        let tileHit = PlanePicking.pick(ray: ray, tiles: tiles)
         let tileFirst = tileHit != nil && (bodyHit == nil || tileHit!.distance <= bodyHit!.distance + 1e-3)
         func double(_ p: SIMD3<Float>) -> SIMD3<Double> { SIMD3(Double(p.x), Double(p.y), Double(p.z)) }
 

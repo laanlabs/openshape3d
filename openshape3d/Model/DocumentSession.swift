@@ -34,6 +34,9 @@ final class DocumentSession {
     /// and adopted to the document's bodies after each apply; the read-only
     /// replays (`refreshEvalErrors`, `inputBody`) use a discarded copy.
     private var evalCache = EvalCache()
+    /// True from a load until its background replay has been adopted: see
+    /// `adoptMissingBodiesBeforeFirstRebuild`.
+    private var loadReplayPending = false
     private(set) var lastEvalErrors: [FeatureID: FeatureError] = [:]
 
     /// The face tables of the most recent APPLIED rebuild — the tables whose
@@ -404,6 +407,8 @@ final class DocumentSession {
         guard !isRebuilding else { return }
         isRebuilding = true
         defer { isRebuilding = false }
+
+        adoptMissingBodiesBeforeFirstRebuild()
 
         // The pure core (RebuildPlanner, docs/OFF_MAIN_EVAL_DESIGN.md slice 0):
         // replay against `evalCache` (memoised — unchanged nodes are spliced),
@@ -922,6 +927,7 @@ final class DocumentSession {
             lastEvalErrors = [:]
             return
         }
+        loadReplayPending = true
         let features = document.features
         let sketches = document.sketches
         let planes = document.planes
@@ -948,6 +954,7 @@ final class DocumentSession {
                                      generation: Int) {
         guard changeCount == generation else { return }
         lastEvalErrors = errors
+        loadReplayPending = false
         // A design saved before deleted bodies were remembered: a body the
         // history makes that the saved design does not hold was deleted by
         // the person, so it must not return on the next rebuild.
@@ -955,6 +962,28 @@ final class DocumentSession {
         if !missing.isSubset(of: document.deletedFeatureBodyIDs) {
             document.deletedFeatureBodyIDs.formUnion(missing)
         }
+    }
+
+    /// An edit that lands before the load-time replay has reported back (it
+    /// takes seconds on a long history) would make that replay's answer
+    /// stale, and the edit's own rebuild would then add every body the
+    /// history makes and the saved design does not hold: one the person
+    /// deleted, or one a combine used up, back beside the result (reported
+    /// from the field as "extrude alters my combined bodies"). So the first
+    /// rebuild replays the unedited history itself. The memo keeps that
+    /// replay, so the rebuild that follows only runs what the edit changed.
+    private func adoptMissingBodiesBeforeFirstRebuild() {
+        guard loadReplayPending else { return }
+        loadReplayPending = false
+        let result = document.features.evaluate(
+            sketches: document.sketches,
+            planes: document.planes,
+            naming: naming,
+            nextRevision: { self.document.nextRevision() },
+            cache: &evalCache
+        )
+        document.deletedFeatureBodyIDs.formUnion(
+            Set(result.bodies.map(\.id)).subtracting(document.bodies.map(\.id)))
     }
 
     /// Recompute `lastEvalErrors` WITHOUT touching any body: replay the

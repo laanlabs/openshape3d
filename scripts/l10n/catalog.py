@@ -19,7 +19,7 @@ import swift_strings as ss
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SRC = ROOT / "openshape3d"
 CATALOG = SRC / "Localizable.xcstrings"
-LANGUAGES = ["de", "es", "fr", "ja", "ko", "zh-Hans"]
+LANGUAGES = ["de", "es", "fr", "it", "ja", "ko", "zh-Hans"]
 SPECIFIER = re.compile(r"%(?:(\d+)\$)?([-+ 0#]*\d*(?:\.\d+)?(?:@|lld|llu|ld|d|u|lf|f|s)|%)")
 
 

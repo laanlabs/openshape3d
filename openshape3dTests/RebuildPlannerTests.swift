@@ -225,4 +225,12 @@ final class RebuildPlannerTests: XCTestCase {
         XCTAssertTrue(s.doc.deletedFeatureBodyIDs.isEmpty)
         XCTAssertTrue(s.doc.bodies.isEmpty)
     }
+
+    func testAFailedReplayDoesNotSwapASolidForAnOpenSurface() {
+        XCTAssertTrue(RebuildPlanner.keepsExistingSolid(existingVolume: 27_151, replayedVolume: 0))
+        XCTAssertFalse(RebuildPlanner.keepsExistingSolid(existingVolume: 27_151, replayedVolume: 26_000),
+                       "a replay that still makes a solid replaces as before")
+        XCTAssertFalse(RebuildPlanner.keepsExistingSolid(existingVolume: 0, replayedVolume: 0),
+                       "a sheet body stays a rebuilt sheet body")
+    }
 }

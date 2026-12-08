@@ -55,6 +55,34 @@ final class ConstructionPlaneUITests: XCTestCase {
                       "The committed plane should appear in Items")
     }
 
+    /// A field report: "can't offset XYZ planes". With no body there was
+    /// nothing a face-first construction could take; the three base planes
+    /// are offered while it waits for its face.
+    func testOffsetPlaneFromABasePlaneInAnEmptyDesign() throws {
+        let app = XCUIApplication()
+        app.launchEnvironment["OS3D_FRESH"] = "1"
+        app.launchEnvironment["OS3D_RESET_STORE"] = "1"
+        app.launch()
+        XCTAssertTrue(app.buttons["ConstructGroup"].waitForExistence(timeout: 10))
+        let window = app.windows.firstMatch
+
+        armPlane(app, "offset")
+        XCTAssertTrue(app.staticTexts["Tap a flat face or plane"].waitForExistence(timeout: 3))
+        XCTAssertFalse(app.buttons["PlaneApply"].isEnabled)
+
+        // The upright base plane facing the camera, right of the origin.
+        window.coordinate(withNormalizedOffset: CGVector(dx: 0.63, dy: 0.42)).tap()
+        XCTAssertTrue(app.staticTexts["Offset Plane"].waitForExistence(timeout: 3),
+                      "A base plane is a reference for an offset plane")
+        XCTAssertTrue(app.buttons["PlaneApply"].isEnabled)
+        app.buttons["PlaneApply"].tap()
+
+        app.buttons["ItemsButton"].tap()
+        XCTAssertTrue(app.staticTexts["Planes"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.textFields["ItemName-Plane 1"].exists || app.staticTexts["Plane 1"].exists,
+                      "The committed plane should appear in Items")
+    }
+
     func testThreePointsCountsItsPicksAndSwitchingResets() throws {
         let (app, window) = appWithCylinder()
 

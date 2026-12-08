@@ -1,7 +1,8 @@
 # Localization
 
 The app is written in English and translated into German (`de`), Spanish
-(`es`), French (`fr`), Japanese (`ja`), Korean (`ko`) and Simplified Chinese
+(`es`), French (`fr`), Italian (`it`, added 2026-12-08 after a request from
+the field), Japanese (`ja`), Korean (`ko`) and Simplified Chinese
 (`zh-Hans`). iOS, iPadOS and macOS pick the language from the system or the
 per-app language setting; there is no picker in the app. The web app
 (openshape-cloud) uses the same translations and has its own picker in

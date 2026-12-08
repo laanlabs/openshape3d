@@ -21,6 +21,20 @@ final class Renderer: NSObject, MTKViewDelegate {
     /// area (`ViewportSafeArea`). Set by the viewport coordinator, which picks
     /// and projects with this same value; offscreen captures stay centred.
     var centerOffset: SIMD2<Float> = .zero
+    /// The workspace follows Settings ▸ Theme: a dark backdrop in dark mode
+    /// (asked for from the field more than once — the bars went dark, the
+    /// workspace did not). Thumbnails, screenshots and Visualization's
+    /// environments keep their own backdrops.
+    var darkWorkspace = false
+
+    /// A near-black neutral line (sketch geometry, a section outline) drawn
+    /// over a dark backdrop would vanish: it becomes near-white there.
+    static func lineColor(_ color: SIMD4<Float>, onDark: Bool) -> SIMD4<Float> {
+        guard onDark else { return color }
+        let high = max(color.x, color.y, color.z), low = min(color.x, color.y, color.z)
+        guard high < 0.4, high - low < 0.12 else { return color }
+        return SIMD4(0.88, 0.90, 0.93, color.w)
+    }
     var scene = ViewportScene()
 
     private let cache = GPUResourceCache()
@@ -353,7 +367,9 @@ final class Renderer: NSObject, MTKViewDelegate {
             for batch in scene.sketchLines where !batch.segments.isEmpty {
                 var body = BodyUniforms()
                 body.modelMatrix = matrix_identity_float4x4
-                body.baseColor = batch.color
+                body.baseColor = Self.lineColor(
+                    batch.color,
+                    onDark: frame.backgroundTop.x + frame.backgroundTop.y + frame.backgroundTop.z < 1.2)
                 body.lineHalfWidthPx = Self.sketchStrokeWidthPixels / 2
                 let length = batch.segments.count * MemoryLayout<SIMD3<Float>>.stride
                 guard let buffer = batch.segments.withUnsafeBytes({ raw in
@@ -829,6 +845,7 @@ final class Renderer: NSObject, MTKViewDelegate {
 
     private func makeFrameUniforms(viewportSize: CGSize? = nil) -> FrameUniforms {
         // An explicit size is an offscreen capture: no palette sits over it.
+        let isOffscreen = viewportSize != nil
         let centerOffset = viewportSize == nil ? self.centerOffset : .zero
         let viewportSize = viewportSize ?? self.viewportSize
         let aspect = Float(viewportSize.width / max(viewportSize.height, 1))
@@ -850,6 +867,10 @@ final class Renderer: NSObject, MTKViewDelegate {
         frame.groundColor = SIMD4(0.62, 0.60, 0.58, 1)
         frame.backgroundTop = SIMD4(0.94, 0.95, 0.97, 1)
         frame.backgroundBottom = SIMD4(0.82, 0.84, 0.88, 1)
+        if darkWorkspace, !isOffscreen {
+            frame.backgroundTop = SIMD4(0.17, 0.18, 0.20, 1)
+            frame.backgroundBottom = SIMD4(0.09, 0.10, 0.12, 1)
+        }
         if let lighting = scene.visualization {
             // Visualization: a world-fixed sun and the environment's colours.
             frame.keyLightDirection = SIMD4(lighting.lightDirection, 0)

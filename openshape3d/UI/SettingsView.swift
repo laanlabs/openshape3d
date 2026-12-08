@@ -144,6 +144,18 @@ struct SettingsView: View {
                     }
                 }
 
+                // Only where a Pencil exists.
+                if UIDevice.current.userInterfaceIdiom == .pad {
+                    Section {
+                        Toggle("Draw with Apple Pencil Only", isOn: $settings.pencilOnlyDrawing)
+                            .accessibilityIdentifier("SettingsPencilOnlyDrawing")
+                    } header: {
+                        Text("Apple Pencil")
+                    } footer: {
+                        Text("While sketching, the Pencil draws and a finger drag moves the view. Off, a finger draws until the Pencil is first used.")
+                    }
+                }
+
                 Section {
                     Picker("Navigation Preset", selection: $settings.navigationPreset) {
                         ForEach(NavigationPreset.allCases, id: \.self) { Text($0.title).tag($0) }

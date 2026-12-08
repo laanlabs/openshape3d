@@ -125,6 +125,24 @@ nonisolated struct TurntableCamera: Sendable, Equatable {
         distance = min(max(distance / scale, 0.05), max(Self.maxZoomDistance, distance))
     }
 
+    /// Zoom that keeps the model under a screen point where it is: the point
+    /// between two pinching fingers, or the mouse pointer. `offset` is that
+    /// point measured from the centre of the view, in points (y down).
+    mutating func zoom(scale: Float, keeping offset: CGSize, viewportSize: CGSize) {
+        let before = distance
+        zoom(scale: scale)
+        guard before > 0, viewportSize.height > 0 else { return }
+        // The world point under `offset` at the target's depth sits
+        // `offset · worldPerPixel` from the target. Zooming scales that by
+        // distance / before, so the target moves by the rest.
+        let worldPerPixel = 2 * before * tan(fovY * 0.5) / Float(viewportSize.height)
+        let view = viewMatrix
+        let right = SIMD3(view.columns.0.x, view.columns.1.x, view.columns.2.x)
+        let up = SIMD3(view.columns.0.y, view.columns.1.y, view.columns.2.y)
+        let keep = 1 - distance / before
+        target += (right * Float(offset.width) - up * Float(offset.height)) * worldPerPixel * keep
+    }
+
     /// Ray through a screen point (points, UIKit top-left origin).
     /// Orthographic needs no special branch: the inverse view-projection is
     /// affine (w stays 1), so unprojected near/far points yield parallel rays

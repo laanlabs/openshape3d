@@ -189,7 +189,19 @@ struct ProjectGalleryView: View {
                 // DEBUG only: test/screenshot hooks must not ship in the
                 // release binary (2026-08-25 review / readiness audit §5).
                 #if DEBUG
-                if ProcessInfo.processInfo.environment["OS3D_FRESH"] != nil {
+                if let file = ProcessInfo.processInfo.environment["OS3D_DEBUG_OPEN_ARCHIVE"] {
+                    // Triage: open the design attached to a bug report
+                    // (scripts/bug_reports.py fetch) exactly as Import would.
+                    if let data = try? Data(contentsOf: URL(fileURLWithPath: file)),
+                       let archive = ProjectArchive.decode(data) {
+                        let project = archive.remappingAllUUIDs().insert(
+                            into: modelContext, name: "Report " + (archive.name.isEmpty ? "design" : archive.name))
+                        try? modelContext.save()
+                        path.append(project.persistentModelID)
+                    } else {
+                        NSLog("OS3D_DEBUG_OPEN_ARCHIVE: unreadable archive at %@", file)
+                    }
+                } else if ProcessInfo.processInfo.environment["OS3D_FRESH"] != nil {
                     // always a clean design (test isolation); OS3D_FRESH_NAME
                     // titles it, so a staged screenshot is not "Untitled 64"
                     createProject(named: ProcessInfo.processInfo.environment["OS3D_FRESH_NAME"])
@@ -827,7 +839,7 @@ extension ProjectGalleryView {
                                      environment: [String: String]) -> Bool {
         #if DEBUG
         if environment["OS3D_WELCOME"] != nil { return true }
-        for hook in ["OS3D_FRESH", "OS3D_AUTO_OPEN", "OS3D_RESET_STORE"]
+        for hook in ["OS3D_FRESH", "OS3D_AUTO_OPEN", "OS3D_RESET_STORE", "OS3D_DEBUG_OPEN_ARCHIVE"]
         where environment[hook] != nil { return false }
         #endif
         return !hasSeenWelcome
@@ -840,7 +852,7 @@ extension ProjectGalleryView {
         var hookActive = false
         #if DEBUG
         let environment = ProcessInfo.processInfo.environment
-        hookActive = ["OS3D_FRESH", "OS3D_AUTO_OPEN", "OS3D_RESET_STORE"].contains { environment[$0] != nil }
+        hookActive = ["OS3D_FRESH", "OS3D_AUTO_OPEN", "OS3D_RESET_STORE", "OS3D_DEBUG_OPEN_ARCHIVE"].contains { environment[$0] != nil }
         #endif
         let settings = AppSettings.shared
         let last = settings.lastOpenedDesign.flatMap { date in projects.first { $0.createdAt == date } }

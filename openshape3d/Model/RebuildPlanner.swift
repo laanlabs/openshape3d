@@ -35,6 +35,15 @@ struct RebuildPlan {
 
 enum RebuildPlanner {
 
+    /// Whether a replay that reported errors may NOT replace a body: the
+    /// document holds a solid and the replay made something that encloses
+    /// nothing. Reported from the field: a design whose near-degenerate
+    /// fillet replays as an open surface lost that body to every rebuild,
+    /// whatever was being edited.
+    static func keepsExistingSolid(existingVolume: Double, replayedVolume: Double) -> Bool {
+        existingVolume > 1e-9 && replayedVolume <= 1e-9
+    }
+
     /// Replay `editedGraph` and diff against `document`'s bodies.
     ///
     /// - `previousGraph`: the document's graph BEFORE the pending edit, so a
@@ -104,6 +113,15 @@ enum RebuildPlanner {
                 // no replace — no re-mint, no GPU rebuild, no undo noise. A node
                 // that actually ran minted a fresh revision and still replaces.
                 if existing.meshRevision == body.meshRevision { continue }
+                // A replay that failed part-way can hand back a body that
+                // is no longer a solid (an open surface where a blend lost a
+                // sliver face). The solid in the document is the better
+                // truth: the failed feature already carries its badge.
+                if !result.errors.isEmpty,
+                   Self.keepsExistingSolid(existingVolume: MeasureKit.volume(of: existing),
+                                           replayedVolume: MeasureKit.volume(of: body)) {
+                    continue
+                }
                 var after = body
                 after.name = existing.name
                 after.isHidden = existing.isHidden
