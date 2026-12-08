@@ -33,6 +33,9 @@ nonisolated struct ProjectArchive: Codable, Sendable {
     var rollbackIndex: Int?
     /// Items Manager folders (`[ItemFolder]` JSON); absent in older archives.
     var itemFolders: Data?
+    /// Bodies the person deleted that the history still produces (`[UUID]`
+    /// JSON); absent in older archives.
+    var deletedBodyIDs: Data?
     /// Pinned measurements (`[PinnedMeasurement]` JSON); absent in older archives.
     var pinnedMeasurements: Data?
     /// Saved drawings (`[SavedDrawing]` JSON); absent in older archives.
@@ -224,6 +227,7 @@ extension ProjectArchive {
         archive.thumbnail = project.thumbnail
         archive.rollbackIndex = project.rollbackIndex
         archive.itemFolders = project.itemFoldersData
+        archive.deletedBodyIDs = project.deletedBodyIDsData
         archive.pinnedMeasurements = project.pinnedMeasurementsData
         archive.drawings = project.drawingsData
         archive.visualization = project.visualizationData
@@ -278,6 +282,7 @@ extension ProjectArchive {
         project.thumbnail = thumbnail
         project.rollbackIndex = rollbackIndex
         project.itemFoldersData = itemFolders
+        project.deletedBodyIDsData = deletedBodyIDs
         project.pinnedMeasurementsData = pinnedMeasurements
         project.drawingsData = drawings
         project.visualizationData = visualization

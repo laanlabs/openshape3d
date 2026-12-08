@@ -228,6 +228,9 @@ final class ViewportGestureController: NSObject {
         }
     }
 
+    /// How many fingers the two-finger pan had at its last update.
+    private var twoFingerTouchCount = 0
+
     @objc private func handlePan(_ gesture: UIPanGestureRecognizer) {
         guard let view, let renderer else { return }
         let location = gesture.location(in: view)
@@ -235,7 +238,18 @@ final class ViewportGestureController: NSObject {
         case .began:
             beginInteractive()
             lastTwoFingerLocation = location
+            twoFingerTouchCount = gesture.numberOfTouches
         case .changed:
+            // The location is the middle of the touches, so it jumps by half
+            // the distance between the fingers when one lifts before the
+            // other. That jump is not a pan: start again from the new point
+            // (reported from the field as the view moving out of place when
+            // a two-finger scroll or a pinch ends).
+            guard gesture.numberOfTouches == twoFingerTouchCount else {
+                twoFingerTouchCount = gesture.numberOfTouches
+                lastTwoFingerLocation = location
+                return
+            }
             let delta = CGSize(
                 width: location.x - lastTwoFingerLocation.x,
                 height: location.y - lastTwoFingerLocation.y

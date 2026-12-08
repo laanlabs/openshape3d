@@ -6467,7 +6467,7 @@ final class EditorViewModel {
             }
             if !selection.isEmpty {
                 cancelTransientPicks()
-                commands.append(DeleteBodiesCommand(ids: selection, document: session.document))
+                commands.append(DeleteBodiesCommand(ids: selection, document: session.document, byUser: true))
             }
             guard !commands.isEmpty else { return }
             // Delete + dependent-feature rebuild in ONE undo step (S6). One
@@ -6487,7 +6487,7 @@ final class EditorViewModel {
         // Revert any transient preview first (the rotate preview mutates
         // transforms outside undo) so the delete captures clean state.
         cancelTransientPicks()
-        session.perform(DeleteBodiesCommand(ids: selection, document: session.document))
+        session.perform(DeleteBodiesCommand(ids: selection, document: session.document, byUser: true))
         selection.removeAll()
         // Clear any active extrude/face tool so its on-screen pill + pull arrow
         // disappear with the deleted body (they key off toolContext, not mode).
@@ -17596,7 +17596,7 @@ final class EditorViewModel {
         }
         let liveBodies = bodyIDs.filter { document.body(with: $0) != nil }
         if !liveBodies.isEmpty {
-            commands.append(DeleteBodiesCommand(ids: liveBodies, document: document))
+            commands.append(DeleteBodiesCommand(ids: liveBodies, document: document, byUser: true))
         }
         session.perform(CompositeCommand(title: L("Delete Folder"), commands: commands))
         session.save()
@@ -17741,7 +17741,7 @@ final class EditorViewModel {
             // cancel is a no-op outside its own mode, so unconditional is
             // safe.
             cancelTransientPicks()
-            session.perform(DeleteBodiesCommand(ids: [id], document: session.document))
+            session.perform(DeleteBodiesCommand(ids: [id], document: session.document, byUser: true))
             selection.remove(id)
             switch mode {
             case .editingPrimitive(let selected) where selected == id,

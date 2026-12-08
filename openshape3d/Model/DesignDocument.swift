@@ -31,6 +31,14 @@ nonisolated struct DesignDocument: Sendable {
     /// rows, mirroring the `PersistedBody` path.
     var features = FeatureGraph(nodes: [])
 
+    /// Bodies the history still produces that the person deleted. A rebuild
+    /// replays every feature, so without this list the next extrude or edit
+    /// would bring a deleted body back. Deleting adds to it and undo takes
+    /// it out again (`DeleteBodiesCommand`); `RebuildPlanner` never re-adds
+    /// a body listed here. Stored as one JSON column
+    /// (`Project.deletedBodyIDsData`).
+    var deletedFeatureBodyIDs: Set<BodyID> = []
+
     /// Phase D (Task A2) parametric variables. Ordered by creation; each resolves
     /// against earlier variables only (`VariableTable.resolve`). Empty for
     /// pre-Phase-D projects. Serialized per-row into `PersistedVariable` by

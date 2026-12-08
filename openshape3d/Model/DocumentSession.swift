@@ -797,6 +797,13 @@ final class DocumentSession {
                 unreadableRows.itemFolders = true
             }
         }
+        // Bodies the person deleted that the history still makes. A blob
+        // that will not decode is dropped: the worst case is the old
+        // behaviour, a deleted body returning on the next rebuild.
+        if let data = project.deletedBodyIDsData,
+           let ids = try? JSONDecoder().decode([UUID].self, from: data) {
+            loaded.deletedFeatureBodyIDs = Set(ids.map { BodyID(raw: $0) })
+        }
         if let data = project.pinnedMeasurementsData {
             if let pins = try? JSONDecoder().decode([PinnedMeasurement].self, from: data) {
                 loaded.pinnedMeasurements = pins
@@ -923,22 +930,31 @@ final class DocumentSession {
         Task.detached(priority: .utility) { [weak self] in
             var counter: UInt64 = 1
             var scratch = EvalCache()
-            let errors = features.evaluate(
+            let result = features.evaluate(
                 sketches: sketches,
                 planes: planes,
                 naming: naming,
                 nextRevision: { counter &+= 1; return counter },
                 cache: &scratch
-            ).errors
-            await self?.adoptLoadEvalErrors(errors, generation: generation)
+            )
+            await self?.adoptLoadEvalErrors(result.errors, produced: Set(result.bodies.map(\.id)),
+                                            generation: generation)
         }
     }
 
     /// The main-actor half of `scheduleLoadEvalRefresh`: keep the replay's
     /// errors only if no edit has happened since it was scheduled.
-    private func adoptLoadEvalErrors(_ errors: [FeatureID: FeatureError], generation: Int) {
+    private func adoptLoadEvalErrors(_ errors: [FeatureID: FeatureError], produced: Set<BodyID>,
+                                     generation: Int) {
         guard changeCount == generation else { return }
         lastEvalErrors = errors
+        // A design saved before deleted bodies were remembered: a body the
+        // history makes that the saved design does not hold was deleted by
+        // the person, so it must not return on the next rebuild.
+        let missing = produced.subtracting(document.bodies.map(\.id))
+        if !missing.isSubset(of: document.deletedFeatureBodyIDs) {
+            document.deletedFeatureBodyIDs.formUnion(missing)
+        }
     }
 
     /// Recompute `lastEvalErrors` WITHOUT touching any body: replay the
@@ -1257,6 +1273,14 @@ final class DocumentSession {
             let folders = ItemFolderTree(document.itemFolders).pruned(to: document.itemKeys)
             let data = folders.isEmpty ? nil : try? JSONEncoder().encode(folders)
             if project.itemFoldersData != data { project.itemFoldersData = data }
+        }
+        do {
+            // Only ids a feature still produces are worth keeping.
+            let produced = Set(document.features.nodes.flatMap(\.outputBodyIDs))
+            let ids = document.deletedFeatureBodyIDs.intersection(produced)
+                .map(\.raw).sorted { $0.uuidString < $1.uuidString }
+            let data = ids.isEmpty ? nil : try? JSONEncoder().encode(ids)
+            if project.deletedBodyIDsData != data { project.deletedBodyIDsData = data }
         }
         if !unreadableRows.pinnedMeasurements {
             let pins = document.pinnedMeasurements
