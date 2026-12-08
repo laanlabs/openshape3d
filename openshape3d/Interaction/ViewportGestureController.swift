@@ -21,6 +21,11 @@ protocol ViewportGestureDelegate: AnyObject {
     /// A tap with Shift held or not (Selection Extension, spec §8.1).
     func gestureTapped(at point: CGPoint, shift: Bool)
     func gestureDoubleTapped(at point: CGPoint)
+    /// Whether a mouse or trackpad click may act at once instead of waiting
+    /// to see if a second click follows. False while a double-click has a
+    /// meaning of its own that a first click would spoil (sketching: it ends
+    /// a line or a spline without placing a point).
+    func gestureAllowsImmediateClick() -> Bool
     /// Offered the one-finger drag at `.began`. Return true to claim it
     /// (gizmo drag, sketch stroke); false lets the camera orbit. `isPencil`
     /// distinguishes an Apple Pencil stroke from a finger so sketch mode can
@@ -82,11 +87,26 @@ final class ViewportGestureController: NSObject {
 
         let doubleTap = UITapGestureRecognizer(target: self, action: #selector(handleDoubleTap(_:)))
         doubleTap.numberOfTapsRequired = 2
+        doubleTap.delegate = self
+        doubleTapRecognizer = doubleTap
         view.addGestureRecognizer(doubleTap)
 
         let tap = UITapGestureRecognizer(target: self, action: #selector(handleTap(_:)))
         tap.require(toFail: doubleTap)
+        tap.delegate = self
+        tapRecognizer = tap
         view.addGestureRecognizer(tap)
+
+        // A mouse or trackpad click (the Mac, an iPad with a pointer). The
+        // tap above waits out the double-click interval before it acts —
+        // half a second in which nothing happens (#170: 0.6–0.8 s from
+        // releasing the button to the face lighting up). This one acts on
+        // the click itself and reads a second click as the double-click.
+        let click = UITapGestureRecognizer(target: self, action: #selector(handleClick(_:)))
+        click.allowedTouchTypes = [NSNumber(value: UITouch.TouchType.indirectPointer.rawValue)]
+        click.delegate = self
+        clickRecognizer = click
+        view.addGestureRecognizer(click)
 
         // Long-press = Select Through (spec §8.3). A held-still touch fires
         // before the pan's movement threshold, so drags stay unaffected.
@@ -281,7 +301,11 @@ final class ViewportGestureController: NSObject {
             let dy = translation.y - lastScrollTranslation.y
             lastScrollTranslation = translation
             let direction: CGFloat = AppSettings.shared.reverseZoom ? -1 : 1
-            renderer.camera.zoom(scale: Float(exp(dy * 0.01 * direction)))
+            // Toward the pointer, as every desktop CAD wheel does.
+            renderer.camera.zoom(
+                scale: Float(exp(dy * 0.01 * direction)),
+                keeping: offsetFromViewCentre(gesture.location(in: view), in: view, renderer: renderer),
+                viewportSize: view.bounds.size)
             redraw()
             cameraChanged?()
         default:
@@ -354,13 +378,35 @@ final class ViewportGestureController: NSObject {
         }
     }
 
+    /// `point` measured from the centre of the visible view (the projection
+    /// is centred on the strip the panels leave free).
+    private func offsetFromViewCentre(_ point: CGPoint, in view: UIView, renderer: Renderer) -> CGSize {
+        let size = view.bounds.size
+        let centre = CGPoint(x: size.width / 2 * (1 + CGFloat(renderer.centerOffset.x)),
+                             y: size.height / 2 * (1 - CGFloat(renderer.centerOffset.y)))
+        return CGSize(width: point.x - centre.x, height: point.y - centre.y)
+    }
+
     @objc private func handlePinch(_ gesture: UIPinchGestureRecognizer) {
-        guard let renderer else { return }
+        guard let view, let renderer else { return }
         switch gesture.state {
         case .began:
             beginInteractive()
         case .changed:
-            renderer.camera.zoom(scale: Float(gesture.scale))
+            // Zoom about the point between the fingers, so what is under them
+            // stays under them. Zooming about the middle of the view made the
+            // model slide away from an off-centre pinch (reported from the
+            // field as the model moving down the screen, and as the camera
+            // jumping to another part of the model). With one finger left the
+            // "point between" is that finger: zoom about the centre then.
+            if gesture.numberOfTouches != 1 {
+                renderer.camera.zoom(
+                    scale: Float(gesture.scale),
+                    keeping: offsetFromViewCentre(gesture.location(in: view), in: view, renderer: renderer),
+                    viewportSize: view.bounds.size)
+            } else {
+                renderer.camera.zoom(scale: Float(gesture.scale))
+            }
             gesture.scale = 1
             redraw()
             cameraChanged?()
@@ -377,6 +423,41 @@ final class ViewportGestureController: NSObject {
         // or the Mac; a bare finger tap never carries it.
         delegate?.gestureTapped(at: gesture.location(in: view),
                                 shift: gesture.modifierFlags.contains(.shift))
+    }
+
+    private weak var tapRecognizer: UITapGestureRecognizer?
+    private weak var doubleTapRecognizer: UITapGestureRecognizer?
+    private weak var clickRecognizer: UITapGestureRecognizer?
+    /// Set in shouldReceive: the touch the tap recognizers are looking at
+    /// comes from a mouse or trackpad.
+    private var tapTouchIsPointer = false
+    private var lastClick: (time: TimeInterval, point: CGPoint)?
+    /// The system's default double-click interval, and how far the pointer
+    /// may wander between the two clicks.
+    static let doubleClickInterval: TimeInterval = 0.5
+    static let doubleClickSlop: CGFloat = 6
+
+    /// Whether a click at `point`, `time` is the second of a double-click
+    /// that began with `last`.
+    static func isDoubleClick(last: (time: TimeInterval, point: CGPoint)?,
+                              time: TimeInterval, point: CGPoint) -> Bool {
+        guard let last else { return false }
+        return time - last.time <= doubleClickInterval
+            && abs(point.x - last.point.x) <= doubleClickSlop
+            && abs(point.y - last.point.y) <= doubleClickSlop
+    }
+
+    @objc private func handleClick(_ gesture: UITapGestureRecognizer) {
+        guard let view else { return }
+        let point = gesture.location(in: view)
+        let now = ProcessInfo.processInfo.systemUptime
+        if Self.isDoubleClick(last: lastClick, time: now, point: point) {
+            lastClick = nil
+            delegate?.gestureDoubleTapped(at: point)
+        } else {
+            lastClick = (now, point)
+            delegate?.gestureTapped(at: point, shift: gesture.modifierFlags.contains(.shift))
+        }
     }
 
     @objc private func handleDoubleTap(_ gesture: UITapGestureRecognizer) {
@@ -420,6 +501,21 @@ extension ViewportGestureController: UIGestureRecognizerDelegate {
         if gestureRecognizer === orbitRecognizer {
             orbitTouchIsPencil = touch.type == .pencil
             if let view { orbitTouchDown = touch.location(in: view) }
+        }
+        if gestureRecognizer === tapRecognizer || gestureRecognizer === doubleTapRecognizer {
+            tapTouchIsPointer = touch.type == .indirectPointer
+        }
+        return true
+    }
+
+    /// A click is handled either by the click recognizer (at once) or by the
+    /// tap pair (after the double-click wait), never both.
+    func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
+        if gestureRecognizer === clickRecognizer {
+            return delegate?.gestureAllowsImmediateClick() ?? false
+        }
+        if gestureRecognizer === tapRecognizer || gestureRecognizer === doubleTapRecognizer {
+            return !(tapTouchIsPointer && (delegate?.gestureAllowsImmediateClick() ?? false))
         }
         return true
     }

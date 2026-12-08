@@ -370,6 +370,7 @@ final class AppSettings {
         static let footInchFormat = "os3d.footInchFormat"
         static let degreeFormat = "os3d.degreeFormat"
         static let reverseZoom = "os3d.reverseZoom"
+        static let pencilOnlyDrawing = "os3d.pencilOnlyDrawing"
         static let navigationPreset = "os3d.navigationPreset"
         static let showTouches = "os3d.tutorialShowTouches"
         static let showKeyPresses = "os3d.tutorialShowKeyPresses"
@@ -451,6 +452,12 @@ final class AppSettings {
     /// Settings ▸ Zoom: Reverse scroll direction (mouse wheel).
     var reverseZoom: Bool {
         didSet { defaults.set(reverseZoom, forKey: Key.reverseZoom) }
+    }
+    /// Settings ▸ Apple Pencil: only the Pencil draws in a sketch; a finger
+    /// drag moves the view. Off, that rule starts with the first Pencil
+    /// stroke of a session, so a finger can draw until then.
+    var pencilOnlyDrawing: Bool {
+        didSet { defaults.set(pencilOnlyDrawing, forKey: Key.pencilOnlyDrawing) }
     }
     /// Settings ▸ View Navigation: Navigation Presets.
     var navigationPreset: NavigationPreset {
@@ -569,6 +576,7 @@ final class AppSettings {
         footInchFormat = defaults.string(forKey: Key.footInchFormat).flatMap(FootInchFormat.init) ?? .decimal
         degreeFormat = defaults.string(forKey: Key.degreeFormat).flatMap(DegreeFormat.init) ?? .decimal
         reverseZoom = Self.storedBool(defaults, Key.reverseZoom) ?? false
+        pencilOnlyDrawing = Self.storedBool(defaults, Key.pencilOnlyDrawing) ?? false
         navigationPreset = defaults.string(forKey: Key.navigationPreset).flatMap(NavigationPreset.init) ?? .shapr3d
         toolPreviewOpacity = (defaults.object(forKey: Key.toolPreviewOpacity) as? Double)
             .map { min(max($0, 0.1), 1) } ?? Self.defaultToolPreviewOpacity

@@ -17,6 +17,70 @@ final class CameraTests: XCTestCase {
 
     // MARK: - Zoom
 
+    /// The world point a screen point shows, on the plane through the target
+    /// that faces the camera.
+    private func worldPoint(under point: CGPoint, camera: TurntableCamera,
+                            planeThrough anchor: SIMD3<Float>) -> SIMD3<Float> {
+        let ray = camera.ray(through: point, viewportSize: viewport)
+        let normal = simd_normalize(camera.position - camera.target)
+        let t = simd_dot(anchor - ray.origin, normal) / simd_dot(ray.direction, normal)
+        return ray.origin + ray.direction * t
+    }
+
+    /// A pinch away from the middle of the view keeps what is between the
+    /// fingers there (field reports: "the model keeps moving down the
+    /// screen", "the camera jumps to a part of the model").
+    func testZoomKeepsThePointUnderTheFingers() {
+        for projection in [CameraProjection.perspective(fovY: TurntableCamera.defaultFovY), .orthographic] {
+            var camera = TurntableCamera()
+            camera.projection = projection
+            camera.target = SIMD3(12, 3, -7)
+            camera.distance = 240
+            let finger = CGPoint(x: 780, y: 190)
+            let anchor = camera.target
+            let before = worldPoint(under: finger, camera: camera, planeThrough: anchor)
+
+            camera.zoom(scale: 1.6,
+                        keeping: CGSize(width: finger.x - viewport.width / 2,
+                                        height: finger.y - viewport.height / 2),
+                        viewportSize: viewport)
+
+            XCTAssertEqual(camera.distance, 240 / 1.6, accuracy: 1e-3)
+            let after = worldPoint(under: finger, camera: camera, planeThrough: anchor)
+            XCTAssertLessThan(simd_distance(before, after), 0.05, "\(projection)")
+        }
+    }
+
+    func testZoomAboutTheCentreLeavesTheTargetAlone() {
+        var camera = TurntableCamera()
+        camera.target = SIMD3(5, 6, 7)
+        camera.zoom(scale: 2, keeping: .zero, viewportSize: viewport)
+        XCTAssertEqual(camera.target, SIMD3(5, 6, 7))
+    }
+
+    func testNearBlackLinesTurnLightOnADarkWorkspace() {
+        let sketchLine = SIMD4<Float>(0.12, 0.13, 0.16, 1)
+        let blue = SIMD4<Float>(0.16, 0.55, 1.0, 0.72)
+        XCTAssertEqual(Renderer.lineColor(sketchLine, onDark: false), sketchLine)
+        XCTAssertGreaterThan(Renderer.lineColor(sketchLine, onDark: true).x, 0.8)
+        XCTAssertEqual(Renderer.lineColor(sketchLine, onDark: true).w, 1)
+        XCTAssertEqual(Renderer.lineColor(blue, onDark: true), blue, "a coloured line keeps its colour")
+    }
+
+    /// #170: a mouse click acts at once, and a second click close by within
+    /// the double-click interval is the double-click.
+    func testASecondClickNearbyAndSoonIsADoubleClick() {
+        let first = (time: TimeInterval(10), point: CGPoint(x: 100, y: 100))
+        XCTAssertTrue(ViewportGestureController.isDoubleClick(
+            last: first, time: 10.3, point: CGPoint(x: 103, y: 98)))
+        XCTAssertFalse(ViewportGestureController.isDoubleClick(
+            last: first, time: 10.6, point: CGPoint(x: 100, y: 100)), "too late")
+        XCTAssertFalse(ViewportGestureController.isDoubleClick(
+            last: first, time: 10.2, point: CGPoint(x: 120, y: 100)), "somewhere else")
+        XCTAssertFalse(ViewportGestureController.isDoubleClick(
+            last: nil, time: 10.2, point: CGPoint(x: 100, y: 100)))
+    }
+
     /// `fit` sets distance directly, so a metre-scale model fits from beyond
     /// the old 2000 mm pinch cap — and a pinch-OUT then snapped the camera IN
     /// (a 1 m wheel jumped 1.29× closer on every zoom-out).

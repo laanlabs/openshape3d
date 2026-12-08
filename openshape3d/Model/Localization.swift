@@ -120,7 +120,7 @@ nonisolated enum Localization {
     nonisolated(unsafe) static var table: [String: String] = [:]
 
     /// The languages the app is translated into, as BCP 47 tags.
-    static let languages = ["en", "de", "es", "fr", "ja", "ko", "zh-Hans"]
+    static let languages = ["en", "de", "es", "fr", "it", "ja", "ko", "zh-Hans"]
 
     /// The language in use, as one of `languages`.
     nonisolated(unsafe) static var language: String = {
