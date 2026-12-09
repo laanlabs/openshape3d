@@ -8732,6 +8732,8 @@ final class EditorViewModel {
         var extraProfiles: [(profile: Profile, holes: [Profile])] = []
         /// Entities already chained into the sweep path (tap order).
         var sweepPathEntityIDs: [UUID] = []
+        /// The exact helix a Helix sweep follows (nil for a drawn path).
+        var sweepHelix: HelixSpec?
         /// Ordered loft sections (seeded with the armed profile; taps append).
         var loftProfiles: [(profile: Profile, holes: [Profile], plane: SketchPlane, sketchID: SketchID)] = []
         /// Boolean badge: manual result override (auto = sample-point rules).
@@ -9055,7 +9057,8 @@ final class EditorViewModel {
                 profile: context.profile,
                 holes: context.holes,
                 in: context.plane,
-                alongPath: spine
+                alongPath: spine,
+                helix: context.sweepHelix
             )
         case .loft:
             mesh = KernelOps.loft(
@@ -10105,6 +10108,7 @@ final class EditorViewModel {
                 : segment
         }
         context.sweepPathEntityIDs.append(hit.entity.id)
+        context.sweepHelix = nil
         context.kind = .sweep(spine: spine)
         rebuildToolPreview(&context)
         toolContext = context
@@ -10257,27 +10261,107 @@ final class EditorViewModel {
 
     // MARK: - Helix (plan §B16, spec §1.17 minimal: a helix drives a sweep)
 
-    /// "Helix" in the extrude bar: sweep the armed profile along a generated
-    /// helical spine (coiling up the sketch-plane normal, starting at the
-    /// profile centroid) and commit immediately.
-    func commitHelixSweep(radius: Double, pitch: Double, turns: Double) {
+    /// One line the Helix sheet offers to coil about.
+    struct HelixAxisOption: Identifiable, Equatable {
+        let id: String
+        let title: String
+        let axis: HelixKit.Axis
+        /// Set when the axis is a fixed line (a shaft): the radius is the
+        /// profile's distance from it, shown but not editable.
+        let fixedRadius: Double?
+        /// The radius the sheet proposes when this axis is chosen.
+        let suggestedRadius: Double?
+        /// Run along the axis the other way by default (toward the shaft's
+        /// far end), before the person's own Reverse toggle.
+        let reversedByDefault: Bool
+    }
+
+    /// The axes the armed profile can coil about, the likeliest first: a
+    /// cylinder whose axis lies in the sketch plane (the profile is a thread
+    /// section beside a shaft), then the sketch's own two directions, then
+    /// the sketch normal (a spring standing on the sketch).
+    func helixAxisOptions() -> [HelixAxisOption] {
+        guard let context = toolContext else { return [] }
+        let plane = context.plane
+        let centroid = context.profile.centroid
+        let unit = AppSettings.shared.unit
+        var options: [(distance: Double, option: HelixAxisOption)] = []
+        for body in session.document.bodies where !body.isHidden {
+            guard let brep = body.brep else { continue }
+            for info in OCCTKernel.faceInfo(brep) {
+                guard case .cylindrical(let faceRadius)? = info.signature?.kind else { continue }
+                let point = body.transform.applying(to: info.centroid)
+                let direction = simd_normalize(body.transform.rotation.act(info.normal))
+                guard let line = Self.helixLine(axisPoint: point, axisDirection: direction, in: plane)
+                else { continue }
+                let radius = HelixKit.distance(from: centroid, toLineThrough: line.point,
+                                               direction: line.direction)
+                guard radius > 1e-6 else { continue }
+                // One entry per axis, however many faces share it.
+                let key = String(format: "%.3f/%.3f/%.3f/%.3f", line.point.x, line.point.y,
+                                 abs(line.direction.x), abs(line.direction.y))
+                guard !options.contains(where: { $0.option.id == key }) else { continue }
+                // Rise toward the middle of the shaft, away from the end the
+                // profile was drawn at.
+                let toMiddle = simd_dot(line.point - centroid, line.direction)
+                options.append((radius, HelixAxisOption(
+                    id: key,
+                    title: String(format: LFormat("Cylinder ⌀ %@"), unit.lengthString(fromMM: faceRadius * 2)),
+                    axis: .line(point: line.point, direction: line.direction),
+                    fixedRadius: radius, suggestedRadius: radius,
+                    reversedByDefault: toMiddle < 0)))
+            }
+        }
+        var result = options.sorted { $0.distance < $1.distance }.prefix(3).map(\.option)
+        func offset(_ direction: SIMD2<Double>) -> Double? {
+            let d = HelixKit.distance(from: centroid, toLineThrough: .zero, direction: direction)
+            return d > 1e-6 ? d : nil
+        }
+        result.append(HelixAxisOption(
+            id: "vertical", title: L("Vertical in Sketch"), axis: .inSketch(direction: SIMD2(0, 1)),
+            fixedRadius: nil, suggestedRadius: offset(SIMD2(0, 1)), reversedByDefault: false))
+        result.append(HelixAxisOption(
+            id: "horizontal", title: L("Horizontal in Sketch"), axis: .inSketch(direction: SIMD2(1, 0)),
+            fixedRadius: nil, suggestedRadius: offset(SIMD2(1, 0)), reversedByDefault: false))
+        result.append(HelixAxisOption(
+            id: "perpendicular", title: L("Out of Sketch"), axis: .perpendicular,
+            fixedRadius: nil, suggestedRadius: nil, reversedByDefault: false))
+        return result
+    }
+
+    /// A world axis as a plane-local line, or nil unless it lies IN the
+    /// plane (within a hundredth of a millimetre and a tenth of a degree).
+    nonisolated static func helixLine(
+        axisPoint: SIMD3<Double>, axisDirection: SIMD3<Double>, in plane: SketchPlane
+    ) -> (point: SIMD2<Double>, direction: SIMD2<Double>)? {
+        let normal = simd_normalize(plane.normal)
+        guard abs(simd_dot(axisDirection, normal)) < 0.002,
+              abs(simd_dot(axisPoint - plane.origin, normal)) < 0.01
+        else { return nil }
+        let direction = SIMD2(simd_dot(axisDirection, plane.xAxis), simd_dot(axisDirection, plane.yAxis))
+        guard simd_length(direction) > 1e-9 else { return nil }
+        return (plane.toLocal(axisPoint), simd_normalize(direction))
+    }
+
+    /// "Helix" in the extrude bar: sweep the armed profile along an exact
+    /// helix that starts at the profile and coils about `axis`, and commit
+    /// immediately.
+    func commitHelixSweep(axis: HelixKit.Axis = .perpendicular, radius: Double,
+                          pitch: Double, turns: Double, reversed: Bool = false) {
         guard var context = toolContext, case .extrude = context.kind else { return }
         guard radius > 1e-6, turns > 1e-3, abs(pitch) > 1e-9 else {
             errorMessage = L("Helix needs a positive radius, pitch, and turns.")
             return
         }
-        // Center the coil so the spine STARTS at the profile centroid — the
-        // profile rides the helix (Shapr3D: profile at the path start).
-        let center = context.profile.centroid - SIMD2(radius, 0)
-        let spine = HelixKit.path(
-            radius: radius, pitch: pitch, turns: turns,
-            center: center, in: context.plane
-        )
-        guard spine.count >= 2 else {
+        guard let helix = HelixKit.spec(
+            centroid: context.profile.centroid, in: context.plane, axis: axis,
+            radius: radius, pitch: pitch, turns: turns, reversed: reversed)
+        else {
             errorMessage = L("The helix parameters produced no path.")
             return
         }
-        context.kind = .sweep(spine: spine)
+        context.kind = .sweep(spine: helix.sampledSpine(perTurn: 48))
+        context.sweepHelix = helix
         context.sweepPathEntityIDs = []
         rebuildToolPreview(&context)
         guard context.preview != nil else {
@@ -18198,7 +18282,7 @@ final class EditorViewModel {
                 plane: PlaneRef(source: .sketch(sketchID)),
                 spine: spine.map { PointWrapper($0) },
                 boolean: boolean,
-                helix: nil          // the interactive tool sweeps a drawn polyline
+                helix: context.sweepHelix   // nil for a drawn path
             ),
             outputBodyIDs: outputBodyIDs
         )

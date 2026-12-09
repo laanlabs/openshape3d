@@ -16333,6 +16333,53 @@
         }
       }
     },
+    "Cylinder ⌀ %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zylinder ⌀ %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cilindro ⌀ %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cylindre ⌀ %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cilindro ⌀ %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "円柱 ⌀ %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "원통 ⌀ %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "圆柱 ⌀ %@"
+          }
+        }
+      }
+    },
     "Daylight" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -27020,6 +27067,53 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Orizzontale / Verticale"
+          }
+        }
+      }
+    },
+    "Horizontal in Sketch" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waagerecht in der Skizze"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Horizontal en el boceto"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Horizontal dans l’esquisse"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Orizzontale nello schizzo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スケッチ内で水平"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "스케치 안에서 수평"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "草图内水平"
           }
         }
       }
@@ -39386,6 +39480,53 @@
         }
       }
     },
+    "Out of Sketch" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus der Skizze heraus"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hacia fuera del boceto"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hors de l’esquisse"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fuori dallo schizzo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スケッチから垂直"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "스케치 바깥 방향"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "垂直于草图"
+          }
+        }
+      }
+    },
     "Outline deviation" : {
       "localizations" : {
         "es" : {
@@ -45451,6 +45592,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mostra nella barra laterale Elementi"
+          }
+        }
+      }
+    },
+    "Reverse Direction" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Richtung umkehren"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invertir dirección"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inverser la direction"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inverti direzione"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "方向を反転"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "방향 반전"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "反转方向"
           }
         }
       }
@@ -59428,6 +59615,52 @@
         }
       }
     },
+    "The helix starts at the profile and turns about this axis. For a thread, draw the profile on a plane through the middle of the shaft." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Helix beginnt am Profil und dreht sich um diese Achse. Für ein Gewinde zeichnest du das Profil auf einer Ebene durch die Mitte des Schafts."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La hélice empieza en el perfil y gira alrededor de este eje. Para una rosca, dibuja el perfil en un plano que pase por el centro del vástago."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’hélice part du profil et tourne autour de cet axe. Pour un filetage, dessinez le profil sur un plan passant par le milieu de la tige."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’elica parte dal profilo e gira attorno a questo asse. Per una filettatura, disegna il profilo su un piano che passa per il centro del gambo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ヘリックスはプロファイルから始まり、この軸のまわりを回ります。ねじ山を作るには、軸の中心を通る平面にプロファイルを描きます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "나선은 프로파일에서 시작해 이 축을 중심으로 돕니다. 나사산을 만들려면 축의 가운데를 지나는 평면에 프로파일을 그리세요."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "螺旋线从轮廓开始，绕此轴旋转。要制作螺纹，请在穿过轴杆中心的平面上绘制轮廓。"
+          }
+        }
+      }
+    },
     "The helix sweep produced no geometry." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -64941,6 +65174,53 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verticale"
+          }
+        }
+      }
+    },
+    "Vertical in Sketch" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Senkrecht in der Skizze"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vertical en el boceto"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vertical dans l’esquisse"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verticale nello schizzo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スケッチ内で垂直"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "스케치 안에서 수직"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "草图内垂直"
           }
         }
       }

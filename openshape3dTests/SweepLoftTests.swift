@@ -430,4 +430,77 @@ final class SweepLoftTests: XCTestCase {
             .min() ?? 0
         XCTAssertGreaterThan(minRadial, 1.5)
     }
+
+    // MARK: - Helix about an axis in the sketch (a thread beside a shaft)
+
+    /// Reported from the field: a thread profile drawn beside a bolt's shaft
+    /// could only coil about the sketch normal, across the shaft. The helix
+    /// now starts at the profile and turns about a line in the sketch.
+    func testAHelixAboutAShaftStartsAtTheProfileAndKeepsItsRadius() throws {
+        // Front plane (x right, y up); a shaft up the y axis; the thread
+        // section 4 mm out, 10 mm up.
+        let front = SketchPlane(origin: .zero, xAxis: SIMD3(1, 0, 0), yAxis: SIMD3(0, 1, 0))
+        let helix = try XCTUnwrap(HelixKit.spec(
+            centroid: SIMD2(4, 10), in: front,
+            axis: .line(point: SIMD2(0, 0), direction: SIMD2(0, 1)),
+            radius: 99, pitch: 1.5, turns: 4))
+        XCTAssertEqual(helix.radius, 4, accuracy: 1e-12, "the radius is the distance to the shaft")
+        XCTAssertEqual(simd_length(helix.point(at: 0) - SIMD3(4, 10, 0)), 0, accuracy: 1e-12)
+        XCTAssertEqual(simd_length(helix.axisDirection - SIMD3(0, 1, 0)), 0, accuracy: 1e-12)
+        let end = helix.point(at: 2 * .pi * 4)
+        XCTAssertEqual(end.y, 16, accuracy: 1e-9, "four turns of 1.5 rise 6")
+        XCTAssertEqual((end.x * end.x + end.z * end.z).squareRoot(), 4, accuracy: 1e-9)
+
+        let down = try XCTUnwrap(HelixKit.spec(
+            centroid: SIMD2(4, 10), in: front,
+            axis: .line(point: SIMD2(0, 0), direction: SIMD2(0, 1)),
+            radius: 99, pitch: 1.5, turns: 4, reversed: true))
+        XCTAssertEqual(down.point(at: 2 * .pi * 4).y, 4, accuracy: 1e-9)
+
+        XCTAssertNil(HelixKit.spec(
+            centroid: SIMD2(0, 10), in: front,
+            axis: .line(point: SIMD2(0, 0), direction: SIMD2(0, 1)),
+            radius: 1, pitch: 1, turns: 1), "a profile on the axis has no helix")
+    }
+
+    func testAFreeAxisInTheSketchSitsTheRadiusAwayTowardTheOrigin() throws {
+        let front = SketchPlane(origin: .zero, xAxis: SIMD3(1, 0, 0), yAxis: SIMD3(0, 1, 0))
+        let right = try XCTUnwrap(HelixKit.spec(
+            centroid: SIMD2(7, 2), in: front, axis: .inSketch(direction: SIMD2(0, 1)),
+            radius: 3, pitch: 1, turns: 1))
+        XCTAssertEqual(right.axisPoint.x, 4, accuracy: 1e-12)
+        let left = try XCTUnwrap(HelixKit.spec(
+            centroid: SIMD2(-7, 2), in: front, axis: .inSketch(direction: SIMD2(0, 1)),
+            radius: 3, pitch: 1, turns: 1))
+        XCTAssertEqual(left.axisPoint.x, -4, accuracy: 1e-12)
+    }
+
+    /// The other half of the report: the section turned over along the
+    /// coil. On a helix the section keeps one attitude to the axis, and the
+    /// solid is section area × helix length whichever side of the axis the
+    /// profile was drawn on.
+    func testAThreadSectionDoesNotRollAndEnclosesAreaTimesLength() throws {
+        let front = SketchPlane(origin: .zero, xAxis: SIMD3(1, 0, 0), yAxis: SIMD3(0, 1, 0))
+        for side in [1.0, -1.0] {
+            let centre = SIMD2(4 * side, 0)
+            let profile = squareProfile(center: centre, halfSize: 0.3)
+            let helix = try XCTUnwrap(HelixKit.spec(
+                centroid: profile.centroid, in: front,
+                axis: .line(point: .zero, direction: SIMD2(0, 1)),
+                radius: 0, pitch: 1.5, turns: 5))
+            let (frames, _) = HelixKit.frames(for: helix, in: front)
+            let axial = frames.map { simd_dot($0.v, SIMD3(0, 1, 0)) }
+            XCTAssertEqual(axial.max()!, axial.min()!, accuracy: 1e-9, "the section never rolls")
+            for frame in frames {
+                // sketch x stays radial all the way round
+                let radial = simd_normalize(SIMD3(frame.point.x, 0, frame.point.z))
+                XCTAssertEqual(abs(simd_dot(frame.u, radial)), 1, accuracy: 1e-9)
+            }
+            let mesh = KernelOps.sweep(profile: profile, in: front, alongPath: [], helix: helix)
+            XCTAssertTrue(mesh.isWatertight)
+            let want = 0.36 * helix.length
+            XCTAssertEqual(volume(of: mesh), want, accuracy: want * 0.01,
+                           "outward-facing, on the \(side > 0 ? "right" : "left") of the shaft")
+        }
+    }
 }

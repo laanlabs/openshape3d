@@ -2244,7 +2244,8 @@ nonisolated extension FeatureGraph {
         let spinePts = spine.map(\.point)   // WORLD-space 3D points
         // The render mesh follows the sampled polyline either way; the B-rep
         // follows the EXACT helix when the node carries one (`HelixSpec`).
-        let mesh = SweepLoftKit.sweep(profile: outer, holes: holes, in: plane, alongPath: spinePts)
+        let mesh = SweepLoftKit.sweep(profile: outer, holes: holes, in: plane, alongPath: spinePts,
+                                      helix: helix)
         var brep: BRepHandle? = nil
         var names: [Int: ElementName] = [:]
         if OCCTKernel.useOCCTAsSourceOfTruth {

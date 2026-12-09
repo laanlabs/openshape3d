@@ -31,9 +31,14 @@ nonisolated enum SweepLoftKit {
         profile: Profile,
         holes: [Profile] = [],
         in plane: SketchPlane,
-        alongPath spine: [SIMD3<Double>]
+        alongPath spine: [SIMD3<Double>],
+        helix: HelixSpec? = nil
     ) -> Euclid.Mesh {
-        let spine = deduplicated(spine)
+        // An exact helix brings its own frames (the section keeps its
+        // attitude to the axis, as the B-rep's does); the polyline then only
+        // says where the helix was sampled for callers without the spec.
+        let helixFrames = helix.map { HelixKit.frames(for: $0, in: plane) }
+        let spine = helixFrames.map { $0.frames.map(\.point) } ?? deduplicated(spine)
         guard spine.count >= 2, profile.loop.count >= 3 else {
             return Euclid.Mesh([])
         }
@@ -50,8 +55,11 @@ nonisolated enum SweepLoftKit {
         // profile-with-holes triangulated in the end frames.
         let outer = Profile.signedArea(profile.loop) < 0 ? Array(profile.loop.reversed()) : profile.loop
         let holesCW = holeLoops.map { Profile.signedArea($0) > 0 ? Array($0.reversed()) : $0 }
-        let frames = sweepFrames(in: plane, along: spine)
+        let frames = helixFrames?.frames ?? sweepFrames(in: plane, along: spine)
         guard frames.count >= 2 else { return Euclid.Mesh([]) }
+        // A section that travels AGAINST its plane normal is seen from
+        // behind: every face it makes must be wound the other way.
+        let mirrored = helixFrames?.mirrored ?? false
 
         var polygons: [Euclid.Polygon] = []
         func walls(_ loop: [SIMD2<Double>]) {
@@ -60,7 +68,8 @@ nonisolated enum SweepLoftKit {
             for i in 0..<(rings.count - 1) {
                 for j in 0..<n {
                     let k = (j + 1) % n
-                    let quad = [rings[i][j], rings[i][k], rings[i + 1][k], rings[i + 1][j]]
+                    var quad = [rings[i][j], rings[i][k], rings[i + 1][k], rings[i + 1][j]]
+                    if mirrored { quad.reverse() }
                     if let polygon = Euclid.Polygon(quad.map { Vector($0.x, $0.y, $0.z) }) {
                         polygons.append(polygon)
                     } else {
@@ -82,7 +91,7 @@ nonisolated enum SweepLoftKit {
         for (frame, flip) in [(frames[0], true), (frames[frames.count - 1], false)] {
             for t in stride(from: 0, to: triangles.count - 2, by: 3) {
                 var pts = [triangles[t], triangles[t + 1], triangles[t + 2]].map { frame.place(vertices[$0]) }
-                if flip { pts.reverse() }             // the start cap faces back along the spine
+                if flip != mirrored { pts.reverse() } // the start cap faces back along the spine
                 if let polygon = Euclid.Polygon(pts.map { Vector($0.x, $0.y, $0.z) }) {
                     polygons.append(polygon)
                 }
@@ -486,6 +495,104 @@ nonisolated enum HelixKit {
     }
 }
 
+nonisolated extension HelixKit {
+
+    /// Which line a helix coils about, relative to the profile's sketch.
+    enum Axis: Equatable, Sendable {
+        /// The sketch-plane normal: a coil standing on the sketch (a spring
+        /// from a wire section drawn flat). `radius` away from the profile.
+        case perpendicular
+        /// A line IN the sketch plane, parallel to the plane-local unit
+        /// `direction`, `radius` away from the profile on the side of the
+        /// sketch origin: the profile is a thread's cross-section.
+        case inSketch(direction: SIMD2<Double>)
+        /// A fixed line in the sketch plane (a shaft's own axis), through
+        /// the plane-local `point`. The radius is then the profile's
+        /// distance from it, not a free value.
+        case line(point: SIMD2<Double>, direction: SIMD2<Double>)
+    }
+
+    /// How far the profile's centroid is from a fixed in-sketch line.
+    static func distance(from centroid: SIMD2<Double>, toLineThrough point: SIMD2<Double>,
+                         direction: SIMD2<Double>) -> Double {
+        let d = simd_normalize(direction)
+        return abs(simd_dot(centroid - point, SIMD2(-d.y, d.x)))
+    }
+
+    /// The exact helix that starts AT the profile's centroid and coils about
+    /// `axis`, right-handed, rising `pitch` per turn along the axis
+    /// direction (`reversed` runs it the other way along the axis, still
+    /// right-handed, as a standard thread is). Nil when the profile sits on
+    /// the axis or a value is degenerate.
+    static func spec(
+        centroid: SIMD2<Double>, in plane: SketchPlane, axis: Axis,
+        radius: Double, pitch: Double, turns: Double, reversed: Bool = false
+    ) -> HelixSpec? {
+        guard turns > 1e-9, abs(pitch) > 1e-12 else { return nil }
+        let start = plane.toWorld(centroid)
+        var axisPoint: SIMD3<Double>
+        var direction: SIMD3<Double>
+        switch axis {
+        case .perpendicular:
+            guard radius > 1e-9 else { return nil }
+            axisPoint = plane.toWorld(centroid - SIMD2(radius, 0))
+            direction = simd_normalize(plane.normal)
+        case .inSketch(let d2):
+            guard radius > 1e-9, simd_length(d2) > 1e-12 else { return nil }
+            let d = simd_normalize(d2)
+            let across = SIMD2(-d.y, d.x)
+            // Toward the sketch origin's parallel; a profile already on that
+            // line gets its axis on the low side.
+            let side: Double = simd_dot(centroid, across) < -1e-9 ? -1 : 1
+            let foot = centroid - across * (side * radius)
+            axisPoint = plane.toWorld(foot)
+            direction = simd_normalize(plane.xAxis * d.x + plane.yAxis * d.y)
+        case .line(let point, let d2):
+            guard simd_length(d2) > 1e-12 else { return nil }
+            let d = simd_normalize(d2)
+            let foot = point + d * simd_dot(centroid - point, d)
+            axisPoint = plane.toWorld(foot)
+            direction = simd_normalize(plane.xAxis * d.x + plane.yAxis * d.y)
+        }
+        let radial = start - axisPoint
+        let measured = simd_length(radial)
+        guard measured > 1e-9 else { return nil }
+        if reversed { direction = -direction }
+        return HelixSpec(axisPoint: axisPoint, axisDirection: direction,
+                         referenceDirection: radial / measured,
+                         radius: measured, pitch: abs(pitch), turns: turns)
+    }
+
+    /// The section frames along an exact helix: the plane basis turned onto
+    /// the helix's opening tangent by the smallest rotation (about the
+    /// start point, as the kernel places the section), then carried round
+    /// the axis rigidly — a helix is its own screw motion, so the section
+    /// keeps one attitude to the axis and never rolls. (Parallel transport,
+    /// right for a drawn path, rolls 2π·sin(lead angle) per turn on a
+    /// helix: a thread profile visibly turned over along its length.)
+    /// `mirrored` is true when the section travels against its plane normal.
+    static func frames(for helix: HelixSpec, in plane: SketchPlane, perTurn: Int = 48)
+        -> (frames: [SweepLoftKit.SweepFrame], mirrored: Bool) {
+        let count = max(1, Int((helix.turns * Double(perTurn)).rounded(.up)))
+        let axis = simd_normalize(helix.axisDirection)
+        let tangent = helix.tangent(at: helix.startAngle)
+        var normal = simd_normalize(plane.normal)
+        let mirrored = simd_dot(normal, tangent) < 0
+        if mirrored { normal = -normal }
+        let onto = SweepLoftKit.rotation(from: normal, to: tangent)
+        let u0 = simd_act(onto, plane.xAxis)
+        let v0 = simd_act(onto, plane.yAxis)
+        let frames = (0...count).map { i -> SweepLoftKit.SweepFrame in
+            let sweep = 2 * .pi * helix.turns * Double(i) / Double(count)
+            let round = simd_quatd(angle: sweep, axis: axis)
+            return SweepLoftKit.SweepFrame(
+                point: helix.point(at: helix.startAngle + sweep),
+                u: simd_act(round, u0), v: simd_act(round, v0), stretch: nil)
+        }
+        return (frames, mirrored)
+    }
+}
+
 // MARK: - KernelOps facade
 
 nonisolated extension KernelOps {
@@ -496,10 +603,11 @@ nonisolated extension KernelOps {
         profile: Profile,
         holes: [Profile] = [],
         in plane: SketchPlane,
-        alongPath spine: [SIMD3<Double>]
+        alongPath spine: [SIMD3<Double>],
+        helix: HelixSpec? = nil
     ) -> Euclid.Mesh {
         SweepLoftKit.sweep(
-            profile: profile, holes: holes, in: plane, alongPath: spine
+            profile: profile, holes: holes, in: plane, alongPath: spine, helix: helix
         )
     }
 
