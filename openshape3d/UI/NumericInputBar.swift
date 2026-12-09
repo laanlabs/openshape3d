@@ -684,8 +684,9 @@ struct NumericInputBar: View {
             }
         }
         .dismissibleSheet(isPresented: $viewModel.showHelixOptions) {
-            HelixOptionsSheet { radius, pitch, turns in
-                viewModel.commitHelixSweep(radius: radius, pitch: pitch, turns: turns)
+            HelixOptionsSheet(axes: viewModel.helixAxisOptions()) { axis, radius, pitch, turns, reversed in
+                viewModel.commitHelixSweep(axis: axis, radius: radius, pitch: pitch,
+                                           turns: turns, reversed: reversed)
             }
         }
     }
@@ -1010,26 +1011,62 @@ private struct ExtrudeDistanceWatcher: View {
 }
 
 /// Helix sweep options (plan §B16, spec §1.17): the armed profile sweeps
-/// along a helical spine coiling up from the sketch plane.
+/// along a helix about the chosen axis, starting where it was drawn.
 struct HelixOptionsSheet: View {
-    @State private var radius = 3.0
+    let axes: [EditorViewModel.HelixAxisOption]
+    @State private var axisID: String
+    @State private var radius: Double
     @State private var pitch = 2.0
     @State private var turns = 3.0
+    @State private var reversed = false
 
     @Environment(\.dismiss) private var dismiss
-    let onCreate: (Double, Double, Double) -> Void
+    let onCreate: (HelixKit.Axis, Double, Double, Double, Bool) -> Void
+
+    init(axes: [EditorViewModel.HelixAxisOption],
+         onCreate: @escaping (HelixKit.Axis, Double, Double, Double, Bool) -> Void) {
+        self.axes = axes
+        self.onCreate = onCreate
+        // A shaft in the sketch plane is what the profile was drawn beside;
+        // without one, the coil stands on the sketch as it always has.
+        let first = axes.first { $0.fixedRadius != nil } ?? axes.last
+        _axisID = State(initialValue: first?.id ?? "")
+        _radius = State(initialValue: first?.suggestedRadius ?? 3.0)
+    }
+
+    private var axis: EditorViewModel.HelixAxisOption? { axes.first { $0.id == axisID } }
 
     var body: some View {
         NavigationStack {
             Form {
+                Section {
+                    Picker("Axis", selection: $axisID) {
+                        ForEach(axes) { Text(verbatim: $0.title).tag($0.id) }
+                    }
+                    .accessibilityIdentifier("HelixAxis")
+                    .onChange(of: axisID) {
+                        if let suggested = axis?.suggestedRadius { radius = suggested }
+                    }
+                } footer: {
+                    Text("The helix starts at the profile and turns about this axis. For a thread, draw the profile on a plane through the middle of the shaft.")
+                }
                 // Radius and pitch are lengths and now read in the document's
                 // display unit like every other length in the app; they used to
                 // be bare numbers that silently meant millimetres. Turns is a
                 // count, so it stays `.plain`.
                 LabeledContent("Radius") {
-                    ExpressionValueField(
-                        placeholder: L("Radius"), value: $radius, kind: .length,
-                        clamp: 0.001...1e6, width: 90, identifier: "HelixRadius")
+                    if let fixed = axis?.fixedRadius {
+                        // A shaft's axis is where it is: the radius is the
+                        // profile's distance from it.
+                        Text(verbatim: AppSettings.shared.unit.lengthString(fromMM: fixed))
+                            .foregroundStyle(.secondary)
+                            .accessibilityIdentifier("HelixRadiusFixed")
+                    } else {
+                        ExpressionValueField(
+                            placeholder: L("Radius"), value: $radius, kind: .length,
+                            clamp: 0.001...1e6, width: 90, identifier: "HelixRadius")
+                            .id(axisID)
+                    }
                 }
                 LabeledContent("Pitch") {
                     ExpressionValueField(
@@ -1041,6 +1078,8 @@ struct HelixOptionsSheet: View {
                         placeholder: L("Turns"), value: $turns, kind: .plain,
                         clamp: 0.01...1000, width: 90, identifier: "HelixTurns")
                 }
+                Toggle("Reverse Direction", isOn: $reversed)
+                    .accessibilityIdentifier("HelixReverse")
             }
             .navigationTitle("Helix")
             .onDisappear { MacWindowTitle.restore() }
@@ -1052,13 +1091,16 @@ struct HelixOptionsSheet: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Create") {
-                        onCreate(radius, pitch, turns)
+                        onCreate(axis?.axis ?? .perpendicular, axis?.fixedRadius ?? radius, pitch, turns,
+                                 reversed != (axis?.reversedByDefault ?? false))
                         dismiss()
                     }
                     .accessibilityIdentifier("HelixCreate")
                 }
             }
         }
-        .presentationDetents([.medium])
+        // Full height: at half height the Axis row pushed Turns and Reverse
+        // below the fold.
+        .presentationDetents([.large])
     }
 }
