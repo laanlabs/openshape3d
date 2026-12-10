@@ -684,9 +684,10 @@ struct NumericInputBar: View {
             }
         }
         .dismissibleSheet(isPresented: $viewModel.showHelixOptions) {
-            HelixOptionsSheet(axes: viewModel.helixAxisOptions()) { axis, radius, pitch, turns, reversed in
+            HelixOptionsSheet(axes: viewModel.helixAxisOptions()) { axis, radius, pitch, turns, reversed, leftHanded in
                 viewModel.commitHelixSweep(axis: axis, radius: radius, pitch: pitch,
-                                           turns: turns, reversed: reversed)
+                                           turns: turns, reversed: reversed,
+                                           leftHanded: leftHanded)
             }
         }
     }
@@ -1019,12 +1020,13 @@ struct HelixOptionsSheet: View {
     @State private var pitch = 2.0
     @State private var turns = 3.0
     @State private var reversed = false
+    @State private var leftHanded = false
 
     @Environment(\.dismiss) private var dismiss
-    let onCreate: (HelixKit.Axis, Double, Double, Double, Bool) -> Void
+    let onCreate: (HelixKit.Axis, Double, Double, Double, Bool, Bool) -> Void
 
     init(axes: [EditorViewModel.HelixAxisOption],
-         onCreate: @escaping (HelixKit.Axis, Double, Double, Double, Bool) -> Void) {
+         onCreate: @escaping (HelixKit.Axis, Double, Double, Double, Bool, Bool) -> Void) {
         self.axes = axes
         self.onCreate = onCreate
         // A shaft in the sketch plane is what the profile was drawn beside;
@@ -1080,6 +1082,8 @@ struct HelixOptionsSheet: View {
                 }
                 Toggle("Reverse Direction", isOn: $reversed)
                     .accessibilityIdentifier("HelixReverse")
+                Toggle("Left-Handed", isOn: $leftHanded)
+                    .accessibilityIdentifier("HelixLeftHanded")
             }
             .navigationTitle("Helix")
             .onDisappear { MacWindowTitle.restore() }
@@ -1092,7 +1096,7 @@ struct HelixOptionsSheet: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Create") {
                         onCreate(axis?.axis ?? .perpendicular, axis?.fixedRadius ?? radius, pitch, turns,
-                                 reversed != (axis?.reversedByDefault ?? false))
+                                 reversed != (axis?.reversedByDefault ?? false), leftHanded)
                         dismiss()
                     }
                     .accessibilityIdentifier("HelixCreate")

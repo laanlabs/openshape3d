@@ -503,4 +503,31 @@ final class SweepLoftTests: XCTestCase {
                            "outward-facing, on the \(side > 0 ? "right" : "left") of the shaft")
         }
     }
+
+    /// A left-handed thread rises the same way and turns the other way.
+    func testALeftHandedHelixRisesTheSameWayAndTurnsTheOtherWay() throws {
+        let front = SketchPlane(origin: .zero, xAxis: SIMD3(1, 0, 0), yAxis: SIMD3(0, 1, 0))
+        let profile = squareProfile(center: SIMD2(4, 0), halfSize: 0.3)
+        func make(_ leftHanded: Bool) throws -> HelixSpec {
+            try XCTUnwrap(HelixKit.spec(
+                centroid: profile.centroid, in: front,
+                axis: .line(point: .zero, direction: SIMD2(0, 1)),
+                radius: 0, pitch: 1.5, turns: 5, leftHanded: leftHanded))
+        }
+        let right = try make(false), left = try make(true)
+        let quarter = Double.pi / 2
+        XCTAssertEqual(right.point(at: quarter).y, left.point(at: quarter).y, accuracy: 1e-12)
+        XCTAssertGreaterThan(left.point(at: quarter).y, 0, "still rising along the axis")
+        XCTAssertEqual(right.point(at: quarter).z, -left.point(at: quarter).z, accuracy: 1e-12,
+                       "the mirror image across the sketch plane")
+        XCTAssertEqual(left.point(at: 2 * .pi * 5).y, 7.5, accuracy: 1e-9)
+
+        let (frames, _) = HelixKit.frames(for: left, in: front)
+        let axial = frames.map { simd_dot($0.v, SIMD3(0, 1, 0)) }
+        XCTAssertEqual(axial.max()!, axial.min()!, accuracy: 1e-9, "the section never rolls")
+        let mesh = KernelOps.sweep(profile: profile, in: front, alongPath: [], helix: left)
+        XCTAssertTrue(mesh.isWatertight)
+        let want = 0.36 * left.length
+        XCTAssertEqual(volume(of: mesh), want, accuracy: want * 0.01, "outward-facing")
+    }
 }

@@ -1,4 +1,5 @@
 import XCTest
+import simd
 @testable import openshape3d
 
 final class SketchRadialDragTests: XCTestCase {
@@ -90,5 +91,55 @@ final class SketchRadialDragTests: XCTestCase {
         sketch.constraints = [SketchConstraint(kind: .fixed, refs: [.init(entityID: id, role: .whole)])]
         XCTAssertNil(SketchRadialDrag.solve(sketch, entityID: id, radius: 6))
         XCTAssertNil(SketchRadialDrag.solve(sketch, entityID: id, radius: .nan))
+    }
+
+    /// Reported from the store: dragging a line by its body left what was
+    /// welded or tangent to it behind. A body drag now solves the same
+    /// rigid move the Move gizmo does.
+    func testABodyDragCarriesWeldedAndTangentNeighbours() throws {
+        let a = UUID(), b = UUID(), c = UUID()
+        let dragged = SketchEntity.line(id: a, a: SIMD2(0, 0), b: SIMD2(10, 0))
+        let welded = SketchEntity.line(id: b, a: SIMD2(10, 0), b: SIMD2(10, 8))
+        let circle = SketchEntity.circle(id: c, center: SIMD2(4, 3), radius: 3)
+        var sketch = Sketch(plane: .ground, entities: [dragged, welded, circle])
+        sketch.constraints = [
+            .init(kind: .coincident, refs: [.init(entityID: a, role: .endpointB),
+                                            .init(entityID: b, role: .endpointA)]),
+            .init(kind: .tangent, refs: [.init(entityID: a, role: .whole),
+                                         .init(entityID: c, role: .whole)]),
+        ]
+        XCTAssertTrue(EditorViewModel.bodyDragUsesSolver(dragged, in: sketch))
+        XCTAssertFalse(EditorViewModel.bodyDragUsesSolver(
+            dragged, in: Sketch(plane: .ground, entities: [dragged])))
+
+        let target = SketchHitTester.translated(dragged, by: SIMD2(1, -2))
+        let solved = try XCTUnwrap(SketchSolverBridge.solvePointTransform(sketch, targets: [target]))
+        guard case let .line(_, a0, a1) = solved[0], case let .line(_, b0, _) = solved[1],
+              case let .circle(_, centre, radius) = solved[2] else { return XCTFail() }
+        XCTAssertEqual(simd_distance(a0, SIMD2(1, -2)), 0, accuracy: 1e-5)
+        XCTAssertEqual(simd_distance(a1, SIMD2(11, -2)), 0, accuracy: 1e-5)
+        XCTAssertEqual(simd_distance(b0, a1), 0, accuracy: 1e-5, "the welded end comes along")
+        XCTAssertEqual(abs(centre.y - a0.y), radius, accuracy: 1e-5, "the circle stays tangent")
+    }
+
+    /// The sketch two chained Line strokes leave: a horizontal and a
+    /// vertical line meeting at a corner, no saved coincident.
+    func testABodyDragMovesAChainDrawnCorner() throws {
+        let a = UUID(), b = UUID()
+        let dragged = SketchEntity.line(id: a, a: SIMD2(-4, -2), b: SIMD2(2, -2))
+        let upright = SketchEntity.line(id: b, a: SIMD2(2, -2), b: SIMD2(2, 3))
+        var sketch = Sketch(plane: .ground, entities: [dragged, upright])
+        sketch.constraints = [
+            .init(kind: .horizontal, refs: [.init(entityID: a, role: .whole)]),
+            .init(kind: .vertical, refs: [.init(entityID: b, role: .whole)]),
+        ]
+        let target = SketchHitTester.translated(dragged, by: SIMD2(0, -1.5))
+        let solved = SketchSolverBridge.solvePointTransform(sketch, targets: [target])
+        let out = try XCTUnwrap(solved)
+        guard case let .line(_, a0, a1) = out[0], case let .line(_, b0, b1) = out[1] else { return XCTFail() }
+        XCTAssertEqual(a0.y, -3.5, accuracy: 1e-5)
+        XCTAssertEqual(a1.y, -3.5, accuracy: 1e-5)
+        XCTAssertEqual(simd_distance(b0, a1), 0, accuracy: 1e-5, "the corner stays joined")
+        XCTAssertEqual(b1.y, 3, accuracy: 1e-5)
     }
 }
