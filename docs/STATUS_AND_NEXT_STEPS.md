@@ -171,8 +171,10 @@ give them to whoever translates new text so the terms stay the same.
   pre-drag baseline, as the gizmo does (`EditorViewModel.
   bodyDragUsesSolver`): neighbours follow, a locked entity stays and says
   so once. Sketches with no constraints or dimensions keep the direct
-  path. Test: `testABodyDragCarriesWeldedAndTangentNeighbours`. Not tried
-  by touch.
+  path. Tests: `testABodyDragCarriesWeldedAndTangentNeighbours`,
+  `testABodyDragMovesAChainDrawnCorner`; tried by touch on the simulator
+  (tool off, nothing selected: an armed tool owns the stroke, and with no
+  tool a drag that misses geometry orbits).
 - The Italian App Store listing is written (`marketing/listing.it.md`) and
   the App Review notes no longer say "New in 1.5"; both reach the store
   with the next version (`asc push shape --locale all`).
