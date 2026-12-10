@@ -10347,7 +10347,8 @@ final class EditorViewModel {
     /// helix that starts at the profile and coils about `axis`, and commit
     /// immediately.
     func commitHelixSweep(axis: HelixKit.Axis = .perpendicular, radius: Double,
-                          pitch: Double, turns: Double, reversed: Bool = false) {
+                          pitch: Double, turns: Double, reversed: Bool = false,
+                          leftHanded: Bool = false) {
         guard var context = toolContext, case .extrude = context.kind else { return }
         guard radius > 1e-6, turns > 1e-3, abs(pitch) > 1e-9 else {
             errorMessage = L("Helix needs a positive radius, pitch, and turns.")
@@ -10355,7 +10356,8 @@ final class EditorViewModel {
         }
         guard let helix = HelixKit.spec(
             centroid: context.profile.centroid, in: context.plane, axis: axis,
-            radius: radius, pitch: pitch, turns: turns, reversed: reversed)
+            radius: radius, pitch: pitch, turns: turns, reversed: reversed,
+            leftHanded: leftHanded)
         else {
             errorMessage = L("The helix parameters produced no path.")
             return
@@ -12844,6 +12846,29 @@ final class EditorViewModel {
             if AppSettings.shared.snapToGrid, abs(delta.x - snapped.x) < 0.15 { delta.x = snapped.x }
             if AppSettings.shared.snapToGrid, abs(delta.y - snapped.y) < 0.15 { delta.y = snapped.y }
             after = SketchHitTester.translated(drag.before, by: delta)
+            // A constrained sketch moves through the solver, as the Move
+            // gizmo does: what is welded or tangent to the dragged entity
+            // follows it, and a locked one stays put. Replacing the entity
+            // alone (the path below) left its neighbours behind — reported
+            // from the store as constraints that "do not hold the drag".
+            if Self.bodyDragUsesSolver(drag.before, in: sketch) {
+                var baseline = sketch
+                baseline.entities = drag.baseline
+                let solved = SketchSolverBridge.solvePointTransform(baseline, targets: [after])
+                if (solved == nil || solved == drag.baseline), after != drag.before,
+                   !drag.showedBlockedNotice {
+                    showNotice(L("Locked or constrained sketch parts can't be moved."))
+                    drag.showedBlockedNotice = true
+                    sketchEntityDrag = drag
+                }
+                guard let solved, solved != drag.baseline || drag.pushed else { return }
+                let command = UpdateSketchEntitiesCommand(
+                    sketchID: drag.sketchID, before: drag.baseline, after: solved)
+                if drag.pushed { session.amend(command) }
+                else { session.perform(command); drag.pushed = true }
+                sketchEntityDrag = drag
+                return
+            }
         }
         let current = sketch.entities.first { $0.id == drag.before.id }
         guard after != current else { return }
@@ -12856,6 +12881,17 @@ final class EditorViewModel {
             session.perform(command)
             drag.pushed = true
             sketchEntityDrag = drag
+        }
+    }
+
+    /// Whether dragging `entity` by its body goes through the constraint
+    /// solver: the sketch constrains something, and the entity is a kind the
+    /// rigid-move solve carries (a rectangle has its own path).
+    nonisolated static func bodyDragUsesSolver(_ entity: SketchEntity, in sketch: Sketch) -> Bool {
+        guard !(sketch.constraints.isEmpty && sketch.dimensions.isEmpty) else { return false }
+        switch entity {
+        case .line, .circle, .arc: return true
+        default: return false
         }
     }
 

@@ -520,13 +520,16 @@ nonisolated extension HelixKit {
     }
 
     /// The exact helix that starts AT the profile's centroid and coils about
-    /// `axis`, right-handed, rising `pitch` per turn along the axis
-    /// direction (`reversed` runs it the other way along the axis, still
-    /// right-handed, as a standard thread is). Nil when the profile sits on
-    /// the axis or a value is degenerate.
+    /// `axis`, rising `pitch` per turn along the axis direction (`reversed`
+    /// runs it the other way along the axis). Right-handed, as a standard
+    /// thread is, unless `leftHanded`: the same travel with the turning
+    /// sense mirrored, stored as a negative pitch about the opposite axis
+    /// direction. Nil when the profile sits on the axis or a value is
+    /// degenerate.
     static func spec(
         centroid: SIMD2<Double>, in plane: SketchPlane, axis: Axis,
-        radius: Double, pitch: Double, turns: Double, reversed: Bool = false
+        radius: Double, pitch: Double, turns: Double, reversed: Bool = false,
+        leftHanded: Bool = false
     ) -> HelixSpec? {
         guard turns > 1e-9, abs(pitch) > 1e-12 else { return nil }
         let start = plane.toWorld(centroid)
@@ -558,9 +561,11 @@ nonisolated extension HelixKit {
         let measured = simd_length(radial)
         guard measured > 1e-9 else { return nil }
         if reversed { direction = -direction }
-        return HelixSpec(axisPoint: axisPoint, axisDirection: direction,
+        return HelixSpec(axisPoint: axisPoint,
+                         axisDirection: leftHanded ? -direction : direction,
                          referenceDirection: radial / measured,
-                         radius: measured, pitch: abs(pitch), turns: turns)
+                         radius: measured, pitch: leftHanded ? -abs(pitch) : abs(pitch),
+                         turns: turns)
     }
 
     /// The section frames along an exact helix: the plane basis turned onto
