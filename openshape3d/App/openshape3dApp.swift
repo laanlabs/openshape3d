@@ -28,33 +28,11 @@ struct openshape3dApp: App {
         #endif
     }
 
-    var sharedModelContainer: ModelContainer = {
-        let schema = Schema([
-            Project.self,
-            ProjectFolder.self,
-            PersistedBody.self,
-            PersistedSketch.self,
-            PersistedPlane.self,
-            PersistedAxis.self,
-            PersistedImage.self,
-            PersistedSymbol.self,
-            PersistedFeature.self,
-            PersistedVariable.self,
-        ])
-        let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
-        #if DEBUG
-        // Must run BEFORE the container opens — and this closure is the only
-        // place that is true. A struct's stored-property initialisers run
-        // ahead of `init()`, so wiping from there would be too late.
-        Self.resetStoreIfRequested(at: modelConfiguration.url)
-        #endif
-
-        do {
-            return try ModelContainer(for: schema, configurations: [modelConfiguration])
-        } catch {
-            fatalError("Could not create ModelContainer: \(error)")
-        }
-    }()
+    /// The library, or why it would not open. A damaged store or a failed
+    /// migration used to be a `fatalError` here: a crash on every launch,
+    /// with deleting the app as the only way out. Now it is a screen
+    /// (`LibraryRecoveryView`) that can try again or set the store aside.
+    @State private var library = LibraryStore.atLaunch
 
     #if DEBUG
     /// Debug hook (`OS3D_RESET_STORE=1`): delete the SwiftData store before it
@@ -100,10 +78,16 @@ struct openshape3dApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ThemedRoot()
-                .macWindowSizing()
+            switch library {
+            case .success(let container):
+                ThemedRoot()
+                    .macWindowSizing()
+                    .modelContainer(container)
+            case .failure(let error):
+                LibraryRecoveryView(error: error) { library = LibraryStore.open() }
+                    .macWindowSizing()
+            }
         }
-        .modelContainer(sharedModelContainer)
     }
 }
 
@@ -131,6 +115,128 @@ private extension View {
         #else
         self
         #endif
+    }
+}
+
+/// Opening the SwiftData library, and moving one that will not open out of
+/// the way.
+enum LibraryStore {
+    static var schema: Schema {
+        Schema([
+            Project.self,
+            ProjectFolder.self,
+            PersistedBody.self,
+            PersistedSketch.self,
+            PersistedPlane.self,
+            PersistedAxis.self,
+            PersistedImage.self,
+            PersistedSymbol.self,
+            PersistedFeature.self,
+            PersistedVariable.self,
+        ])
+    }
+
+    static var configuration: ModelConfiguration {
+        ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
+    }
+
+    /// The launch's one attempt. SwiftUI may build the `App` value more than
+    /// once; the store must still be opened only once.
+    static let atLaunch = open()
+
+    static func open() -> Result<ModelContainer, Error> {
+        let configuration = configuration
+        #if DEBUG
+        // Must run BEFORE the container opens.
+        openshape3dApp.resetStoreIfRequested(at: configuration.url)
+        if ProcessInfo.processInfo.environment["OS3D_DEBUG_LIBRARY_FAILURE"] != nil,
+           !debugFailureShown {
+            // The UI suite's way to the recovery screen: fail once, so
+            // Try Again opens the real library.
+            debugFailureShown = true
+            return .failure(CocoaError(.fileReadCorruptFile))
+        }
+        #endif
+        return Result { try ModelContainer(for: schema, configurations: [configuration]) }
+    }
+
+    #if DEBUG
+    nonisolated(unsafe) private static var debugFailureShown = false
+    #endif
+
+    /// Move the store at `url` and its sidecars into a dated folder beside
+    /// it, so the next open starts an empty library and the old one can
+    /// still be recovered. Returns the folder, or nil when there was no
+    /// store to move.
+    @discardableResult
+    nonisolated static func setAside(storeAt url: URL, now: Date = Date()) throws -> URL? {
+        let fm = FileManager.default
+        let files = ["", "-wal", "-shm", "-journal"]
+            .map { URL(fileURLWithPath: url.path + $0) }
+            .filter { fm.fileExists(atPath: $0.path) }
+        guard !files.isEmpty else { return nil }
+        let stamp = ISO8601DateFormatter().string(from: now).replacingOccurrences(of: ":", with: "-")
+        var folder = url.deletingLastPathComponent()
+            .appendingPathComponent("Unreadable Library \(stamp)", isDirectory: true)
+        var suffix = 2
+        while fm.fileExists(atPath: folder.path) {
+            folder = url.deletingLastPathComponent()
+                .appendingPathComponent("Unreadable Library \(stamp) \(suffix)", isDirectory: true)
+            suffix += 1
+        }
+        try fm.createDirectory(at: folder, withIntermediateDirectories: true)
+        for file in files {
+            try fm.moveItem(at: file, to: folder.appendingPathComponent(file.lastPathComponent))
+        }
+        return folder
+    }
+}
+
+/// Shown in place of the app when the library will not open.
+private struct LibraryRecoveryView: View {
+    let error: Error
+    let retry: () -> Void
+    @State private var confirmingFresh = false
+    @State private var failure: String?
+
+    var body: some View {
+        VStack(spacing: 16) {
+            Image(systemName: "externaldrive.badge.exclamationmark")
+                .font(.system(size: 44))
+                .foregroundStyle(.secondary)
+            Text("Your designs could not be opened")
+                .font(.title2.weight(.semibold))
+                .multilineTextAlignment(.center)
+            Text("The library on this device could not be read. Nothing has been deleted.")
+                .multilineTextAlignment(.center)
+                .foregroundStyle(.secondary)
+            Text(failure ?? error.localizedDescription)
+                .font(.footnote)
+                .multilineTextAlignment(.center)
+                .foregroundStyle(.secondary)
+                .textSelection(.enabled)
+            Button("Try Again", action: retry)
+                .buttonStyle(.borderedProminent)
+                .accessibilityIdentifier("LibraryRecoveryRetry")
+            Button("Start With an Empty Library…") { confirmingFresh = true }
+                .accessibilityIdentifier("LibraryRecoveryFresh")
+        }
+        .padding(32)
+        .frame(maxWidth: 520)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .alert("Start with an empty library?", isPresented: $confirmingFresh) {
+            Button("Start Empty", role: .destructive) {
+                do {
+                    try LibraryStore.setAside(storeAt: LibraryStore.configuration.url)
+                    retry()
+                } catch {
+                    failure = error.localizedDescription
+                }
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("The current library is moved aside, not deleted, so it can still be recovered. The app then starts with no designs.")
+        }
     }
 }
 

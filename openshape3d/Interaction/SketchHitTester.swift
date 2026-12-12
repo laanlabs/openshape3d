@@ -67,6 +67,8 @@ nonisolated enum SketchHitTester {
         case radiusY
         case arcStart
         case arcEnd
+        /// A fit point of a spline other than its first and last, by index.
+        case splinePoint(Int)
     }
 
     struct ControlHit {
@@ -203,8 +205,15 @@ nonisolated enum SketchHitTester {
             return [(.center, center), (.radius, vertex0)]
         case let .spline(_, points, _):
             // Every FIT point is draggable — that is how a spline is edited.
+            // The ends keep the line kinds, which map to the solver's
+            // endpoint roles; the points between them go by index.
             guard let first = points.first, let last = points.last else { return [] }
-            return [(.lineStart, first), (.lineEnd, last)]
+            var out: [(kind: ControlKind, point: SIMD2<Double>)] = [(.lineStart, first)]
+            if points.count > 2 {
+                for index in 1..<(points.count - 1) { out.append((.splinePoint(index), points[index])) }
+            }
+            if points.count > 1 { out.append((.lineEnd, last)) }
+            return out
         }
     }
 
@@ -338,9 +347,30 @@ nonisolated enum SketchHitTester {
                 id: id, center: center, radius: radius,
                 sides: sides, rotation: atan2(delta.y, delta.x)
             )
+        case let (.spline(id, points, closed), .lineStart):
+            return splineMoving(id: id, points, index: 0, to: p, closed: closed) ?? entity
+        case let (.spline(id, points, closed), .lineEnd):
+            return splineMoving(id: id, points, index: points.count - 1, to: p, closed: closed) ?? entity
+        case let (.spline(id, points, closed), .splinePoint(index)):
+            return splineMoving(id: id, points, index: index, to: p, closed: closed) ?? entity
         default:
             return entity
         }
+    }
+
+    /// The spline with one fit point moved; nil when the index is out of
+    /// range or the point would land on a neighbour (a doubled fit point
+    /// has no tangent, and the curve kinks).
+    private static func splineMoving(
+        id: UUID, _ points: [SIMD2<Double>], index: Int, to p: SIMD2<Double>, closed: Bool
+    ) -> SketchEntity? {
+        guard points.indices.contains(index) else { return nil }
+        for neighbour in [index - 1, index + 1] where points.indices.contains(neighbour) {
+            if simd_length(points[neighbour] - p) < 1e-6 { return nil }
+        }
+        var moved = points
+        moved[index] = p
+        return .spline(id: id, points: moved, closed: closed)
     }
 
     /// The entity shifted by `delta` (id preserved).

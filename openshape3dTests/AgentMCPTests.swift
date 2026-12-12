@@ -108,7 +108,10 @@ final class AgentMCPTests: XCTestCase {
         let said = object(AgentRouter.unpairedHealthResponse())
         XCTAssertEqual(said["app"] as? String, "openshape3d")
         XCTAssertEqual(said["pairing"] as? String, "required")
-        XCTAssertNil(said["pid"]); XCTAssertNil(said["hasDocument"]); XCTAssertNil(said["port"])
+        // The pid lets the app's own reachability probe recognise itself
+        // without sending the pairing code to whoever holds the port.
+        XCTAssertEqual(said["pid"] as? Int, Int(ProcessInfo.processInfo.processIdentifier))
+        XCTAssertNil(said["hasDocument"]); XCTAssertNil(said["port"])
     }
 
     func testADevelopersDebugLaunchNeedsNoCode() {

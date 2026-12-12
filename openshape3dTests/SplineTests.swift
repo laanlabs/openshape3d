@@ -126,4 +126,28 @@ final class SplineTests: XCTestCase {
         let back = try JSONDecoder().decode(SketchEntity.self, from: data)
         XCTAssertEqual(back, spline, "splines must persist in the document")
     }
+
+    /// Reported from the web app: a curved spline could not be reshaped once
+    /// drawn, because only its two ends had handles and neither moved.
+    func testEveryFitPointOfASplineCanBeDragged() {
+        let id = UUID()
+        let pts: [SIMD2<Double>] = [SIMD2(0, 0), SIMD2(10, 10), SIMD2(20, 0), SIMD2(30, 10)]
+        let spline = SketchEntity.spline(id: id, points: pts, closed: false)
+        let handles = SketchHitTester.controlPoints(of: spline)
+        XCTAssertEqual(handles.map(\.point), pts, "one handle on each fit point")
+        XCTAssertEqual(handles.map(\.kind), [.lineStart, .splinePoint(1), .splinePoint(2), .lineEnd])
+
+        let hit = SketchHitTester.nearestControlPoint(to: SIMD2(10.2, 9.9), in: [spline], tolerance: 1)
+        XCTAssertEqual(hit?.kind, .splinePoint(1))
+        let bent = SketchHitTester.applying(.splinePoint(1), at: SIMD2(10, 14), to: spline)
+        XCTAssertEqual(bent, .spline(id: id, points: [pts[0], SIMD2(10, 14), pts[2], pts[3]], closed: false))
+        let longer = SketchHitTester.applying(.lineEnd, at: SIMD2(34, 12), to: spline)
+        XCTAssertEqual(longer, .spline(id: id, points: [pts[0], pts[1], pts[2], SIMD2(34, 12)], closed: false))
+        let shifted = SketchHitTester.applying(.lineStart, at: SIMD2(-2, 1), to: spline)
+        XCTAssertEqual(shifted, .spline(id: id, points: [SIMD2(-2, 1), pts[1], pts[2], pts[3]], closed: false))
+
+        XCTAssertEqual(SketchHitTester.applying(.splinePoint(1), at: pts[2], to: spline), spline,
+                       "a fit point dropped on its neighbour is refused")
+        XCTAssertEqual(SketchHitTester.applying(.splinePoint(9), at: SIMD2(1, 1), to: spline), spline)
+    }
 }

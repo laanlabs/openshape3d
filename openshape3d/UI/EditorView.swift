@@ -360,6 +360,8 @@ struct EditorView: View {
         .onDisappear {
             viewModel?.saveThumbnail()
             viewModel?.session.save()
+            // Saved and off screen: another window may now edit this design.
+            viewModel?.session.releaseWriteAccess()
             if let viewModel {
                 recordVersion(viewModel)
                 AgentBridge.shared.unregister(viewModel)
@@ -2404,6 +2406,25 @@ struct EditorView: View {
     @ViewBuilder
     private func editorContent(_ viewModel: EditorViewModel) -> some View {
         viewportChrome(viewModel)
+            // A design that cannot be saved here says so for as long as it is
+            // open: the alert at opening is dismissed once and forgotten.
+            .safeAreaInset(edge: .top, spacing: 0) {
+                if let reason = viewModel.session.readOnlyReason {
+                    Button {
+                        viewModel.errorMessage = reason
+                    } label: {
+                        Label("Read-only: changes made here are not saved", systemImage: "lock.fill")
+                            .font(.footnote.weight(.semibold))
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 6)
+                            .frame(maxWidth: .infinity)
+                            .background(.yellow.opacity(0.9))
+                            .foregroundStyle(.black)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("ReadOnlyBanner")
+                }
+            }
             // ONE importer for every Import-menu entry (see `ImportRequest`).
             .stackErased()
             .fileImporter(

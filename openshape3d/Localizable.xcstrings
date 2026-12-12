@@ -1741,6 +1741,53 @@
         }
       }
     },
+    "%@ item(s) could not be written. Each keeps its last saved state." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ Element(e) konnten nicht geschrieben werden. Jedes behält seinen zuletzt gesicherten Stand."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudieron escribir %@ elemento(s). Cada uno conserva su último estado guardado."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ élément(s) n’ont pas pu être écrits. Chacun conserve son dernier état enregistré."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile scrivere %@ elemento/i. Ognuno mantiene l’ultimo stato salvato."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 個の項目を書き込めませんでした。それぞれ最後に保存された状態のままです。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "항목 %@개를 기록할 수 없습니다. 각 항목은 마지막으로 저장된 상태를 유지합니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "有 %@ 个项目无法写入。每个项目都保留其上次存储的状态。"
+          }
+        }
+      }
+    },
     "%@ item(s) in this project couldn't be read by this version of the app. They stay safely stored and are hidden from the editor; nothing has been deleted." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -14318,6 +14365,53 @@
         }
       }
     },
+    "Couldn't delete the folder. %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Ordner konnte nicht gelöscht werden. %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo eliminar la carpeta. %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de supprimer le dossier. %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile eliminare la cartella. %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フォルダを削除できませんでした。%@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "폴더를 삭제할 수 없습니다. %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法删除文件夹。%@"
+          }
+        }
+      }
+    },
     "Couldn't delete the selected designs. %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -15442,6 +15536,100 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Impossibile sostituire quella faccia: %@."
+          }
+        }
+      }
+    },
+    "Couldn't restore the version. %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Version konnte nicht wiederhergestellt werden. %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo restaurar la versión. %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de restaurer la version. %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile ripristinare la versione. %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バージョンを復元できませんでした。%@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "버전을 복원할 수 없습니다. %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法恢复该版本。%@"
+          }
+        }
+      }
+    },
+    "Couldn't restore the version: the design as it is now could not be kept first." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Version konnte nicht wiederhergestellt werden: Der aktuelle Stand des Entwurfs konnte nicht zuvor gesichert werden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo restaurar la versión: no se pudo conservar antes el diseño tal como está ahora."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de restaurer la version : la conception dans son état actuel n’a pas pu être conservée au préalable."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile ripristinare la versione: non è stato possibile conservare prima il design così com’è ora."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バージョンを復元できませんでした：現在のデザインを先に保存できませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "버전을 복원할 수 없습니다. 현재 상태의 디자인을 먼저 보관하지 못했습니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法恢复该版本：无法先保留设计的当前状态。"
           }
         }
       }
@@ -42986,6 +43174,52 @@
         }
       }
     },
+    "Read-only: changes made here are not saved" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schreibgeschützt: Änderungen hier werden nicht gesichert"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo lectura: los cambios hechos aquí no se guardan"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lecture seule : les modifications faites ici ne sont pas enregistrées"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sola lettura: le modifiche fatte qui non vengono salvate"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "読み取り専用：ここでの変更は保存されません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "읽기 전용: 여기서 변경한 내용은 저장되지 않습니다"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只读：此处所做的更改不会存储"
+          }
+        }
+      }
+    },
     "Reading the design" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -53478,6 +53712,52 @@
         }
       }
     },
+    "Start Empty" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leer starten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empezar vacía"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Démarrer à vide"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avvia vuota"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "空で開始"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "빈 상태로 시작"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "从空白开始"
+          }
+        }
+      }
+    },
     "Start With" : {
       "localizations" : {
         "es" : {
@@ -53520,6 +53800,98 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Inizia con"
+          }
+        }
+      }
+    },
+    "Start with an empty library?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit leerer Bibliothek starten?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Empezar con una biblioteca vacía?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Démarrer avec une bibliothèque vide ?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avviare con una libreria vuota?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "空のライブラリで開始しますか？"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "빈 라이브러리로 시작하시겠습니까?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要从空白设计库开始吗？"
+          }
+        }
+      }
+    },
+    "Start With an Empty Library…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit leerer Bibliothek starten …"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empezar con una biblioteca vacía…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Démarrer avec une bibliothèque vide…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avvia con una libreria vuota…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "空のライブラリで開始…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "빈 라이브러리로 시작…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "从空白设计库开始…"
           }
         }
       }
@@ -59379,6 +59751,52 @@
         }
       }
     },
+    "The current library is moved aside, not deleted, so it can still be recovered. The app then starts with no designs." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die aktuelle Bibliothek wird beiseitegelegt, nicht gelöscht, und kann daher noch wiederhergestellt werden. Die App startet danach ohne Entwürfe."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La biblioteca actual se aparta, no se elimina, por lo que aún se puede recuperar. Después la app empieza sin diseños."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La bibliothèque actuelle est mise de côté, pas supprimée ; elle peut donc encore être récupérée. L’app démarre ensuite sans conception."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La libreria attuale viene messa da parte, non eliminata, quindi può ancora essere recuperata. L’app si avvia poi senza design."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "現在のライブラリは削除されず別の場所に移されるため、あとで復旧できます。その後、アプリはデザインのない状態で起動します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "현재 라이브러리는 삭제되지 않고 따로 옮겨지므로 나중에 복구할 수 있습니다. 그런 다음 앱은 디자인 없이 시작됩니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "当前设计库会被移到一旁而不是删除，因此仍可恢复。之后 App 将在没有设计的状态下启动。"
+          }
+        }
+      }
+    },
     "The cut removed the entire body." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -60079,6 +60497,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "È stato raggiunto il limite di frequenza o di spesa della chiave. Attendi un momento e invia di nuovo."
+          }
+        }
+      }
+    },
+    "The library on this device could not be read. Nothing has been deleted." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Bibliothek auf diesem Gerät konnte nicht gelesen werden. Es wurde nichts gelöscht."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo leer la biblioteca de este dispositivo. No se ha eliminado nada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La bibliothèque de cet appareil n’a pas pu être lue. Rien n’a été supprimé."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile leggere la libreria su questo dispositivo. Non è stato eliminato nulla."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このデバイスのライブラリを読み込めませんでした。何も削除されていません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 기기의 라이브러리를 읽을 수 없습니다. 삭제된 것은 없습니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法读取此设备上的设计库。未删除任何内容。"
           }
         }
       }
@@ -62054,6 +62518,100 @@
         }
       }
     },
+    "This design is already open in another window. It opens read-only here — changes made in this window will not be saved." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser Entwurf ist bereits in einem anderen Fenster geöffnet. Er wird hier schreibgeschützt geöffnet – Änderungen in diesem Fenster werden nicht gesichert."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este diseño ya está abierto en otra ventana. Aquí se abre en modo de solo lectura: los cambios hechos en esta ventana no se guardarán."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette conception est déjà ouverte dans une autre fenêtre. Elle s’ouvre ici en lecture seule — les modifications faites dans cette fenêtre ne seront pas enregistrées."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questo design è già aperto in un’altra finestra. Qui si apre in sola lettura: le modifiche fatte in questa finestra non verranno salvate."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このデザインはすでに別のウインドウで開かれています。ここでは読み取り専用で開きます。このウインドウでの変更は保存されません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 디자인은 이미 다른 윈도우에서 열려 있습니다. 여기서는 읽기 전용으로 열리며, 이 윈도우에서 변경한 내용은 저장되지 않습니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此设计已在另一个窗口中打开。它在此处以只读方式打开——在此窗口中所做的更改不会存储。"
+          }
+        }
+      }
+    },
+    "This design is now open in another window. Changes made in this window are no longer saved." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser Entwurf ist jetzt in einem anderen Fenster geöffnet. Änderungen in diesem Fenster werden nicht mehr gesichert."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este diseño está ahora abierto en otra ventana. Los cambios hechos en esta ventana ya no se guardan."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette conception est maintenant ouverte dans une autre fenêtre. Les modifications faites dans cette fenêtre ne sont plus enregistrées."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questo design è ora aperto in un’altra finestra. Le modifiche fatte in questa finestra non vengono più salvate."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このデザインは現在、別のウインドウで開かれています。このウインドウでの変更は保存されなくなりました。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 디자인은 이제 다른 윈도우에서 열려 있습니다. 이 윈도우에서 변경한 내용은 더 이상 저장되지 않습니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此设计现已在另一个窗口中打开。在此窗口中所做的更改不再存储。"
+          }
+        }
+      }
+    },
     "This device is offline. The assistant needs an internet connection." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -62285,6 +62843,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Questo modello non è disponibile per questa chiave. Scegli un altro modello nelle impostazioni dell’assistente."
+          }
+        }
+      }
+    },
+    "This permanently deletes the design and its saved versions." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dadurch werden der Entwurf und seine gesicherten Versionen endgültig gelöscht."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se eliminarán de forma permanente el diseño y sus versiones guardadas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette action supprime définitivement la conception et ses versions enregistrées."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questa azione elimina definitivamente il design e le sue versioni salvate."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "デザインと保存済みのバージョンが完全に削除されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "디자인과 저장된 버전이 영구적으로 삭제됩니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这将永久删除该设计及其已存储的版本。"
           }
         }
       }
@@ -67181,6 +67785,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Y"
+          }
+        }
+      }
+    },
+    "Your designs could not be opened" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ihre Entwürfe konnten nicht geöffnet werden"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudieron abrir tus diseños"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible d’ouvrir vos conceptions"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile aprire i tuoi design"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "デザインを開けませんでした"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "디자인을 열 수 없습니다"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法打开你的设计"
           }
         }
       }

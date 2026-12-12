@@ -116,4 +116,53 @@ final class ProjectVersionStoreTests: XCTestCase {
         XCTAssertEqual(store.versions(other).count, 1, "other designs keep theirs")
         store.removeAll(nil)
     }
+
+    // MARK: - A damaged index, and telling "unchanged" from "failed"
+
+    private var folder: URL { root.appendingPathComponent(key.uuidString) }
+
+    func testAnUnreadableIndexDoesNotHideOrOverwriteTheVersionsOnDisk() throws {
+        for name in ["one", "two", "three"] { XCTAssertNotNil(store.record(design(name), key: key)) }
+        let index = folder.appendingPathComponent("index.json")
+        let damaged = Data("{ not the index".utf8)
+        try damaged.write(to: index)
+
+        XCTAssertEqual(store.versions(key).map(\.number), [3, 2, 1], "listed from the files")
+        XCTAssertEqual(store.archive(key, number: 1)?.name, "one")
+
+        let next = try XCTUnwrap(store.record(design("four"), key: key))
+        XCTAssertEqual(next.number, 4, "numbered after what is on disk, not from 1 again")
+        XCTAssertEqual(store.archive(key, number: 1)?.name, "one", "version 1 was not overwritten")
+        XCTAssertEqual(store.versions(key).map(\.number), [4, 3, 2, 1])
+        XCTAssertEqual(try Data(contentsOf: folder.appendingPathComponent("index.unreadable.json")), damaged,
+                       "the index that could not be read is kept beside the new one")
+    }
+
+    func testAMissingIndexIsRebuiltFromTheSnapshots() throws {
+        XCTAssertNotNil(store.record(design("one"), key: key))
+        XCTAssertNotNil(store.record(design("two", bodies: 2), key: key))
+        try FileManager.default.removeItem(at: folder.appendingPathComponent("index.json"))
+        let listed = store.versions(key)
+        XCTAssertEqual(listed.map(\.number), [2, 1])
+        XCTAssertEqual(listed.first?.bodies, 2)
+    }
+
+    func testASnapshotTheIndexLostIsNotOverwritten() throws {
+        XCTAssertNotNil(store.record(design("one"), key: key))
+        try Data("stray".utf8).write(to: folder.appendingPathComponent("7.os3d"))
+        XCTAssertEqual(store.record(design("two"), key: key)?.number, 8)
+    }
+
+    func testKeepTellsUnchangedFromFailed() throws {
+        let one = design("one")
+        guard case .written = store.keep(one, key: key) else { return XCTFail("first is written") }
+        guard case .unchanged = store.keep(one, key: key) else { return XCTFail("same design: unchanged") }
+        // A file where the design's folder should be: nothing can be written.
+        let blocked = UUID()
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        try Data().write(to: root.appendingPathComponent(blocked.uuidString))
+        guard case .failed = store.keep(one, key: blocked, note: "Before restoring version 1")
+        else { return XCTFail("nowhere to write: failed") }
+        XCTAssertNil(store.record(one, key: blocked))
+    }
 }

@@ -599,6 +599,15 @@ final class AgentExecTests: XCTestCase {
         """), "bad_count")
     }
 
+    func testPatternCountHasACeiling() {
+        XCTAssertEqual(code("""
+        {"op":"feature.pattern","args":{"bodyID":"\(bodyUUID)","count":\(AgentExec.maxPatternCount + 1)}}
+        """), "bad_count")
+        XCTAssertEqual(code("""
+        {"op":"feature.pattern","args":{"bodyID":"\(bodyUUID)","count":1000000000}}
+        """), "bad_count")
+    }
+
     func testMirrorBuildsAPlaneWhoseNormalIsTheOneAsked() {
         guard case let .mirror(_, plane, keepOriginal)? = op("""
         {"op":"feature.mirror","args":{"bodyID":"\(bodyUUID)",

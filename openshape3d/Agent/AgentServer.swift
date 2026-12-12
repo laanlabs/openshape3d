@@ -223,7 +223,9 @@ nonisolated final class AgentServer: @unchecked Sendable {
         guard let url = URL(string: "http://127.0.0.1:\(port)/v1/health") else { return }
         var request = URLRequest(url: url)
         request.timeoutInterval = 3
-        if let requiredToken { request.setValue("Bearer \(requiredToken)", forHTTPHeaderField: "Authorization") }
+        // No pairing code on this request: whoever answers is, by the nature
+        // of the check, possibly not this app. The unpaired health reply
+        // carries the app name and pid, which is all the check needs.
         let pid = Int(ProcessInfo.processInfo.processIdentifier)
         URLSession(configuration: .ephemeral).dataTask(with: request) { [weak self] data, response, _ in
             let reply = data.flatMap { try? JSONSerialization.jsonObject(with: $0) } as? [String: Any]

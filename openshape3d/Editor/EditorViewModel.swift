@@ -6684,6 +6684,22 @@ final class EditorViewModel {
     /// (2026-08-25 review, finding C3).
     private func prepareForHistoryChange() {
         cancelSymmetryAxisPick()
+        // A body move in progress is only a preview over `moveBefore`. Put
+        // the bodies back and end it, or its next tick (and its commit)
+        // would re-apply transforms measured from before the Undo.
+        if let before = moveBefore {
+            moveBefore = nil
+            moveRotationPivot = nil
+            moveGizmoBasis = nil
+            moveDragDelta = nil
+            session.preview { document in
+                for (id, original) in before {
+                    if let index = document.bodyIndex(of: id) {
+                        document.bodies[index].transform = original
+                    }
+                }
+            }
+        }
         retainedCircleCenterReadoutID = nil
         if selectedSketchPoints.count == 1,
            let point = selectedSketchPoints.first, point.role == .center,
@@ -6743,6 +6759,10 @@ final class EditorViewModel {
         clearChain()
         sketchEntityDrag = nil
         sketchGizmoDrag = nil
+        // The edge and radius drags amend their own command every tick; one
+        // left open across Undo would write its stale baseline back.
+        rectangleEdgeDrag = nil
+        sketchRadialDrag = nil
         let liveEntityIDs = Set(session.document.sketches.flatMap { $0.entities.map(\.id) })
         selectedSketchEntityIDs = selectedSketchEntityIDs.intersection(liveEntityIDs)
         selectedSketchPoints = selectedSketchPoints.filter { liveEntityIDs.contains($0.entityID) }
@@ -12820,7 +12840,11 @@ final class EditorViewModel {
         // constrained geometry holds and under-constrained geometry follows.
         // Body translates keep the direct path (the solver pins a single
         // point, which would deform rather than translate a whole entity).
-        if drag.control != nil,
+        // A spline's inner fit points are not solver variables (only its
+        // ends are), so they always take the direct path below.
+        var innerSplinePoint = false
+        if case .splinePoint? = drag.control { innerSplinePoint = true }
+        if drag.control != nil, !innerSplinePoint,
            !(sketch.constraints.isEmpty && sketch.dimensions.isEmpty) {
             updateSolvedSketchEntityDrag(&drag, raw: raw, sketch: sketch)
             return
@@ -18644,9 +18668,11 @@ final class EditorViewModel {
             name = "\(preferredName)\(index)"
         }
         let variable = Variable(name: name, expression: expression, value: 0)
-        session.perform(AddVariableCommand(variable: variable))
-        prepareForHistoryChange()
-        session.variablesDidChange()
+        session.performAsOneStep {
+            session.perform(AddVariableCommand(variable: variable))
+            prepareForHistoryChange()
+            session.variablesDidChange()
+        }
         session.save()
         return name
     }
@@ -18663,9 +18689,11 @@ final class EditorViewModel {
             name = "var\(index)"
         }
         let variable = Variable(name: name, expression: "0", value: 0)
-        session.perform(AddVariableCommand(variable: variable))
-        prepareForHistoryChange()
-        session.variablesDidChange()
+        session.performAsOneStep {
+            session.perform(AddVariableCommand(variable: variable))
+            prepareForHistoryChange()
+            session.variablesDidChange()
+        }
         session.save()
     }
 
@@ -18694,9 +18722,11 @@ final class EditorViewModel {
         var after = before
         after.name = trimmedName
         after.expression = expression
-        session.perform(EditVariableCommand(before: before, after: after))
-        prepareForHistoryChange()
-        session.variablesDidChange()
+        session.performAsOneStep {
+            session.perform(EditVariableCommand(before: before, after: after))
+            prepareForHistoryChange()
+            session.variablesDidChange()
+        }
         session.save()
     }
 
@@ -18705,9 +18735,11 @@ final class EditorViewModel {
     func deleteVariable(_ id: VariableID) {
         guard let index = session.document.variables.firstIndex(where: { $0.id == id }) else { return }
         let variable = session.document.variables[index]
-        session.perform(RemoveVariableCommand(index: index, variable: variable))
-        prepareForHistoryChange()
-        session.variablesDidChange()
+        session.performAsOneStep {
+            session.perform(RemoveVariableCommand(index: index, variable: variable))
+            prepareForHistoryChange()
+            session.variablesDidChange()
+        }
         session.save()
     }
 

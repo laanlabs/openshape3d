@@ -176,6 +176,9 @@ nonisolated extension ProjectArchive {
 
         var out = self
         out.itemFolders = itemFolders.map(rewritten)
+        // The bodies a feature makes but the person deleted: the same ids as
+        // the features' outputs, so they must be renamed with them.
+        out.deletedBodyIDs = deletedBodyIDs.map(rewritten)
         // Drawings name the bodies they draw (and key moved views by view id).
         out.drawings = drawings.map(rewritten)
         // Decals name their bodies (images are base64, which has no hyphens

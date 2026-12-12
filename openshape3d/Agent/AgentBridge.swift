@@ -109,7 +109,9 @@ final class AgentBridge {
             // where this command does not apply. Say which state.
             // What is missing is read BEFORE running: afterwards the state has moved.
             let blocker = viewModel.commandBlocker(id)
-            let ran = viewModel.runCommand(id)
+            // Single Key Action is about physical keystrokes. Honouring it
+            // here opened Command Search and reported the command as run.
+            let ran = viewModel.runCommand(id, honoringSingleKeyAction: false)
             var payload = snapshot(of: viewModel)
             payload["id"] = id
             payload["ran"] = ran
@@ -282,17 +284,18 @@ final class AgentBridge {
             // exotic one.
             let normal = entities.enumerated().filter { !constructionIndices.contains($0.offset) }.map(\.element)
             let construction = entities.enumerated().filter { constructionIndices.contains($0.offset) }.map(\.element)
-            var steps = 0
+            // Counted from the stack, not by hand: the rebuild below adds a
+            // step of its own when a feature depends on this sketch.
+            let mark = session.undoStack.performedCount
             if !normal.isEmpty {
                 session.perform(AddSketchEntitiesCommand(sketchID: sketchID, entities: normal))
-                steps += 1
             }
             if !construction.isEmpty {
                 session.perform(AddSketchEntitiesCommand(
                     sketchID: sketchID, entities: construction, asConstruction: true))
-                steps += 1
             }
             session.rebuildForSketchChange(sketchID)
+            let steps = session.undoStack.performedCount - mark
             return execOK(viewModel, [
                 "sketchID": sketchID.raw.uuidString,
                 "entityIDs": entities.map { $0.id.uuidString },
@@ -367,6 +370,10 @@ final class AgentBridge {
         case let .pattern(bodyID, spec):
             if let bad = missingBody([bodyID], session) { return bad }
             // count includes the original, so a pattern emits count-1 NEW bodies.
+            guard spec.count <= AgentExec.maxPatternCount else {
+                return .failure(400, "Bad Request", error: "bad_count",
+                                message: "\"count\" can be at most \(AgentExec.maxPatternCount) instances.")
+            }
             let outputs = (0..<max(0, spec.count - 1)).map { _ in BodyID() }
             return record(FeatureNode(
                 name: spec.kind == .circular ? "Circular Pattern" : "Linear Pattern",
