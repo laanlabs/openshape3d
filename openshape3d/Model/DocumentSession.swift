@@ -81,6 +81,8 @@ final class DocumentSession {
         var images: Set<UUID> = []
         var symbols: Set<UUID> = []
         var features: Set<UUID> = []
+        /// Where each unreadable feature sat, so `save()` can keep its place.
+        var featureSlots: [UnreadableFeatureSlot] = []
         /// Bodies whose row decoded but one COLUMN did not — the column's
         /// blob must not be overwritten by the nil we decoded to.
         var bodyPrimitive: Set<UUID> = []
@@ -124,9 +126,49 @@ final class DocumentSession {
 
     private var saveTask: Task<Void, Never>?
 
+    // MARK: - One writer per project
+
+    /// Why this session never writes to the store, nil when it may: the
+    /// store is in a newer format, or the design was already open in another
+    /// window when this one opened it. The editor shows it for as long as
+    /// the design is open.
+    private(set) var readOnlyReason: String?
+
+    /// The design was already open for editing when this session loaded it.
+    /// Each session saves by making the store match its own document, so two
+    /// of them on one project delete each other's new rows; the later one
+    /// stays read-only for its whole life (its copy goes stale the moment
+    /// the first one saves).
+    private var openedBesideAnotherWriter = false
+
+    private final class WeakSession {
+        weak var session: DocumentSession?
+        init(_ session: DocumentSession) { self.session = session }
+    }
+
+    /// The session allowed to save each open project. Windows share one
+    /// `ModelContext`, so the `Project` object identifies the project.
+    private static var writers: [ObjectIdentifier: WeakSession] = [:]
+
+    /// Take (or confirm) the right to save this project.
+    private func holdsWriteAccess() -> Bool {
+        guard !openedBesideAnotherWriter else { return false }
+        let key = ObjectIdentifier(project)
+        if let holder = Self.writers[key]?.session, holder !== self { return false }
+        Self.writers[key] = WeakSession(self)
+        return true
+    }
+
+    /// The editor is leaving the screen: let another window edit the design.
+    func releaseWriteAccess() {
+        let key = ObjectIdentifier(project)
+        if Self.writers[key]?.session === self { Self.writers[key] = nil }
+    }
+
     init(project: Project, modelContext: ModelContext) {
         self.project = project
         self.modelContext = modelContext
+        openedBesideAnotherWriter = !holdsWriteAccess()
         load()
     }
 
@@ -141,6 +183,16 @@ final class DocumentSession {
     func amend(_ command: DocumentCommand) {
         undoStack.amendLast(command, on: &document)
         didChange()
+    }
+
+    /// Run `edits` and leave everything they performed as ONE undo step.
+    /// For edits that fan out (a variable, then the feature and sketch
+    /// rebuilds that depend on it): as separate steps, one Undo reverted
+    /// only the last rebuild and left values and solids out of step.
+    func performAsOneStep(title: String? = nil, _ edits: () -> Void) {
+        let mark = undoStack.performedCount
+        edits()
+        undoStack.collapse(since: mark, title: title)
     }
 
     /// Transient (non-undoable) document update, e.g. live transform during a
@@ -167,6 +219,15 @@ final class DocumentSession {
 
     private func didChange(autosave: Bool = true) {
         changeCount += 1
+        // A material column this build could not read is kept as stored only
+        // until the person gives the body a material of their own. From then
+        // on the column is theirs, and clearing it must reach disk too.
+        if !unreadableRows.bodyMaterial.isEmpty || !unreadableRows.bodyFaceMaterials.isEmpty {
+            for body in document.bodies {
+                if body.material != nil { unreadableRows.bodyMaterial.remove(body.id.raw) }
+                if !body.faceMaterials.isEmpty { unreadableRows.bodyFaceMaterials.remove(body.id.raw) }
+            }
+        }
         if autosave {
             scheduleAutosave()
         }
@@ -857,7 +918,11 @@ final class DocumentSession {
                 loaded.features.nodes.append(node)
             } else {
                 unreadableRows.features.insert(persisted.featureID)
-                if let marker = savedMarker, position < marker {
+                let beforeMarker = savedMarker.map { position < $0 } ?? false
+                unreadableRows.featureSlots.append(.init(
+                    id: persisted.featureID, liveBefore: loaded.features.nodes.count,
+                    beforeMarker: beforeMarker))
+                if beforeMarker {
                     skippedBeforeMarker += 1
                 }
             }
@@ -886,6 +951,13 @@ final class DocumentSession {
             read-only here — changes will not be saved. Update the app to \
             edit it.
             """)
+            readOnlyReason = loadWarning
+        } else if openedBesideAnotherWriter {
+            loadWarning = L("""
+            This design is already open in another window. It opens \
+            read-only here — changes made in this window will not be saved.
+            """)
+            readOnlyReason = loadWarning
         } else {
             // Both conditions can hold at once — report each, rather than
             // letting the row message hide which shapes lost detail.
@@ -1028,6 +1100,23 @@ final class DocumentSession {
         // build — the diffs below would delete every row it couldn't decode.
         // The user was warned at load (`loadWarning`).
         guard !storeIsNewerThanApp else { return }
+        // Nor may two sessions write one project: each would delete the rows
+        // only the other holds. The window that opened it first keeps the pen.
+        guard holdsWriteAccess() else {
+            if readOnlyReason == nil {
+                readOnlyReason = L("""
+                This design is now open in another window. Changes made in \
+                this window are no longer saved.
+                """)
+                lastSaveError = readOnlyReason
+                // For good: this copy is stale once the other window saves.
+                openedBesideAnotherWriter = true
+            }
+            return
+        }
+        // Items that could not be encoded this time. Each keeps what the
+        // store already holds, and the save is reported as incomplete.
+        var unwritten = 0
 
         // Diff by ID against the persisted objects. Every deletion loop
         // excludes `unreadableRows` — rows load() couldn't decode are not in
@@ -1043,7 +1132,10 @@ final class DocumentSession {
         var liveIDs = Set<UUID>()
         for body in document.bodies {
             liveIDs.insert(body.id.raw)
-            guard let transformData = try? JSONEncoder().encode(body.transform) else { continue }
+            guard let transformData = try? JSONEncoder().encode(body.transform) else {
+                unwritten += 1
+                continue
+            }
             let primitiveData = body.primitive.flatMap { try? JSONEncoder().encode($0) }
             let meshData = MeshBlob.encode(body.render)
             let materialData = body.material.flatMap { try? JSONEncoder().encode($0) }
@@ -1051,6 +1143,13 @@ final class DocumentSession {
             // Analytic geometry, when this body has it — so roundness and boolean
             // composability survive a reload instead of degrading to triangles.
             let brepData = body.brep.flatMap { OCCTKernel.serialize($0) }
+            // "Nothing to write" and "could not be written" both arrive as
+            // nil. Only the first may clear a stored column.
+            let primitiveFailed = body.primitive != nil && primitiveData == nil
+            let materialFailed = body.material != nil && materialData == nil
+            let faceMaterialsFailed = !body.faceMaterials.isEmpty && faceMaterialsData == nil
+            let brepFailed = body.brep != nil && brepData == nil
+            if primitiveFailed || materialFailed || faceMaterialsFailed { unwritten += 1 }
 
             if let persisted = persistedByID[body.id.raw] {
                 let id = body.id.raw
@@ -1083,19 +1182,26 @@ final class DocumentSession {
 
                 persisted.name = body.name
                 persisted.transformData = transformData
-                if !(preserve(unreadableRows.bodyPrimitive, primitiveData) && meshUnchanged) {
+                // A column that failed to encode keeps its stored blob the
+                // same way, and under the same condition for the two tied to
+                // geometry: a stored brep or primitive describing a shape the
+                // body no longer has is worse than none.
+                let geometryStands = (primitiveFailed || brepFailed) && persisted.meshData == meshData
+                if !(preserve(unreadableRows.bodyPrimitive, primitiveData) && meshUnchanged),
+                   !(primitiveFailed && geometryStands) {
                     persisted.primitiveData = primitiveData
                 }
                 persisted.meshData = meshData
                 persisted.isHidden = body.isHidden
                 // Material is independent of geometry — no mesh condition.
-                if !preserve(unreadableRows.bodyMaterial, materialData) {
+                if !preserve(unreadableRows.bodyMaterial, materialData), !materialFailed {
                     persisted.materialData = materialData
                 }
-                if !preserve(unreadableRows.bodyFaceMaterials, faceMaterialsData) {
+                if !preserve(unreadableRows.bodyFaceMaterials, faceMaterialsData), !faceMaterialsFailed {
                     persisted.faceMaterialsData = faceMaterialsData
                 }
-                if !(preserve(unreadableRows.bodyBrep, brepData) && meshUnchanged) {
+                if !(preserve(unreadableRows.bodyBrep, brepData) && meshUnchanged),
+                   !(brepFailed && geometryStands) {
                     persisted.brepData = brepData
                 }
             } else {
@@ -1127,7 +1233,7 @@ final class DocumentSession {
         var liveSketchIDs = Set<UUID>()
         for sketch in document.sketches {
             liveSketchIDs.insert(sketch.id.raw)
-            guard let data = try? JSONEncoder().encode(sketch) else { continue }
+            guard let data = try? JSONEncoder().encode(sketch) else { unwritten += 1; continue }
             if let persisted = persistedSketchByID[sketch.id.raw] {
                 persisted.sketchData = data
             } else {
@@ -1149,7 +1255,7 @@ final class DocumentSession {
         var livePlaneIDs = Set<UUID>()
         for plane in document.planes {
             livePlaneIDs.insert(plane.id.raw)
-            guard let data = try? JSONEncoder().encode(plane) else { continue }
+            guard let data = try? JSONEncoder().encode(plane) else { unwritten += 1; continue }
             if let persisted = persistedPlaneByID[plane.id.raw] {
                 persisted.planeData = data
             } else {
@@ -1171,7 +1277,7 @@ final class DocumentSession {
         var liveAxisIDs = Set<UUID>()
         for axis in document.axes {
             liveAxisIDs.insert(axis.id.raw)
-            guard let data = try? JSONEncoder().encode(axis) else { continue }
+            guard let data = try? JSONEncoder().encode(axis) else { unwritten += 1; continue }
             if let persisted = persistedAxisByID[axis.id.raw] {
                 persisted.axisData = data
             } else {
@@ -1196,7 +1302,7 @@ final class DocumentSession {
             // Blob lives in the externalStorage column; strip it from the JSON.
             var info = image
             info.imageData = Data()
-            guard let infoData = try? JSONEncoder().encode(info) else { continue }
+            guard let infoData = try? JSONEncoder().encode(info) else { unwritten += 1; continue }
             if let persisted = persistedImageByID[image.id.raw] {
                 persisted.infoData = infoData
                 persisted.imageData = image.imageData
@@ -1221,7 +1327,7 @@ final class DocumentSession {
         var liveSymbolIDs = Set<UUID>()
         for symbol in document.symbols {
             liveSymbolIDs.insert(symbol.id.raw)
-            guard let data = try? JSONEncoder().encode(symbol) else { continue }
+            guard let data = try? JSONEncoder().encode(symbol) else { unwritten += 1; continue }
             if let persisted = persistedSymbolByID[symbol.id.raw] {
                 persisted.symbolData = data
             } else {
@@ -1244,20 +1350,38 @@ final class DocumentSession {
             persistedFeatureByID[persisted.featureID] = persisted
         }
         var liveFeatureIDs = Set<UUID>()
+        // Rows this build could not read keep their place in the order, and
+        // the marker counts them again (see `FeatureRowOrder`). With none,
+        // this is each node's own position and the marker as it stands.
+        let rowOrder = FeatureRowOrder.assign(
+            liveCount: document.features.nodes.count,
+            marker: document.features.rollbackIndex,
+            unreadable: unreadableRows.featureSlots.filter { persistedFeatureByID[$0.id] != nil })
         for (index, node) in document.features.nodes.enumerated() {
             liveFeatureIDs.insert(node.id.raw)
-            let kindData = encodeFeatureKind(node.kind)
-            let outputBodyIDData = encodeBodyIDs(node.outputBodyIDs)
+            // A node that will not encode keeps its stored row untouched (or
+            // is not added): an empty kind blob would not decode again.
+            guard let kindData = tryEncodeFeatureKind(node.kind),
+                  let outputBodyIDData = tryEncodeBodyIDs(node.outputBodyIDs)
+            else { unwritten += 1; continue }
             if let persisted = persistedFeatureByID[node.id.raw] {
-                persisted.orderIndex = index
+                persisted.orderIndex = rowOrder.live[index]
                 persisted.name = node.name
                 persisted.suppressed = node.suppressed
                 persisted.kindData = kindData
                 persisted.outputBodyIDData = outputBodyIDData
             } else {
-                let persisted = encodeFeature(node, orderIndex: index)
+                let persisted = PersistedFeature(
+                    featureID: node.id.raw, orderIndex: rowOrder.live[index], name: node.name,
+                    suppressed: node.suppressed, kindData: kindData,
+                    outputBodyIDData: outputBodyIDData)
                 persisted.project = project
                 modelContext.insert(persisted)
+            }
+        }
+        for (id, index) in rowOrder.unreadable {
+            if let persisted = persistedFeatureByID[id], persisted.orderIndex != index {
+                persisted.orderIndex = index
             }
         }
         for persisted in project.features
@@ -1267,7 +1391,7 @@ final class DocumentSession {
         }
         // Phase D (Tranche 5) rollback marker: mirror the in-memory graph's marker
         // onto the Project scalar column (nil = all nodes active).
-        project.rollbackIndex = document.features.rollbackIndex
+        project.rollbackIndex = rowOrder.marker
 
         // Phase D variables (spec §6.6): diff by variableID, mirroring the
         // PersistedFeature block. `orderIndex` is the variable's array position so
@@ -1299,7 +1423,15 @@ final class DocumentSession {
         // (undo of a delete puts the item back in its folder) but are pruned
         // on the way to disk. A blob load() couldn't decode is left alone.
         if !unreadableRows.itemFolders {
-            let folders = ItemFolderTree(document.itemFolders).pruned(to: document.itemKeys)
+            // Items this build could not read are still in the store, so
+            // they keep their place in a folder.
+            var keys = document.itemKeys
+            for id in unreadableRows.bodies { keys.insert(.body(BodyID(raw: id))) }
+            for id in unreadableRows.sketches { keys.insert(.sketch(SketchID(raw: id))) }
+            for id in unreadableRows.planes { keys.insert(.plane(ConstructionPlaneID(raw: id))) }
+            for id in unreadableRows.axes { keys.insert(.axis(ConstructionAxisID(raw: id))) }
+            for id in unreadableRows.images { keys.insert(.image(InsertedImageID(raw: id))) }
+            let folders = ItemFolderTree(document.itemFolders).pruned(to: keys)
             let data = folders.isEmpty ? nil : try? JSONEncoder().encode(folders)
             if project.itemFoldersData != data { project.itemFoldersData = data }
         }
@@ -1336,7 +1468,11 @@ final class DocumentSession {
         project.formatVersion = Project.currentFormatVersion
         do {
             try modelContext.save()
-            lastSaveError = nil
+            // A save that left items behind is not a clean save.
+            lastSaveError = unwritten == 0 ? nil : L("""
+                \(unwritten) item(s) could not be written. Each keeps its \
+                last saved state.
+                """)
         } catch {
             // Silent save failures were review finding C1 — record them so
             // the editor can tell the user their work isn't reaching disk.

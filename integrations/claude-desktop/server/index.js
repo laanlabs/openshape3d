@@ -31,11 +31,11 @@ const NOT_PAIRED =
 
 let port = null;
 
-function request(method, port, urlPath, body) {
+function request(method, port, urlPath, body, withCode = true) {
   return new Promise((resolve, reject) => {
     const data = body === undefined ? null : Buffer.from(JSON.stringify(body));
     const headers = { Accept: "application/json, text/event-stream" };
-    if (CODE) headers.Authorization = "Bearer " + CODE;
+    if (CODE && withCode) headers.Authorization = "Bearer " + CODE;
     if (data) { headers["Content-Type"] = "application/json"; headers["Content-Length"] = data.length; }
     const req = http.request({ host: HOST, port, path: urlPath, method, headers, timeout: 330000 }, (res) => {
       const chunks = [];
@@ -50,12 +50,14 @@ function request(method, port, urlPath, body) {
 }
 
 // The first port in the range where OpenShape 3D itself answers. 8787 is a
-// popular number; a stranger there must not look like a broken app.
+// popular number; a stranger there must not look like a broken app. The probe
+// carries no pairing code: the code goes only to a port that has already said
+// it is OpenShape 3D.
 async function findApp() {
   if (port !== null) return port;
   for (const candidate of PORTS) {
     try {
-      const reply = await request("GET", candidate, "/v1/health");
+      const reply = await request("GET", candidate, "/v1/health", undefined, false);
       if (JSON.parse(reply.text).app === "openshape3d") { port = candidate; return port; }
     } catch (_) { /* refused, not JSON, someone else */ }
   }

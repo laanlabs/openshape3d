@@ -321,6 +321,64 @@ nonisolated func encodeFeatureKind(_ kind: FeatureKind) -> Data {
     (try? JSONEncoder().encode(kind)) ?? Data()
 }
 
+/// JSON-encode a `FeatureKind`, or nil when it cannot be encoded (a
+/// non-finite number, say). `save()` uses this one: writing the empty blob
+/// `encodeFeatureKind` falls back to would replace a good stored feature
+/// with one that no longer decodes.
+nonisolated func tryEncodeFeatureKind(_ kind: FeatureKind) -> Data? {
+    try? JSONEncoder().encode(kind)
+}
+
+/// JSON-encode a node's `[BodyID]`, or nil on failure.
+nonisolated func tryEncodeBodyIDs(_ ids: [BodyID]) -> Data? {
+    try? JSONEncoder().encode(ids)
+}
+
+/// A feature row this build could not decode, and where it sat among the
+/// rows it could: `liveBefore` readable features came before it.
+nonisolated struct UnreadableFeatureSlot: Equatable, Sendable {
+    var id: UUID
+    var liveBefore: Int
+    /// It sat inside the active prefix the rollback marker counts.
+    var beforeMarker: Bool
+}
+
+/// Row order for the feature table when some rows could not be read.
+///
+/// `load()` leaves unreadable rows out of the graph and lowers the rollback
+/// marker by the number that sat before it. Saving the readable nodes as
+/// 0..<n with that lowered marker would give two rows the same index and
+/// leave the marker short for a build that can read every row. This keeps
+/// each unreadable row in its place and counts it back into the marker.
+nonisolated enum FeatureRowOrder {
+    static func assign(
+        liveCount: Int, marker: Int?, unreadable: [UnreadableFeatureSlot]
+    ) -> (live: [Int], unreadable: [UUID: Int], marker: Int?) {
+        let slots = unreadable.sorted { $0.liveBefore < $1.liveBefore }
+        var live: [Int] = []
+        var held: [UUID: Int] = [:]
+        var next = 0
+        var cursor = 0
+        for position in 0...max(0, liveCount) {
+            while cursor < slots.count, min(max(0, slots[cursor].liveBefore), liveCount) == position {
+                held[slots[cursor].id] = next
+                next += 1
+                cursor += 1
+            }
+            if position < liveCount {
+                live.append(next)
+                next += 1
+            }
+        }
+        let stored = marker.map { marker in
+            marker + slots.filter {
+                $0.liveBefore < marker || ($0.liveBefore == marker && $0.beforeMarker)
+            }.count
+        }
+        return (live, held, stored)
+    }
+}
+
 /// JSON-decode a `FeatureKind`; nil if the blob is empty/corrupt.
 nonisolated func decodeFeatureKind(_ data: Data) -> FeatureKind? {
     try? JSONDecoder().decode(FeatureKind.self, from: data)

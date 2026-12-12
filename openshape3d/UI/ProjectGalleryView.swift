@@ -30,6 +30,8 @@ struct ProjectGalleryView: View {
     @State private var creatingFolder = false
     @State private var newFolderName = ""
     @State private var deletingFolder: ProjectFolder?
+    /// The design whose context-menu Delete is waiting to be confirmed.
+    @State private var deletingProject: Project?
     @State private var moveRequest: MoveRequest?
     @State private var didHandleLaunchHooks = false
     @State private var showArchiveImporter = false
@@ -140,6 +142,22 @@ struct ProjectGalleryView: View {
             } message: {
                 Text(deleteFolderMessage)
             }
+            .alert(
+                "Delete “\(deletingProject?.name ?? "")”?",
+                isPresented: Binding(
+                    get: { deletingProject != nil },
+                    set: { if !$0 { deletingProject = nil } }
+                )
+            ) {
+                Button("Delete", role: .destructive) {
+                    if let project = deletingProject { deleteDesigns([project]) }
+                    deletingProject = nil
+                }
+                .accessibilityIdentifier("ConfirmDeleteDesign")
+                Button("Cancel", role: .cancel) { deletingProject = nil }
+            } message: {
+                Text("This permanently deletes the design and its saved versions.")
+            }
             .fileImporter(
                 isPresented: $showArchiveImporter,
                 allowedContentTypes: [ExportDocument.os3dType, .data]
@@ -223,6 +241,7 @@ struct ProjectGalleryView: View {
                     if let project = renamingProject, !renameText.isEmpty {
                         project.name = renameText
                         project.modifiedAt = Date()
+                        save()
                     }
                     renamingProject = nil
                 }
@@ -412,8 +431,7 @@ struct ProjectGalleryView: View {
                     Label("Move to Folder…", systemImage: "folder")
                 }
                 Button(role: .destructive) {
-                    ProjectVersionStore.shared.removeAll(project.versionsKey)
-                    modelContext.delete(project)
+                    deletingProject = project
                 } label: {
                     Label("Delete", systemImage: "trash")
                 }
@@ -630,16 +648,43 @@ struct ProjectGalleryView: View {
     private func delete(folder: ProjectFolder) {
         let doomed = Set([folder.folderID] + tree.descendants(of: folder.folderID).map(\.id))
         let survivor = tree.parent(of: folder.folderID)
+        var versionKeys: [UUID?] = []
         for project in projects where listedFolderID(of: project).map(doomed.contains) ?? false {
-            ProjectVersionStore.shared.removeAll(project.versionsKey)
+            versionKeys.append(project.versionsKey)
             modelContext.delete(project)
         }
         for row in folders where doomed.contains(row.folderID) {
             modelContext.delete(row)
         }
+        guard commitDeletion(versionKeys: versionKeys,
+                             failure: { L("Couldn't delete the folder. \($0)") }) else { return }
         history.removing(doomed, fallback: survivor)
         expandedFolders.subtract(doomed)
-        save()
+    }
+
+    /// Delete designs for good. Their version files go only once the store
+    /// has taken the deletion: removed first, a save that then failed (or an
+    /// app killed before it) left the design in place with its history gone.
+    @discardableResult
+    private func deleteDesigns(_ doomed: [Project]) -> Bool {
+        let versionKeys = doomed.map(\.versionsKey)
+        for project in doomed { modelContext.delete(project) }
+        return commitDeletion(versionKeys: versionKeys,
+                              failure: { L("Couldn't delete the selected designs. \($0)") })
+    }
+
+    /// Save pending deletions; on success drop the designs' version files,
+    /// on failure put the rows back and say so.
+    private func commitDeletion(versionKeys: [UUID?], failure: (String) -> String) -> Bool {
+        do {
+            try modelContext.save()
+        } catch {
+            modelContext.rollback()
+            importErrorMessage = failure(error.localizedDescription)
+            return false
+        }
+        for key in versionKeys { ProjectVersionStore.shared.removeAll(key) }
+        return true
     }
 
     /// Move designs and/or folders into `destination` (`nil` = root). A
@@ -722,16 +767,8 @@ struct ProjectGalleryView: View {
         // Resolve against the live query rather than `model(for:)`: an id whose
         // row was deleted elsewhere (another window, sync) can trap while
         // faulting, and `as?` cannot catch a trap.
-        for project in projects where selectedProjectIDs.contains(project.persistentModelID) {
-            ProjectVersionStore.shared.removeAll(project.versionsKey)
-            modelContext.delete(project)
-        }
-        do {
-            try modelContext.save()
-        } catch {
-            // Don't fail silently — the grid would still show the designs.
-            importErrorMessage = L("Couldn't delete the selected designs. \(error.localizedDescription)")
-        }
+        // A failed save is reported — the grid would still show the designs.
+        deleteDesigns(projects.filter { selectedProjectIDs.contains($0.persistentModelID) })
         exitSelectMode()
     }
 
@@ -779,13 +816,25 @@ struct ProjectGalleryView: View {
     private func restoreVersion(_ number: Int, of project: Project) {
         let store = ProjectVersionStore.shared
         guard let key = project.versionsKey, let archive = store.archive(key, number: number) else { return }
-        store.record(ProjectArchive.archive(from: project), key: key, note: L("Before restoring version \(number)"))
+        // The design as it is must be safe as a version before it is
+        // replaced. If that cannot be written (a full disk), nothing happens.
+        guard store.keep(ProjectArchive.archive(from: project), key: key,
+                         note: L("Before restoring version \(number)")) != .failed else {
+            importErrorMessage = L("Couldn't restore the version: the design as it is now could not be kept first.")
+            return
+        }
         let restored = archive.remappingAllUUIDs().insert(into: modelContext, name: project.name, trustingBRep: true)
         restored.folderID = project.folderID
         restored.createdAt = project.createdAt
         restored.versionsKey = key
         modelContext.delete(project)
-        try? modelContext.save()
+        do {
+            try modelContext.save()
+        } catch {
+            modelContext.rollback()
+            importErrorMessage = L("Couldn't restore the version. \(error.localizedDescription)")
+            return
+        }
         store.record(ProjectArchive.archive(from: restored), key: key, note: L("Restored from version \(number)"))
     }
 

@@ -28,7 +28,9 @@ drift apart. The tool list (`Agent/MCPTools.json`) and the modelling guide
 - **Paired**: a channel a person opened answers only callers presenting that
   installation's pairing code (`Authorization: Bearer …`; 100 random bits,
   Keychain). `/v1/health` alone answers without it, and then says only
-  `{"app":"openshape3d","pairing":"required"}` so a client can find the port.
+  `{"app":"openshape3d","pairing":"required","pid":…}` so a client can find the port.
+  Probe a port WITHOUT the pairing code and send the code only once the reply
+  says `openshape3d`: another program may hold a port in the range.
   A developer's `OS3D_AGENT=1` launch has no code — it is their own flag, on a
   build that never ships.
 - **No browsers**: any request with an `Origin` header is refused (every
