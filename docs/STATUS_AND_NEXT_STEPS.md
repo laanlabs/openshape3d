@@ -152,6 +152,22 @@ give them to whoever translates new text so the terms stay the same.
   (the Mac never crashed). Both were submitted for review that day.
 - Traditional Chinese is not included.
 
+## Mission log — 2026-12-13, 1.7.2 (build 12) submitted
+
+The user: "upload and submit 1.7.2". Version bump #185; both archives
+uploaded; store version 1.7.2 created for iOS and Mac, What's New in nine
+languages, Italian added as a store language; submitted for review on both
+platforms (released automatically after approval). It carries the left-handed
+helix, the spline fit points and the data-safety fixes of #184.
+
+In-app reports read the same day (12 open): nothing new to fix. "The pull
+produced no geometry" (f5955413, 1.4, a mesh-only body) was not reproduced:
+a UI run pulled the faces under four tap points, three directions each, and
+then broke off, so most faces were not tried. "Not built for iPhone Duo"
+(78575fdd, 1.7.1) could not be checked: this Mac has Xcode 26.6 and the
+iOS 26.5 simulator only. The upload warns again that from April 2027 builds
+need the iOS 27 SDK.
+
 ## Mission log — 2026-12-12, data safety (issues #177 to #183)
 
 Six reports came from someone reading the code (#178 to #183) and one from a
