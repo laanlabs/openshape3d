@@ -152,6 +152,18 @@ give them to whoever translates new text so the terms stay the same.
   (the Mac never crashed). Both were submitted for review that day.
 - Traditional Chinese is not included.
 
+## Mission log — 2026-12-15, the Claude Desktop extension repackaged
+
+1.7.2 (build 12, live) hands out the OLD extension: #184 changed
+`integrations/claude-desktop/server/index.js` (the probe sends no pairing
+code) but `scripts/sync_ai_resources.py` was not run, so the bundled
+`OpenShape3D.mcpb` still sends the code with its probe. The app side of #183
+is in 1.7.2; the relay side is not. Now: package rebuilt, extension version
+1.1.1, and `AgentMCPTests.testTheClaudeExtensionPackageIsBuiltFromItsSources`
+compares each file's checksum in the zip with its source (checked: it fails
+when `index.js` changes). Reaches people with the next store build; anyone who
+installed the extension must add it again from Settings ▸ AI Assistant.
+
 ## Mission log — 2026-12-13, 1.7.2 (build 12) submitted
 
 The user: "upload and submit 1.7.2". Version bump #185; both archives
