@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "openshape3d",
   "display_name": "OpenShape 3D",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Ask Claude to design 3D-printable parts in OpenShape 3D on this Mac, then save them as STL files for your printer.",
   "long_description": "Describe what you want — a flowerpot, a box for your electronics, a bracket — and Claude models it in OpenShape 3D while you watch, checks it is a solid that will print, and saves an STL to your Downloads folder.\n\nIn OpenShape 3D, open Settings ▸ AI Assistant, switch it on, and copy the pairing code into this extension. Everything stays on your Mac: the extension only talks to the OpenShape 3D app running on this computer.",
   "author": {

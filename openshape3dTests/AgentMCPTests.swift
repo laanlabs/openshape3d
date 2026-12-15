@@ -11,6 +11,7 @@
 //
 
 import XCTest
+import zlib
 import UIKit
 @testable import openshape3d
 
@@ -396,6 +397,29 @@ final class AgentMCPTests: XCTestCase {
             .trimmingCharacters(in: .whitespacesAndNewlines)
         XCTAssertEqual(AgentMCP.guide.trimmingCharacters(in: .whitespacesAndNewlines), body,
                        "run scripts/sync_ai_resources.py")
+    }
+
+    /// The checked-in extension package is built from the files beside it:
+    /// each file's checksum in the zip is the checksum of its source. A
+    /// change to the relay that is not repackaged would otherwise ship the
+    /// old relay (as 1.7.2 did).
+    func testTheClaudeExtensionPackageIsBuiltFromItsSources() throws {
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+        let package = try Data(contentsOf: root.appendingPathComponent("openshape3d/Agent/OpenShape3D.mcpb"))
+        let sources = ["manifest.json": "integrations/claude-desktop/manifest.json",
+                       "icon.png": "integrations/claude-desktop/icon.png",
+                       "server/index.js": "integrations/claude-desktop/server/index.js",
+                       "server/tools.json": "openshape3d/Agent/MCPTools.json"]
+        for (name, path) in sources {
+            let source = try Data(contentsOf: root.appendingPathComponent(path))
+            let expected = source.withUnsafeBytes { UInt32(crc32(0, $0.bindMemory(to: UInt8.self).baseAddress, UInt32(source.count))) }
+            // The first occurrence of the name is its local file header; the
+            // checksum sits 16 bytes before the name.
+            let found = try XCTUnwrap(package.range(of: Data(name.utf8)), name)
+            let at = found.lowerBound - 16
+            let stored = (0..<4).reduce(UInt32(0)) { $0 | UInt32(package[at + $1]) << (8 * UInt32($1)) }
+            XCTAssertEqual(stored, expected, "\(name) is stale: run scripts/sync_ai_resources.py")
+        }
     }
 
     func testTheClaudeExtensionIsBundled() {
