@@ -103,6 +103,62 @@ final class DataSafetyTests: XCTestCase {
         XCTAssertTrue(stack.undoCommands[0] is SetExpression)
     }
 
+    // MARK: - A live sketch drag: a move command with a provisional rebuild on top
+
+    /// Stands in for the rebuild: it sets a second variable (the "solid")
+    /// and reverts to what the solid was before the drag.
+    private struct SetSolid: DocumentCommand {
+        let title = "Update Sketch"
+        let before: String
+        let after: String
+        func apply(to document: inout DesignDocument) { document.variables[1].expression = after }
+        func revert(in document: inout DesignDocument) { document.variables[1].expression = before }
+    }
+
+    func testALiveDragLeavesOneStepThatUndoesTheSketchAndTheSolidTogether() {
+        let stack = UndoStack()
+        var doc = document()
+        doc.variables.append(Variable(name: "solid", expression: "solid 0"))
+        stack.perform(SetExpression(title: "Earlier", before: "start", after: "0"), on: &doc)
+        let mark = stack.performedCount
+
+        // Tick 1: move, then the provisional rebuild.
+        stack.perform(SetExpression(title: "Move", before: "0", after: "1"), on: &doc)
+        stack.perform(SetSolid(before: "solid 0", after: "solid 1"), on: &doc)
+        // Tick 2, no rebuild due: the move under the rebuild is amended and
+        // the solid stays as the last rebuild left it (no flicker back).
+        stack.amendBelowLast(SetExpression(title: "Move", before: "0", after: "2"), on: &doc)
+        XCTAssertEqual(doc.variables.map(\.expression), ["2", "solid 1"])
+        XCTAssertEqual(stack.undoCommands.map(\.title), ["Earlier", "Move", "Update Sketch"])
+        // Tick 3: move, the old rebuild taken back, a new one made.
+        stack.amendBelowLast(SetExpression(title: "Move", before: "0", after: "3"), on: &doc)
+        stack.dropLast(on: &doc)
+        XCTAssertEqual(doc.variables[1].expression, "solid 0", "taken back to the solid before the drag")
+        stack.perform(SetSolid(before: "solid 0", after: "solid 3"), on: &doc)
+        // The end of the drag.
+        stack.collapse(since: mark)
+
+        XCTAssertEqual(stack.undoCommands.map(\.title), ["Earlier", "Move"],
+                       "a long drag is one step, and the earlier step is not swallowed")
+        XCTAssertFalse(stack.canRedo, "a dropped provisional step leaves nothing to redo")
+        stack.undo(on: &doc)
+        XCTAssertEqual(doc.variables.map(\.expression), ["0", "solid 0"])
+        stack.redo(on: &doc)
+        XCTAssertEqual(doc.variables.map(\.expression), ["3", "solid 3"])
+    }
+
+    func testLiveRebuildsArePacedByTheirOwnCost() {
+        typealias VM = EditorViewModel
+        XCTAssertTrue(VM.liveSketchRebuildIsDue(now: 10, lastFinished: 0, lastDuration: 0), "the first tick")
+        XCTAssertFalse(VM.liveSketchRebuildIsDue(now: 10.01, lastFinished: 10, lastDuration: 0.001),
+                       "never more often than every 30 ms")
+        XCTAssertFalse(VM.liveSketchRebuildIsDue(now: 10.2, lastFinished: 10, lastDuration: 0.1),
+                       "a 100 ms rebuild waits 300 ms")
+        XCTAssertTrue(VM.liveSketchRebuildIsDue(now: 10.31, lastFinished: 10, lastDuration: 0.1))
+        XCTAssertFalse(VM.liveSketchRebuildIsDue(now: 99, lastFinished: 10, lastDuration: 0.5),
+                       "one slow rebuild ends live updating for the drag")
+    }
+
     // MARK: - Feature rows around unreadable ones
 
     func testFeatureRowsKeepTheirNumbersWhenEverythingIsReadable() {

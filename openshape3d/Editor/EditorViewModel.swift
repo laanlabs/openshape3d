@@ -10950,6 +10950,32 @@ final class EditorViewModel {
         return out
     }
 
+    /// The points of every spline in the active sketch that can be dragged
+    /// but are not solver points, so `sketchPointMarkers` has no marker for
+    /// them: the fit points between a spline's two ends, and all the control
+    /// points of a control-point spline. Without a marker there was nothing
+    /// to aim at (issue #175).
+    var sketchSplinePointMarkers: [SketchPointMarker] {
+        guard let sketch = activeSketch else { return [] }
+        return Self.splinePointMarkers(in: sketch)
+    }
+
+    nonisolated static func splinePointMarkers(in sketch: Sketch) -> [SketchPointMarker] {
+        var out: [SketchPointMarker] = []
+        for entity in sketch.entities {
+            guard case .spline = entity else { continue }
+            for (kind, local) in SketchHitTester.controlPoints(of: entity) {
+                guard case .splinePoint(let index) = kind else { continue }
+                let w = sketch.plane.toWorld(local)
+                out.append(SketchPointMarker(
+                    id: "\(entity.id):splinePoint\(index)",
+                    world: SIMD3<Float>(Float(w.x), Float(w.y), Float(w.z)),
+                    state: .free, isRectangleCorner: false))
+            }
+        }
+        return out
+    }
+
     /// Rectangle centers are rigid-translation controls, not independent
     /// solver points. Keep them separate from endpoint constraint markers.
     static let rectangleCenterLockOffset: CGFloat = 40
@@ -11139,8 +11165,45 @@ final class EditorViewModel {
         /// does not change while dragging, so later ticks pass it back and
         /// skip the null-space analysis (most of a large sketch's tick).
         var structuralDOF: Int?
+        /// `session.undoMark` when the drag began: its move commands and the
+        /// live rebuilds between them fold into one step from here.
+        var undoMark = 0
+        /// When the last live rebuild finished and how long it took
+        /// (`systemUptime`), to pace the next one.
+        var lastRebuildFinished: TimeInterval = 0
+        var lastRebuildDuration: TimeInterval = 0
     }
     private var sketchEntityDrag: SketchEntityDrag?
+
+    /// A live rebuild slower than this ends live updating for the rest of the
+    /// drag; the solid then catches up on release, as it always did.
+    nonisolated static let liveSketchRebuildCeiling: TimeInterval = 0.4
+
+    /// Whether a drag tick may rebuild the solids now: never sooner than
+    /// three times the last rebuild's own duration after it finished (so the
+    /// sketch stays responsive), and not at all once one rebuild was slow.
+    nonisolated static func liveSketchRebuildIsDue(
+        now: TimeInterval, lastFinished: TimeInterval, lastDuration: TimeInterval
+    ) -> Bool {
+        guard lastDuration <= liveSketchRebuildCeiling else { return false }
+        return now - lastFinished >= max(0.03, 3 * lastDuration)
+    }
+
+    /// The solids follow a sketch point while it is being dragged (issue
+    /// #175: before, they only caught up on release).
+    private func rebuildSolidsDuringSketchDrag() {
+        guard var drag = sketchEntityDrag, drag.pushed, !sketchSolveConflict,
+              session.featuresDepend(on: drag.sketchID) else { return }
+        let started = ProcessInfo.processInfo.systemUptime
+        guard Self.liveSketchRebuildIsDue(
+            now: started, lastFinished: drag.lastRebuildFinished,
+            lastDuration: drag.lastRebuildDuration) else { return }
+        session.rebuildDuringSketchDrag(drag.sketchID)
+        let finished = ProcessInfo.processInfo.systemUptime
+        drag.lastRebuildFinished = finished
+        drag.lastRebuildDuration = finished - started
+        sketchEntityDrag = drag
+    }
 
     /// Screen-sized acquisition targets at the current camera scale. Only a
     /// numerical epsilon floor remains; model-unit floors swallow short edges.
@@ -12799,7 +12862,8 @@ final class EditorViewModel {
             control: control?.kind,
             before: entity,
             grabPoint: raw,
-            baseline: sketch.entities
+            baseline: sketch.entities,
+            undoMark: session.undoMark
         )
         sketchStrokeStart = nil
         pendingEntity = nil
@@ -13895,6 +13959,7 @@ final class EditorViewModel {
         if sketchEntityDrag != nil {
             guard let raw = rawSketchPoint(from: ray) else { return }
             updateSketchEntityDrag(raw: raw)
+            rebuildSolidsDuringSketchDrag()
             return
         }
         guard let tool, let start = sketchStrokeStart,
@@ -13962,12 +14027,16 @@ final class EditorViewModel {
         if let drag = sketchEntityDrag {
             // Drop-to-weld (plan §B): releasing a control point onto a nearby
             // point adds an explicit coincident (its own undo step, guarded).
+            // The live rebuild is provisional: take it back before anything
+            // else is performed on top of it.
+            session.dropLiveSketchRebuild()
             maybeAddDragCoincident(drag)
             sketchEntityDrag = nil // move command already pushed/amended live
             // Phase D: an entity move reshapes any profile a feature reads —
             // rebuild dependent features at the drag-commit boundary (cheap when
-            // nothing downstream references this sketch).
-            session.rebuildForSketchChange(drag.sketchID)
+            // nothing downstream references this sketch). The move, a weld
+            // and this rebuild are one gesture, so one undo step.
+            session.finishSketchDragRebuild(drag.sketchID, since: drag.undoMark)
             return
         }
         guard case .sketching(let sketchID, .some(let tool)) = mode,

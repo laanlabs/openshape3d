@@ -83,6 +83,30 @@ final class UndoStack {
         lastIsAmendable = false
     }
 
+    /// Replace the command UNDER the newest one, for a drag whose live
+    /// rebuild sits on top of its move command: the move is amended in
+    /// place and the rebuild stays where it is. The two touch different
+    /// parts of the document (sketch entities, bodies), so their order of
+    /// application does not matter.
+    func amendBelowLast(_ command: DocumentCommand, on document: inout DesignDocument) {
+        guard undoCommands.count >= 2 else {
+            amendLast(command, on: &document)
+            return
+        }
+        undoCommands[undoCommands.count - 2] = command
+        command.apply(to: &document)
+    }
+
+    /// Revert the newest command and forget it: no redo entry, and it no
+    /// longer counts towards `collapse(since:)`. For a provisional step that
+    /// is about to be made again from newer state.
+    func dropLast(on document: inout DesignDocument) {
+        guard let command = undoCommands.popLast() else { return }
+        command.revert(in: &document)
+        performedCount -= 1
+        lastIsAmendable = !undoCommands.isEmpty
+    }
+
     func reset() {
         undoCommands.removeAll()
         redoCommands.removeAll()

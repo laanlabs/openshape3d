@@ -152,6 +152,38 @@ give them to whoever translates new text so the terms stay the same.
   (the Mac never crashed). Both were submitted for review that day.
 - Traditional Chinese is not included.
 
+## Mission log — 2026-12-16, a solid follows its sketch during a drag (#175)
+
+Issue #175 asked for what a revolve tutorial video shows: reshape the profile
+after the solid exists. The app already rebuilt the solid from the reopened
+sketch; the reporter confirmed that and named two gaps.
+
+- **The solid updates while a sketch point is dragged**, not only on release.
+  `EditorViewModel.rebuildSolidsDuringSketchDrag` runs after each tick of a
+  `sketchEntityDrag`; `DocumentSession.rebuildDuringSketchDrag` keeps ONE
+  provisional rebuild step on top of the drag's move command (it takes the
+  previous one back first, `UndoStack.dropLast`), and `amend` amends the move
+  underneath it (`amendBelowLast`). `finishSketchDragRebuild` ends the drag
+  as one undo step (before: two, the documented S6 residual). Paced by its
+  own cost: not sooner than three times the last rebuild's duration, and a
+  rebuild over 0.4 s ends live updating for that drag
+  (`liveSketchRebuildIsDue`). An Undo mid-drag, or a drag dropped without
+  its end, folds the move and its rebuild into one step
+  (`sealLiveSketchRebuild`).
+- **A spline's inner points have markers** (`sketchSplinePointMarkers`, drawn
+  by `SketchPointStateOverlay` and `WebSketchOverlays`): the solver marks
+  only the two ends.
+- Tests: `DataSafetyTests` (two new), `SplineTests` (one new); web
+  `scripts/live-drag-smoke.mjs` (a block grows 2000 → 5120 mm³ in seven
+  ticks while held; one Undo, one Redo).
+- NOT done: the Move gizmo drag (`sketchGizmoDrag`), the rectangle edge and
+  radius drags and dimension edits still rebuild on release. A profile that
+  is open mid-drag (an unwelded end pulled away) removes the solid until it
+  closes again, as on release. A control-point spline is stored as its
+  sampled fit points, so it shows a marker per sample and has no control
+  polygon to drag, which is what the video's spline tool has. Not tried on a
+  device; the pacing was only exercised in the web engine.
+
 ## Mission log — 2026-12-15, the Claude Desktop extension repackaged
 
 1.7.2 (build 12, live) hands out the OLD extension: #184 changed
