@@ -175,14 +175,33 @@ final class DocumentSession {
     // MARK: - Mutations
 
     func perform(_ command: DocumentCommand) {
+        sealLiveSketchRebuild()
         undoStack.perform(command, on: &document)
         didChange()
     }
 
     /// Coalesce with the previous command (live drags, slider edits).
     func amend(_ command: DocumentCommand) {
-        undoStack.amendLast(command, on: &document)
+        if liveSketchRebuildOnTop {
+            undoStack.amendBelowLast(command, on: &document)
+        } else {
+            undoStack.amendLast(command, on: &document)
+        }
         didChange()
+    }
+
+    /// A live sketch drag's provisional rebuild is the newest undo step
+    /// (`rebuildDuringSketchDrag`). Any other perform, undo or redo ends that.
+    private var liveSketchRebuildOnTop = false
+
+    /// History is moving on while a live drag's provisional rebuild is still
+    /// on top (an Undo mid-drag, or a drag dropped without its end): the move
+    /// and its rebuild become one step, so they are undone and redone
+    /// together and the sketch and its solids cannot part ways.
+    private func sealLiveSketchRebuild() {
+        guard liveSketchRebuildOnTop else { return }
+        liveSketchRebuildOnTop = false
+        undoStack.collapse(since: undoStack.performedCount - 2)
     }
 
     /// Run `edits` and leave everything they performed as ONE undo step.
@@ -195,6 +214,51 @@ final class DocumentSession {
         undoStack.collapse(since: mark, title: title)
     }
 
+    /// The undo stack's running count of performed commands: the mark a
+    /// multi-step gesture notes when it begins, for `collapseSteps(since:)`.
+    var undoMark: Int { undoStack.performedCount }
+
+    /// Fold everything performed since `mark` into one undo step.
+    func collapseSteps(since mark: Int, title: String? = nil) {
+        undoStack.collapse(since: mark, title: title)
+    }
+
+    /// Whether any feature reads `sketchID`, i.e. whether editing the sketch
+    /// changes a solid.
+    func featuresDepend(on sketchID: SketchID) -> Bool {
+        document.features.nodes.contains { $0.referencedSketchIDs.contains(sketchID) }
+    }
+
+    /// `rebuildForSketchChange` for the ticks of a live drag: the solids
+    /// follow the sketch while the finger is still down. The rebuild is a
+    /// provisional step on top of the drag's move command. Each call takes
+    /// the previous one back first, so the step always goes from the solids
+    /// as they were before the drag to the solids for the sketch as it is
+    /// now, and a long drag leaves two steps, not hundreds. `amend` keeps
+    /// amending the move command underneath; `finishSketchDragRebuild` ends it.
+    func rebuildDuringSketchDrag(_ sketchID: SketchID) {
+        dropLiveSketchRebuild()
+        let mark = undoStack.performedCount
+        rebuildForSketchChange(sketchID)
+        liveSketchRebuildOnTop = undoStack.performedCount != mark
+    }
+
+    /// Take back the provisional rebuild of a live drag, if one is on top.
+    /// Call before performing anything else at the end of the drag.
+    func dropLiveSketchRebuild() {
+        guard liveSketchRebuildOnTop else { return }
+        liveSketchRebuildOnTop = false
+        undoStack.dropLast(on: &document)
+    }
+
+    /// The rebuild at the end of a sketch drag, and everything the drag
+    /// performed since `mark` folded into one undo step.
+    func finishSketchDragRebuild(_ sketchID: SketchID, since mark: Int) {
+        dropLiveSketchRebuild()
+        rebuildForSketchChange(sketchID)
+        collapseSteps(since: mark)
+    }
+
     /// Transient (non-undoable) document update, e.g. live transform during a
     /// drag before the final command is pushed on gesture end.
     func preview(_ mutate: (inout DesignDocument) -> Void) {
@@ -203,6 +267,7 @@ final class DocumentSession {
     }
 
     func undo() {
+        sealLiveSketchRebuild()
         undoStack.undo(on: &document)
         // A rebuild's errors were computed for the state being undone;
         // recompute for the restored state so badges track the document
@@ -212,6 +277,7 @@ final class DocumentSession {
     }
 
     func redo() {
+        sealLiveSketchRebuild()
         undoStack.redo(on: &document)
         refreshEvalErrors()
         didChange()

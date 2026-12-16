@@ -129,6 +129,19 @@ final class SplineTests: XCTestCase {
 
     /// Reported from the web app: a curved spline could not be reshaped once
     /// drawn, because only its two ends had handles and neither moved.
+    /// The points between a spline's ends get a marker of their own: the
+    /// solver marks only the two ends, and an unmarked point is hard to find.
+    func testASplinesInnerFitPointsAreMarked() {
+        let points: [SIMD2<Double>] = [SIMD2(0, 0), SIMD2(10, 5), SIMD2(20, -5), SIMD2(30, 0)]
+        let spline = SketchEntity.spline(id: UUID(), points: points, closed: false)
+        let line = SketchEntity.line(id: UUID(), a: SIMD2(0, 0), b: SIMD2(0, 9))
+        let plane = SketchPlane(origin: .zero, xAxis: SIMD3(1, 0, 0), yAxis: SIMD3(0, 1, 0))
+        let markers = EditorViewModel.splinePointMarkers(in: Sketch(plane: plane, entities: [spline, line]))
+        XCTAssertEqual(markers.count, 2, "the two inner points; the ends and the line have solver markers")
+        XCTAssertEqual(markers.map { Double($0.world.x) }, [10, 20])
+        XCTAssertEqual(Set(markers.map(\.id)).count, 2)
+    }
+
     func testEveryFitPointOfASplineCanBeDragged() {
         let id = UUID()
         let pts: [SIMD2<Double>] = [SIMD2(0, 0), SIMD2(10, 10), SIMD2(20, 0), SIMD2(30, 10)]
