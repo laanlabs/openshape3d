@@ -237,6 +237,22 @@ struct EditorView: View {
     /// stays the floor so nothing moves on iPad; a taller compact bar pushes
     /// them further up instead of being overlapped by them.
     private var bottomBarInset: CGFloat { max(96, bottomBarHeight + 16) }
+
+    /// The width a panel takes on the constraint rail's edge (the edge opposite
+    /// the palette): Items or the assistant at the trailing edge, History at
+    /// the leading one. Zero when that edge is free.
+    private var constraintRailPanelWidth: CGFloat {
+        if settings.paletteOnRight { return viewModel?.showHistoryPanel == true ? 290 : 0 }
+        return showAssistantPanel ? 320 : showItemsPanel ? 290 : 0
+    }
+
+    /// The rail's distance from its edge: past a panel open there, as the
+    /// palette does on its side, while a narrow window keeps the rail's
+    /// 44 pt menu button on screen.
+    static func constraintRailInset(panelWidth: CGFloat, available: CGFloat) -> CGFloat {
+        guard panelWidth > 0 else { return 14 }
+        return max(14, min(panelWidth + 28, available - 58))
+    }
     /// Which file the Import menu asked for. There is exactly ONE
     /// `.fileImporter` in this view because stacking several on one view
     /// silently leaves only the LAST one live — the STL and DXF entries did
@@ -1396,10 +1412,18 @@ struct EditorView: View {
             }
             .overlay(alignment: settings.paletteOnRight ? .leading : .trailing) {
                 if viewModel.mode.isSketching, !viewModel.sketchTransformActive, !viewModel.isPickingSymmetryAxis {
-                    SketchConstraintRail(viewModel: viewModel)
-                        .padding(settings.paletteOnRight ? .leading : .trailing, 14)
-                        .padding(.top, 100)
-                        .padding(.bottom, bottomBarInset + 20)
+                    // Beside a panel open on its edge, not over it: under the
+                    // rail the panel's rows could not be reached (issue #190).
+                    GeometryReader { geo in
+                        SketchConstraintRail(viewModel: viewModel)
+                            .padding(settings.paletteOnRight ? .leading : .trailing,
+                                     Self.constraintRailInset(panelWidth: constraintRailPanelWidth,
+                                                              available: geo.size.width))
+                            .padding(.top, 100)
+                            .padding(.bottom, bottomBarInset + 20)
+                            .frame(maxWidth: .infinity, maxHeight: .infinity,
+                                   alignment: settings.paletteOnRight ? .leading : .trailing)
+                    }
                 }
             }
             .overlay(alignment: .bottom) {

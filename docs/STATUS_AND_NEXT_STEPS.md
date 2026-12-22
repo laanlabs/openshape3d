@@ -152,6 +152,26 @@ give them to whoever translates new text so the terms stay the same.
   (the Mac never crashed). Both were submitted for review that day.
 - Traditional Chinese is not included.
 
+## Mission log — 2026-12-21, the constraint rail beside an open panel (#190)
+
+Issue #190 (web app): while sketching with the Items panel open, the
+constraint rail lay over the panel, so the rows under it, the sketch's
+constraints among them, could not be selected or deleted. The iPad had the
+same overlap: the rail and the Items panel share the trailing edge.
+
+- `EditorView.constraintRailInset(panelWidth:available:)` puts the rail
+  14 pt past a panel open on its edge (Items 290, the assistant 320; History
+  when the palette is on the right and the rail on the left), as the palette
+  already does on its side. In a window too narrow for both, the rail's
+  44 pt menu button stays on screen. The overlay is now a `GeometryReader`
+  to know the width.
+- Web: `editor/railPlacement.ts`, the same rule in CSS. The web rail also
+  follows Toolbar Side to the leading edge now, as here, and its menus open
+  toward the free side.
+- Tests: `ConstraintRailLayoutTests` (4); `ConstraintRailUITests` rerun, with a new test that opens Items while sketching and checks the frames; web
+  `tests/railPlacement.test.ts` (5). Not looked at in a browser: the
+  automation browser cannot reach a local server.
+
 ## Mission log — 2026-12-16, a solid follows its sketch during a drag (#175)
 
 Issue #175 asked for what a revolve tutorial video shows: reshape the profile
