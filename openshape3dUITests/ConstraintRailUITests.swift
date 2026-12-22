@@ -27,6 +27,34 @@ final class ConstraintRailUITests: XCTestCase {
     func testLineSymmetryChoosesAxisAfterOperandsAndCancels() {
         verifySymmetryAxisPick(circles: false)
     }
+    /// Issue #190: with the Items panel open the rail lay over it, and the
+    /// rows underneath could not be reached.
+    func testTheRailMovesBesideTheOpenItemsPanel() {
+        XCUIDevice.shared.orientation = .landscapeLeft
+        let app = XCUIApplication()
+        app.launchEnvironment["OS3D_FRESH"] = "1"
+        app.launchEnvironment["OS3D_RESET_STORE"] = "1"
+        app.launch()
+        XCTAssertTrue(app.buttons["SketchGroup"].waitForExistence(timeout: 10))
+        startSketchTool(app, "Line")
+        app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.8, dy: 0.78)).tap()
+        let rail = app.buttons["ConstraintRail-parallel"]
+        XCTAssertTrue(rail.waitForExistence(timeout: 5))
+        let window = app.windows.firstMatch.frame
+        XCTAssertGreaterThan(rail.frame.maxX, window.maxX - 200, "the rail starts at the trailing edge")
+        app.buttons["ItemsButton"].tap()
+        let newFolder = app.buttons["ItemsNewFolderButton"]
+        XCTAssertTrue(newFolder.waitForExistence(timeout: 3))
+        sleep(1)
+        // The panel is 290 pt wide, 14 pt from the trailing edge.
+        XCTAssertLessThanOrEqual(rail.frame.maxX, window.maxX - 304 + 1, "the rail is clear of the Items panel")
+        XCTAssertTrue(rail.exists && newFolder.isHittable)
+        let shot = XCTAttachment(screenshot: app.screenshot())
+        shot.name = "rail-beside-items"; shot.lifetime = .keepAlways; add(shot)
+        app.buttons["ItemsButton"].tap()
+        sleep(1)
+        XCTAssertGreaterThan(rail.frame.maxX, window.maxX - 200, "the rail returns to the edge")
+    }
     private func verifySymmetryAxisPick(circles: Bool) {
         let app = XCUIApplication()
         app.launchEnvironment["OS3D_FRESH"] = "1"
