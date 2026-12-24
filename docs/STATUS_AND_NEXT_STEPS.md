@@ -152,6 +152,34 @@ give them to whoever translates new text so the terms stay the same.
   (the Mac never crashed). Both were submitted for review that day.
 - Traditional Chinese is not included.
 
+## Mission log — 2026-12-23, every sketch drag is live (#175, second part)
+
+The 2026-12-16 entry below left three drags rebuilding the solid only on
+release. They now follow while held, on the same pace and through the same
+provisional undo step as a point drag:
+
+- the Move/Rotate gizmo, dragged on the canvas (`sketchGizmoDrag`) or by its
+  X / Y / angle handles (`updateSketchTransformControl`);
+- a rectangle's edge handle (`updateRectangleEdgeDrag`);
+- a circle's or an arc's radius handle (`updateRadialRadiusDrag`).
+
+`rebuildSolidsLive(_:pace:)` is the one tick for all four drags
+(`LiveSketchRebuildPace` carries the pacing); `finishLiveSketchDrag` ends the
+three new ones. Each of those is now ONE undo step with its rebuild; before,
+the rebuild was a step of its own and one Undo left the sketch moved and the
+solid not. A dimension edit already rebuilt at its commit
+(`performWithSketchRebuild`); the earlier note listing it was wrong.
+
+- Tests: the unit suite (2200, 0 failures); `SketchTransformUITests`,
+  `RectangleWorkflowUITests`, `DimensionUITests` (48, the one failure is
+  `testGalleryReopenedDesignCanUndoNewRectangle`, listed as failing since
+  2026-10-21). Web engine rebuilt; `live-drag-smoke.mjs` drags a cylinder's
+  radius handle (785 → 1086 mm³ in seven ticks) and its Move handle, one Undo
+  each. The rectangle edge handle has no test of the live part.
+- Still not done: a profile open mid-drag removes the solid until it closes;
+  a control-point spline has no control polygon to drag. Not tried on a
+  device.
+
 ## Mission log — 2026-12-21, the constraint rail beside an open panel (#190)
 
 Issue #190 (web app): while sketching with the Items panel open, the
