@@ -152,6 +152,20 @@ give them to whoever translates new text so the terms stay the same.
   (the Mac never crashed). Both were submitted for review that day.
 - Traditional Chinese is not included.
 
+## Mission log — 2026-12-23, 1.7.3 (build 13) submitted
+
+The user: "can we get 1.7.3 submitted and approved", then "yes" to the
+What's New text and the submission. Build 13 was archived from `1a6fd6bc`
+(the build number was free: the 2026-12-15/16 uploads of build 13 never
+completed). Both uploads went through in under two minutes; the connection
+failures of last week did not recur. Build chosen for iOS and Mac, What's
+New pushed in nine languages (a Sketching section above the Claude Desktop
+extension notes), both platforms submitted: `WAITING_FOR_REVIEW`, released
+automatically after approval. It carries the live sketch drags (#189, #193),
+the spline point markers, the constraint rail fix (#190) and the repackaged
+Claude Desktop extension. Issue #175 is open until the release; its reporter
+confirmed the web app.
+
 ## Mission log — 2026-12-23, every sketch drag is live (#175, second part)
 
 The 2026-12-16 entry below left three drags rebuilding the solid only on
