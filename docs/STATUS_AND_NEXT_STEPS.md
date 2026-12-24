@@ -152,6 +152,38 @@ give them to whoever translates new text so the terms stay the same.
   (the Mac never crashed). Both were submitted for review that day.
 - Traditional Chinese is not included.
 
+## Mission log — 2026-12-23, in-app reports read; Undo no longer replays the history
+
+Four reports since 2026-12-13 (`scripts/bug_reports.py list`), all on 1.7.2
+or the web:
+
+- **ce1d381e "Bad Performance"** (iPad Air M4, 32 features of which 22
+  fillets, design attached). Measured in the web engine under Node on the
+  attached design: a full replay is about 28 s there. Undo and Redo of ONE
+  sketch line each took 26 s. Cause: `undo()` / `redo()` call
+  `refreshEvalErrors()`, a whole-history replay, and until the first live
+  rebuild the memo is empty, so every Undo of anything ran all 32 features
+  on the main thread. Fixed: `DocumentSession.evalInputsDigest(of:)` (the
+  feature graph, the sketches a feature refers to, the planes); the refresh
+  is skipped when an Undo or Redo leaves the digest unchanged. Same steps
+  after: 0.13 s. `UndoReplayTests` (4).
+  NOT fixed, same report: an Undo that does change a used sketch or a
+  feature still replays everything while the memo is cold; the first rebuild
+  after opening replays the whole history once
+  (`adoptMissingBodiesBeforeFirstRebuild`); in the web engine the load-time
+  replay runs on the engine's own thread, so this design does not answer for
+  about 28 s after it opens. Not measured on a device, where the reporter
+  saw it; "every step" may have further causes.
+- **90dd5f42 "Disappeared"** (iPad, 6 bodies, 7 features, no design
+  attached): after combining two or more bodies, "after 2 steps some of it
+  will disappear". Not reproduced; nothing to go on without the design.
+- **707404b2 "This browser has no WebGL2"** (Linux, Chrome 158): the
+  browser's own setting or driver; the message is ours. Nothing changed.
+- **3cec11f4**: a request for a loupe with a crosshair while placing a
+  sketch point on iPhone, the point placed on lift. Not built.
+
+None is marked resolved in Firestore (that writes to production; ask first).
+
 ## Mission log — 2026-12-23, an open spline curves at its ends (#192)
 
 Issue #192: a spline drawn from one end of a line to the other came out with
