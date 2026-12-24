@@ -760,8 +760,9 @@ static TopoDS_Wire ConicWire(const double *c, double z) {
 /// `CatmullRomBezier.swift`; the Swift tests pin it against `splinePoints`,
 /// the volume tests pin this against the Swift); the spans are joined into
 /// a single C1 B-spline so the wall it sweeps is one face, not one per span.
-/// Degenerate spans — an OPEN spline's ends, whose neighbours are clamped —
-/// are straight, as the sketch draws them. A closed spline's curve returns
+/// An OPEN spline's end spans are the parabolas through its end's three
+/// points, C1 with the rest; degenerate spans (coincident points) are
+/// straight, as the sketch draws them. A closed spline's curve returns
 /// to its first point and MakeEdge makes it a closed edge.
 static bool OS3DSplineEdge(const double *xy, NSUInteger count, bool closed,
                            double z, TopoDS_Edge &outEdge) {
@@ -790,7 +791,37 @@ static bool OS3DSplineEdge(const double *xy, NSUInteger count, bool closed,
         const double t2 = t1 + std::sqrt(p1.Distance(p2));
         const double t3 = t2 + std::sqrt(p2.Distance(p3));
         gp_Pnt2d b1, b2;
-        if (!(t1 > t0 && t2 > t1 && t3 > t2)) {
+        // An OPEN spline's end span has no neighbour beyond the end: it is
+        // the parabola through the end's three points at the centripetal
+        // parameters 0, a, a + b (`CatmullRomBezier.EndParabola`), which
+        // meets the next span C1. Clamping the missing neighbour made the
+        // end spans straight, a corner at the second point (issue #192).
+        bool endDone = false;
+        if (!closed && (s == 0 || s == n - 2)) {
+            const bool lastSpan = (s != 0);
+            const gp_Pnt2d q0 = lastSpan ? P(n - 3) : P(0);
+            const gp_Pnt2d q1 = lastSpan ? P(n - 2) : P(1);
+            const gp_Pnt2d q2 = lastSpan ? P(n - 1) : P(2);
+            const double a = std::sqrt(q0.Distance(q1)), b = std::sqrt(q1.Distance(q2));
+            if (a > 0 && b > 0) {
+                const double c = a + b;
+                auto D = [&](double t, double &dx, double &dy) {
+                    const double w0 = (2 * t - a - c) / (a * c);
+                    const double w1 = -(2 * t - c) / (a * b);
+                    const double w2 = (2 * t - a) / (c * b);
+                    dx = q0.X() * w0 + q1.X() * w1 + q2.X() * w2;
+                    dy = q0.Y() * w0 + q1.Y() * w1 + q2.Y() * w2;
+                };
+                const double from = lastSpan ? a : 0.0, to = lastSpan ? c : a, h = to - from;
+                double fx, fy, tx, ty;
+                D(from, fx, fy); D(to, tx, ty);
+                b1 = gp_Pnt2d(p1.X() + fx * h / 3, p1.Y() + fy * h / 3);
+                b2 = gp_Pnt2d(p2.X() - tx * h / 3, p2.Y() - ty * h / 3);
+                endDone = true;
+            }
+        }
+        if (endDone) {
+        } else if (!(t1 > t0 && t2 > t1 && t3 > t2)) {
             b1 = gp_Pnt2d(p1.X() + (p2.X() - p1.X()) / 3, p1.Y() + (p2.Y() - p1.Y()) / 3);
             b2 = gp_Pnt2d(p2.X() - (p2.X() - p1.X()) / 3, p2.Y() - (p2.Y() - p1.Y()) / 3);
         } else {
@@ -930,6 +961,53 @@ static TopoDS_Wire SegWire(NSData *segs, double z) {
                         mw.Add(me.Edge());
                         ++records;
                     }
+                    split = true;
+                }
+            }
+            // An OPEN spline's end spans stay edges of their own. They were
+            // straight until issue #192 and the C0 split above cut them off
+            // (three edges for four or more points, two for three); now they
+            // curve into the rest and nothing forces a cut. Cut at the same
+            // two fit points anyway, so the wire keeps the edges, and every
+            // design made before keeps the names of its walls and the edges
+            // between them (`Profile.boundaryIdentity` counts these pieces).
+            if (!split && !closed && !bs.IsNull() && count >= 3) {
+                const double *q = p + i + 2;
+                auto knotLength = [&](NSUInteger k) {
+                    const double h = std::sqrt(std::hypot(q[2 * k + 2] - q[2 * k], q[2 * k + 3] - q[2 * k + 1]));
+                    return h > 1e-9 ? h : 1e-6;   // as OS3DSplineEdge spaces its knots
+                };
+                double total = 0;
+                for (NSUInteger k = 0; k + 1 < count; ++k) total += knotLength(k);
+                std::vector<double> cuts = {0.0, knotLength(0)};
+                if (count >= 4) cuts.push_back(total - knotLength(count - 2));
+                cuts.push_back(total);
+                std::vector<TopoDS_Edge> made;
+                bool ok = true;
+                for (size_t k = 0; k + 1 < cuts.size() && ok; ++k) {
+                    try {
+                        Handle(Geom_BSplineCurve) piece =
+                            GeomConvert::SplitBSplineCurve(bs, cuts[k], cuts[k + 1], 1.0e-9);
+                        if (piece.IsNull()) { ok = false; break; }
+                        // Collinear end points still give a LINE edge, which
+                        // extrudes to a plane and revolves to a cone.
+                        const gp_Pnt a = piece->StartPoint(), b = piece->EndPoint();
+                        const double len = a.Distance(b);
+                        bool straight = len > 1e-9;
+                        if (straight) {
+                            const gp_Dir d(gp_Vec(a, b));
+                            for (Standard_Integer m = piece->Poles().Lower(); m <= piece->Poles().Upper() && straight; ++m) {
+                                if (gp_Vec(a, piece->Pole(m)).CrossMagnitude(gp_Vec(d)) > 1e-7 * std::max(1.0, len)) straight = false;
+                            }
+                        }
+                        BRepBuilderAPI_MakeEdge me = straight ? BRepBuilderAPI_MakeEdge(a, b)
+                                                              : BRepBuilderAPI_MakeEdge(piece);
+                        if (!me.IsDone()) { ok = false; break; }
+                        made.push_back(me.Edge());
+                    } catch (...) { ok = false; }
+                }
+                if (ok && made.size() > 1) {
+                    for (const TopoDS_Edge &e : made) { mw.Add(e); ++records; }
                     split = true;
                 }
             }

@@ -107,11 +107,13 @@ nonisolated struct Profile: Identifiable {
         if !segmentEntityIDs.isEmpty, wireEdgeCount == segmentEntityIDs.count {
             return lookup(segmentEntityIDs)
         }
-        // The kernel splits an OPEN spline where its straight end spans meet
-        // the curve (a crease may not sit inside one face — offsets refuse
-        // it): three edges for four or more points, two for three. The wire
-        // then has more edges than segments; expand the entity list the same
-        // way so every piece still names its spline.
+        // The kernel makes an OPEN spline's end spans edges of their own:
+        // three edges for four or more points, two for three. (They were
+        // straight until issue #192 and had to be cut off, since a crease
+        // may not sit inside one face; they curve now and the cut is kept so
+        // names stay the same.) The wire then has more edges than segments;
+        // expand the entity list the same way so every piece still names
+        // its spline.
         if !segmentEntityIDs.isEmpty, segmentEntityIDs.count == segments.count {
             var expanded: [UUID] = []
             for (segment, entity) in zip(segments, segmentEntityIDs) {
