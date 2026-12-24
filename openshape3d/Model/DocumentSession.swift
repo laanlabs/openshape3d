@@ -268,19 +268,52 @@ final class DocumentSession {
 
     func undo() {
         sealLiveSketchRebuild()
+        let before = Self.evalInputsDigest(of: document)
         undoStack.undo(on: &document)
         // A rebuild's errors were computed for the state being undone;
         // recompute for the restored state so badges track the document
         // rather than the last live edit (review S6 residual).
-        refreshEvalErrors()
+        refreshEvalErrorsIfInputsChanged(since: before)
         didChange()
     }
 
     func redo() {
         sealLiveSketchRebuild()
+        let before = Self.evalInputsDigest(of: document)
         undoStack.redo(on: &document)
-        refreshEvalErrors()
+        refreshEvalErrorsIfInputsChanged(since: before)
         didChange()
+    }
+
+    /// Everything a replay of the history reads: the feature graph, the
+    /// sketches a feature refers to, and the construction planes. Two
+    /// documents with the same digest replay to the same errors. Nil when it
+    /// cannot be made (then the caller replays, as before).
+    nonisolated static func evalInputsDigest(of document: DesignDocument) -> Data? {
+        struct Inputs: Encodable {
+            var features: FeatureGraph
+            var sketches: [Sketch]
+            var planes: [ConstructionPlane]
+        }
+        let referenced = Set(document.features.nodes.flatMap(\.referencedSketchIDs))
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = .sortedKeys
+        return try? encoder.encode(Inputs(
+            features: document.features,
+            sketches: document.sketches.filter { referenced.contains($0.id) },
+            planes: document.planes))
+    }
+
+    /// The error refresh after an Undo or Redo, skipped when the step changed
+    /// nothing a replay reads (a line in a sketch no feature uses, a rename,
+    /// a colour, a hidden body). The refresh replays the whole history, and
+    /// against a memo that is still empty (a design just opened, nothing
+    /// rebuilt yet) that is every feature again: an in-app report had 32
+    /// features, 22 of them fillets, and every Undo of a sketch line took as
+    /// long as rebuilding the whole model.
+    private func refreshEvalErrorsIfInputsChanged(since before: Data?) {
+        if let before, before == Self.evalInputsDigest(of: document) { return }
+        refreshEvalErrors()
     }
 
     private func didChange(autosave: Bool = true) {
