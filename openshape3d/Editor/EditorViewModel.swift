@@ -11168,12 +11168,16 @@ final class EditorViewModel {
         /// `session.undoMark` when the drag began: its move commands and the
         /// live rebuilds between them fold into one step from here.
         var undoMark = 0
-        /// When the last live rebuild finished and how long it took
-        /// (`systemUptime`), to pace the next one.
-        var lastRebuildFinished: TimeInterval = 0
-        var lastRebuildDuration: TimeInterval = 0
+        var rebuildPace = LiveSketchRebuildPace()
     }
     private var sketchEntityDrag: SketchEntityDrag?
+
+    /// When a drag's last live rebuild finished and how long it took
+    /// (`systemUptime`), to pace the next one.
+    struct LiveSketchRebuildPace {
+        var lastFinished: TimeInterval = 0
+        var lastDuration: TimeInterval = 0
+    }
 
     /// A live rebuild slower than this ends live updating for the rest of the
     /// drag; the solid then catches up on release, as it always did.
@@ -11192,17 +11196,34 @@ final class EditorViewModel {
     /// The solids follow a sketch point while it is being dragged (issue
     /// #175: before, they only caught up on release).
     private func rebuildSolidsDuringSketchDrag() {
-        guard var drag = sketchEntityDrag, drag.pushed, !sketchSolveConflict,
-              session.featuresDepend(on: drag.sketchID) else { return }
+        guard var drag = sketchEntityDrag, drag.pushed else { return }
+        rebuildSolidsLive(drag.sketchID, pace: &drag.rebuildPace)
+        sketchEntityDrag = drag
+    }
+
+    /// One tick of any sketch drag whose command is already on the undo
+    /// stack (a point, the Move/Rotate gizmo, a rectangle edge, a radius):
+    /// rebuild the solids that read the sketch, when the pace allows.
+    private func rebuildSolidsLive(_ sketchID: SketchID, pace: inout LiveSketchRebuildPace) {
+        guard !sketchSolveConflict, session.featuresDepend(on: sketchID) else { return }
         let started = ProcessInfo.processInfo.systemUptime
         guard Self.liveSketchRebuildIsDue(
-            now: started, lastFinished: drag.lastRebuildFinished,
-            lastDuration: drag.lastRebuildDuration) else { return }
-        session.rebuildDuringSketchDrag(drag.sketchID)
+            now: started, lastFinished: pace.lastFinished,
+            lastDuration: pace.lastDuration) else { return }
+        session.rebuildDuringSketchDrag(sketchID)
         let finished = ProcessInfo.processInfo.systemUptime
-        drag.lastRebuildFinished = finished
-        drag.lastRebuildDuration = finished - started
-        sketchEntityDrag = drag
+        pace.lastFinished = finished
+        pace.lastDuration = finished - started
+    }
+
+    /// The end of a gizmo, rectangle edge or radius drag: the final rebuild,
+    /// folded with the drag's one command into one undo step (before, the
+    /// rebuild was a step of its own, and one Undo left the sketch moved and
+    /// the solid not). The drag's command is the newest step once the
+    /// provisional rebuild is taken back.
+    private func finishLiveSketchDrag(_ sketchID: SketchID) {
+        session.dropLiveSketchRebuild()
+        session.finishSketchDragRebuild(sketchID, since: session.undoMark - 1)
     }
 
     /// Screen-sized acquisition targets at the current camera scale. Only a
@@ -11322,13 +11343,14 @@ final class EditorViewModel {
             raw = drag.pivot + SIMD2(cos(angle), sin(angle))
         }
         updateSketchGizmoDrag(raw: raw, quantize: false)
+        rebuildSolidsDuringSketchGizmoDrag()
     }
 
     func endSketchTransformControl() {
         guard let drag = sketchGizmoDrag else { return }
         sketchGizmoDrag = nil
         if drag.pushed {
-            session.rebuildForSketchChange(drag.sketchID)
+            finishLiveSketchDrag(drag.sketchID)
             session.save()
             if let control = activeSketchTransformControl, let result = activeSketch,
                drag.originals.allSatisfy({
@@ -11427,6 +11449,7 @@ final class EditorViewModel {
         var normal: SIMD2<Double>
         var pushed = false
         var showedBlockedNotice = false
+        var rebuildPace = LiveSketchRebuildPace()
     }
     private var rectangleEdgeDrag: RectangleEdgeDrag?
 
@@ -11473,13 +11496,14 @@ final class EditorViewModel {
                 before: drag.sketch.entities, after: solved)
             if drag.pushed { session.amend(command) }
             else { session.perform(command); drag.pushed = true }
+            rebuildSolidsLive(drag.sketch.id, pace: &drag.rebuildPace)
         }
         rectangleEdgeDrag = drag
     }
 
     func endRectangleEdgeDrag() {
         if let drag = rectangleEdgeDrag, drag.pushed {
-            session.rebuildForSketchChange(drag.sketch.id)
+            finishLiveSketchDrag(drag.sketch.id)
             session.save()
         }
         rectangleEdgeDrag = nil
@@ -11496,6 +11520,7 @@ final class EditorViewModel {
         var radius: Double
         var pushed = false
         var showedBlockedNotice = false
+        var rebuildPace = LiveSketchRebuildPace()
     }
     private var sketchRadialDrag: SketchRadialDragState?
 
@@ -11525,12 +11550,13 @@ final class EditorViewModel {
             before: drag.sketch.entities, after: entities)
         if drag.pushed { session.amend(command) }
         else { session.perform(command); drag.pushed = true }
+        rebuildSolidsLive(drag.sketch.id, pace: &drag.rebuildPace)
         sketchRadialDrag = drag
     }
 
     func endRadialRadiusDrag() {
         if let drag = sketchRadialDrag, drag.pushed {
-            session.rebuildForSketchChange(drag.sketch.id)
+            finishLiveSketchDrag(drag.sketch.id)
             session.save()
         }
         sketchRadialDrag = nil
@@ -11556,8 +11582,16 @@ final class EditorViewModel {
         var replacementBefore: Sketch?
         var directRectangleCorner = false
         var frameAngle = 0.0
+        var rebuildPace = LiveSketchRebuildPace()
     }
     private var sketchGizmoDrag: SketchGizmoDrag?
+
+    /// The solids follow the Move/Rotate gizmo while it is dragged.
+    private func rebuildSolidsDuringSketchGizmoDrag() {
+        guard var drag = sketchGizmoDrag, drag.pushed else { return }
+        rebuildSolidsLive(drag.sketchID, pace: &drag.rebuildPace)
+        sketchGizmoDrag = drag
+    }
 
     /// Gizmo dimensions in plane units (floored for constant screen size).
     private var sketchGizmoHandleRadius: Double { sketchTransformActive ? 22 * worldPerPoint : max(0.4, 22 * worldPerPoint) }
@@ -13954,6 +13988,7 @@ final class EditorViewModel {
         if sketchGizmoDrag != nil {
             guard let raw = rawSketchPoint(from: ray) else { return }
             updateSketchGizmoDrag(raw: raw)
+            rebuildSolidsDuringSketchGizmoDrag()
             return
         }
         if sketchEntityDrag != nil {
@@ -14019,7 +14054,7 @@ final class EditorViewModel {
         if let drag = sketchGizmoDrag {
             sketchGizmoDrag = nil // commands already pushed/amended live
             if drag.pushed {
-                session.rebuildForSketchChange(drag.sketchID)
+                finishLiveSketchDrag(drag.sketchID)
                 session.save()
             }
             return
