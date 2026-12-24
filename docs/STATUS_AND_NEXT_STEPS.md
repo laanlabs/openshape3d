@@ -152,6 +152,46 @@ give them to whoever translates new text so the terms stay the same.
   (the Mac never crashed). Both were submitted for review that day.
 - Traditional Chinese is not included.
 
+## Mission log — 2026-12-23, an open spline curves at its ends (#192)
+
+Issue #192: a spline drawn from one end of a line to the other came out with
+its first and last segments straight, a corner at the second and the
+second-to-last point. Cause: an open spline has no neighbour beyond its end
+point, the Catmull–Rom clamped the missing neighbour to the end point, and a
+span with a doubled point fell back to a straight line. That was written
+down as intended ("as the sketch draws them") in three places that had to
+agree.
+
+- The end span is now the parabola through the end's three points at the
+  centripetal parameters (`CatmullRomBezier.EndParabola`). The Catmull–Rom
+  tangent at the second point is that parabola's derivative there, so the
+  end span meets the next one C1. Three points give one parabola. Coincident
+  points at an end still give a straight span.
+- The same rule in the sampler (`SketchEntity.splinePoints`), the Bézier
+  conversion (`CatmullRomBezier.spans`), the kernel edge (`OS3DSplineEdge`
+  in `OCCTBridge.mm`) and the web kernel (`occt/bridge/occt_bridge.cpp`,
+  rebuilt with Emscripten: `~/.local/emsdk` IS installed on this Mac).
+- **Names kept.** The straight ends used to be cut off as edges of their own
+  because of the crease; with no crease the spline became one edge, and the
+  bundled Glass Bottle's lip fillet stopped resolving (its walls and edges
+  are named by piece: occurrence 0, 1, 2). `SegWire` now cuts an open spline
+  at the same two fit points anyway, so `Profile.boundaryIdentity` and every
+  stored name are unchanged. The price: a spline wall is still three faces,
+  now tangent to each other.
+- What changes for a design made before: an open spline's end spans change
+  shape the next time the sketch is shown or the solid rebuilt (planes and
+  cones there become curved faces). A reference straight to one of those
+  two end FACES may stop resolving, with the usual broken-reference error;
+  none was found (the four bundled samples rebuild within 0.5 % of their
+  saved bounds). Closed splines are unchanged.
+- A sampled open spline has more points now: 16 per end span, before 1.
+- Tests: `CatmullRomBezierTests` (three new, one rewritten),
+  `SplineProfileEvalTests` (the open-loop extrude: 5 planes + 3 curved
+  walls, volume equal to Green's theorem over the new spans); unit suite
+  2203, 0 failures. Web: `spline-smoke` (new check: both end spans bow
+  off their chord), `smoke` (samples), `sketch`, `editor`, `live-drag`,
+  `thread`, `blend`. Not looked at on screen; no UI test run.
+
 ## Mission log — 2026-12-23, 1.7.3 (build 13) submitted
 
 The user: "can we get 1.7.3 submitted and approved", then "yes" to the

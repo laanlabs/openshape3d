@@ -43,19 +43,45 @@ final class CatmullRomBezierTests: XCTestCase {
         }
     }
 
-    /// Open: `splinePoints` clamps the end neighbours, which makes the first
-    /// and last spans degenerate and therefore STRAIGHT; the interior spans
-    /// match exactly.
-    func testOpenSpansMatchInteriorAndAreStraightAtTheEnds() {
+    /// Open: the end spans are the parabolas through the end's three points
+    /// (issue #192: they used to be straight), and every span, ends
+    /// included, reproduces `splinePoints` point for point.
+    func testOpenSpansReproduceSplinePointsAndCurveAtTheEnds() {
         let spans = CatmullRomBezier.spans(points, closed: false)
         XCTAssertEqual(spans.count, points.count - 1)
-        XCTAssertTrue(spans.first!.isStraight); XCTAssertTrue(spans.last!.isStraight)
-        // splinePoints(open) = [p0] + interior samples + [p(n-2), p(n-1)]
+        XCTAssertFalse(spans.first!.isStraight); XCTAssertFalse(spans.last!.isStraight)
         let reference = SketchEntity.splinePoints(points, closed: false)
-        let interior = Array(spans[1..<(spans.count - 1)])
-        assertSamePolyline(sampled(interior), Array(reference[1..<(reference.count - 2)]))
+        assertSamePolyline(sampled(spans) + [points.last!], reference)
         XCTAssertEqual(reference.first!, points.first!)
         XCTAssertEqual(reference.last!, points.last!)
+    }
+
+    /// No corner where an end span meets the next one: the two spans leave
+    /// the shared point with the same derivative per unit of parameter.
+    func testOpenEndSpansJoinTheNextSpanWithoutACorner() {
+        let spans = CatmullRomBezier.spans(points, closed: false)
+        func knot(_ i: Int) -> Double { simd_length(points[i + 1] - points[i]).squareRoot() }
+        for (i, j) in [(0, 1), (spans.count - 2, spans.count - 1)] {
+            let out = CatmullRomBezier.derivative(spans[i], 1) / knot(i)
+            let into = CatmullRomBezier.derivative(spans[j], 0) / knot(j)
+            XCTAssertEqual(simd_length(out - into), 0, accuracy: 1e-9)
+        }
+    }
+
+    /// Three points on a parabola give that parabola back, end to end.
+    func testThreePointsAreOneParabola() {
+        let three: [SIMD2<Double>] = [SIMD2(-2, 4), SIMD2(0, 0), SIMD2(2, 4)]
+        for p in SketchEntity.splinePoints(three, closed: false, segmentsPerSpan: 8) {
+            XCTAssertEqual(p.y, p.x * p.x, accuracy: 1e-9)
+        }
+    }
+
+    /// Coincident points at an end still give a straight span, not NaNs.
+    func testACoincidentEndPointGivesAStraightSpan() {
+        let doubled: [SIMD2<Double>] = [SIMD2(0, 0), SIMD2(0, 0), SIMD2(4, 3), SIMD2(8, 0)]
+        let spans = CatmullRomBezier.spans(doubled, closed: false)
+        XCTAssertTrue(spans[0].isStraight)
+        XCTAssertFalse(SketchEntity.splinePoints(doubled, closed: false).contains { $0.x.isNaN || $0.y.isNaN })
     }
 
     /// Uniform spacing reduces the tangents to the textbook (p₂ − p₀)/2.

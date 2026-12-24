@@ -135,6 +135,23 @@ nonisolated extension SketchEntity {
         }
 
         for span in 0..<spans {
+            // An open spline's end span has no neighbour beyond the end: it
+            // is the parabola through the end's three points, which meets
+            // the next span with the same tangent (issue #192; clamping the
+            // missing neighbour made the end spans straight).
+            if !closed, span == 0 || span == n - 2 {
+                let last = span != 0
+                guard let q = CatmullRomBezier.endParabola(points, last: last) else {
+                    out.append(points[span])
+                    continue
+                }
+                let from = last ? q.a : 0, length = last ? q.b : q.a
+                for step in 0..<steps {
+                    out.append(step == 0 ? points[span]
+                               : q.point(from + length * Double(step) / Double(steps)))
+                }
+                continue
+            }
             let p0 = control(span - 1), p1 = control(span)
             let p2 = control(span + 1), p3 = control(span + 2)
 

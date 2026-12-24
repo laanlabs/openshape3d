@@ -15,8 +15,9 @@
 //      B₁ = p₁ + (t₂−t₁)·C'(t₁)/3,   B₂ = p₂ − (t₂−t₁)·C'(t₂)/3
 //
 //  (uniform knots reduce these to the familiar (p₂−p₀)/2 and (p₃−p₁)/2).
-//  Degenerate spans — duplicated points, which is what an OPEN spline's end
-//  spans are, since `splinePoints` clamps its neighbours — are straight, as
+//  An OPEN spline's end spans have no neighbour beyond the end: each is the
+//  parabola through the end's three points (`EndParabola`), which meets the
+//  next span C1. Degenerate spans — duplicated points — are straight, as
 //  `splinePoints` draws them.
 //
 //  Pure value math; tested against `splinePoints` itself.
@@ -49,9 +50,9 @@ nonisolated enum CatmullRomBezier {
 
     /// The spans of the centripetal Catmull–Rom through `points`, in order —
     /// `n` spans when `closed` (the last returns to the first point), `n − 1`
-    /// otherwise. Mirrors `SketchEntity.splinePoints` exactly, including its
-    /// neighbour clamping and its straight degenerate spans; fewer than three
-    /// points give the straight span(s) it would draw.
+    /// otherwise. Mirrors `SketchEntity.splinePoints` exactly, including an
+    /// open spline's parabolic end spans and the straight degenerate spans;
+    /// fewer than three points give the straight span(s) it would draw.
     static func spans(_ points: [SIMD2<Double>], closed: Bool) -> [Span] {
         let n = points.count
         guard n >= 2 else { return [] }
@@ -66,6 +67,12 @@ nonisolated enum CatmullRomBezier {
         var out: [Span] = []
         out.reserveCapacity(spanCount)
         for span in 0..<spanCount {
+            if !closed, span == 0 || span == n - 2 {
+                // An open spline's end span has no neighbour beyond the end.
+                out.append(endSpan(points, last: span != 0)
+                    ?? .line(points[span], points[span + 1]))
+                continue
+            }
             let p0 = control(span - 1), p1 = control(span)
             let p2 = control(span + 1), p3 = control(span + 2)
             // Centripetal parameterisation (alpha = 0.5), as splinePoints.
@@ -83,6 +90,57 @@ nonisolated enum CatmullRomBezier {
             out.append(Span(p0: p1, p1: p1 + d1 * (h / 3), p2: p2 - d2 * (h / 3), p3: p2))
         }
         return out
+    }
+
+    /// The parabola through an open spline's first (or last) three points,
+    /// at the centripetal parameters 0, `a`, `a + b`: the curve of the end
+    /// span. The Catmull–Rom tangent at the middle point IS this parabola's
+    /// derivative there, so the end span joins the next one with an equal
+    /// derivative (C1) and the spline leaves its end point already curving
+    /// (issue #192: with the missing neighbour clamped to the end point the
+    /// end spans came out straight, a corner at the second point). Nil when
+    /// two of the three points coincide.
+    struct EndParabola {
+        var q0: SIMD2<Double>, q1: SIMD2<Double>, q2: SIMD2<Double>
+        var a: Double, b: Double
+
+        init?(_ q0: SIMD2<Double>, _ q1: SIMD2<Double>, _ q2: SIMD2<Double>) {
+            let a = simd_length(q1 - q0).squareRoot(), b = simd_length(q2 - q1).squareRoot()
+            guard a > 0, b > 0 else { return nil }
+            self.q0 = q0; self.q1 = q1; self.q2 = q2; self.a = a; self.b = b
+        }
+
+        func point(_ t: Double) -> SIMD2<Double> {
+            let c = a + b
+            return q0 * ((t - a) * (t - c) / (a * c))
+                - q1 * (t * (t - c) / (a * b))
+                + q2 * (t * (t - a) / (c * b))
+        }
+
+        func derivative(_ t: Double) -> SIMD2<Double> {
+            let c = a + b
+            return q0 * ((2 * t - a - c) / (a * c))
+                - q1 * ((2 * t - c) / (a * b))
+                + q2 * ((2 * t - a) / (c * b))
+        }
+    }
+
+    /// The first three points' parabola (`last: false`) or the last three's.
+    static func endParabola(_ points: [SIMD2<Double>], last: Bool) -> EndParabola? {
+        let n = points.count
+        guard n >= 3 else { return nil }
+        return last ? EndParabola(points[n - 3], points[n - 2], points[n - 1])
+                    : EndParabola(points[0], points[1], points[2])
+    }
+
+    /// An open spline's first or last span as the cubic Bézier that is
+    /// exactly its end parabola. Nil for coincident points (a straight span).
+    private static func endSpan(_ points: [SIMD2<Double>], last: Bool) -> Span? {
+        guard let q = endParabola(points, last: last) else { return nil }
+        let (from, to, h) = last ? (q.a, q.a + q.b, q.b) : (0, q.a, q.a)
+        let start = last ? q.q1 : q.q0, end = last ? q.q2 : q.q1
+        return Span(p0: start, p1: start + q.derivative(from) * (h / 3),
+                    p2: end - q.derivative(to) * (h / 3), p3: end)
     }
 
     /// The point on a span at `u` ∈ [0, 1].
