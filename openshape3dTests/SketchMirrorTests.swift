@@ -228,6 +228,47 @@ final class SketchMirrorTests: XCTestCase {
         assertClose(mb, SIMD2(-4, 3))
     }
 
+    /// Issue #197: half a symmetrical outline drawn as a spline is mirrored
+    /// across a line into the other half, and its ends stay tied to the
+    /// original's by symmetry.
+    func testMirrorCommandReflectsAnOpenSplineAcrossTheAxis() {
+        var document = DesignDocument()
+        var sketch = Sketch(plane: .worldXY)
+        let axisID = UUID(), splineID = UUID()
+        let points = [SIMD2<Double>(0, 0), SIMD2(3, 2), SIMD2(4, 5), SIMD2(0, 8)]
+        sketch.entities = [
+            .line(id: axisID, a: SIMD2(0, -1), b: SIMD2(0, 9)),
+            .spline(id: splineID, points: points, closed: false),
+        ]
+        document.sketches.append(sketch)
+
+        guard let command = MirrorSketchEntitiesCommand(
+            sketchID: sketch.id, sourceEntityIDs: [splineID],
+            axisEntityID: axisID, sketch: document.sketches[0]
+        ) else { return XCTFail("command should build") }
+        command.apply(to: &document)
+
+        let mirrors = document.sketches[0].entities.filter { $0.id != axisID && $0.id != splineID }
+        guard mirrors.count == 1, case let .spline(_, mirrored, closed) = mirrors[0]
+        else { return XCTFail("one mirrored spline expected") }
+        XCTAssertFalse(closed)
+        XCTAssertEqual(mirrored.count, points.count)
+        // Every original point has its reflection (x negated) in the copy.
+        for p in points {
+            XCTAssertTrue(mirrored.contains { abs($0.x + p.x) < eps && abs($0.y - p.y) < eps },
+                          "missing the reflection of \(p)")
+        }
+        // Each constraint that links the two splines ties a point to its own reflection.
+        for c in document.sketches[0].constraints {
+            XCTAssertEqual(c.kind, .symmetric)
+            guard let a = document.sketches[0].entities.first(where: { $0.id == c.refs[0].entityID })?
+                    .symmetricPoint(for: c.refs[0].role),
+                  let b = mirrors[0].symmetricPoint(for: c.refs[1].role)
+            else { return XCTFail("constraint points should resolve") }
+            assertClose(SIMD2(-a.x, a.y), b)
+        }
+    }
+
     func testMirrorCommandRevertRestoresExactSketch() {
         var (document, sketchID, axisID, lineID, circleID) = documentWithMirrorSketch()
         let original = document.sketches[0]
