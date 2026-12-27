@@ -122,6 +122,37 @@ final class CommandAvailabilityTests: XCTestCase {
         }
     }
 
+    /// Mirror needs something to reflect and exactly one line to reflect it
+    /// across, and says which of the two is missing.
+    func testSketchMirrorNeedsOneLineAndSomethingElse() {
+        XCTAssertEqual(blocker("sketch.mirror")?.code, "needs_open_sketch")
+        XCTAssertEqual(blocker("sketch.mirror") { $0.isSketching = true }?.code, "needs_mirror_selection")
+        // A spline and a circle, no axis.
+        XCTAssertEqual(blocker("sketch.mirror") { $0.isSketching = true; $0.sketchSelectionCount = 2 }?.code,
+                       "needs_mirror_selection")
+        // The axis alone.
+        XCTAssertEqual(blocker("sketch.mirror") {
+            $0.isSketching = true; $0.sketchSelectionCount = 1; $0.sketchSelectedLineCount = 1
+        }?.code, "needs_mirror_selection")
+        // Two lines: which one is the axis?
+        XCTAssertEqual(blocker("sketch.mirror") {
+            $0.isSketching = true; $0.sketchSelectionCount = 3; $0.sketchSelectedLineCount = 2
+        }?.code, "needs_mirror_axis")
+        // Several lines, two of them construction: still ambiguous.
+        XCTAssertEqual(blocker("sketch.mirror") {
+            $0.isSketching = true; $0.sketchSelectionCount = 4; $0.sketchSelectedLineCount = 4
+            $0.sketchSelectedConstructionLineCount = 2
+        }?.code, "needs_mirror_axis")
+        // A shape made of lines plus one construction line: that line is the axis.
+        XCTAssertNil(blocker("sketch.mirror") {
+            $0.isSketching = true; $0.sketchSelectionCount = 4; $0.sketchSelectedLineCount = 4
+            $0.sketchSelectedConstructionLineCount = 1
+        })
+        XCTAssertNil(blocker("sketch.mirror") {
+            $0.isSketching = true; $0.sketchSelectionCount = 2; $0.sketchSelectedLineCount = 1
+        })
+    }
+
     // MARK: - The whole catalog
 
     /// In an empty new design, exactly these commands are stopped. A command
@@ -131,6 +162,7 @@ final class CommandAvailabilityTests: XCTestCase {
         XCTAssertEqual(stopped, [
             "sketch.line", "sketch.rectangle", "sketch.circle", "sketch.arc", "sketch.ellipse", "sketch.polygon",
             "sketch.text", "sketch.trim", "sketch.offset", "sketch.construction", "sketch.onHoveredPlane", "sketch.spline",
+            "sketch.mirror",
             "model.project", "model.extrude", "model.revolve", "model.sweep", "model.loft",
             "model.fillet", "model.chamfer", "model.shell", "model.deleteFace", "model.replaceFace", "model.imprint",
             "bool.union", "bool.subtract", "bool.intersect",

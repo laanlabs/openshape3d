@@ -336,4 +336,65 @@ final class SketchMirrorTests: XCTestCase {
                            "every emitted link addresses the line, not the re-sorted rect")
         }
     }
+
+    // MARK: - Choosing the axis from a selection
+
+    /// A triangle drawn from three lines, plus a fourth line to mirror across.
+    private func triangleAndAxis(axisIsConstruction: Bool) -> (Sketch, axis: UUID, sides: [UUID]) {
+        let axis = UUID(), s1 = UUID(), s2 = UUID(), s3 = UUID()
+        var sketch = Sketch(plane: .ground, entities: [
+            .line(id: s1, a: SIMD2(1, 0), b: SIMD2(3, 0)),
+            .line(id: s2, a: SIMD2(3, 0), b: SIMD2(2, 2)),
+            .line(id: s3, a: SIMD2(2, 2), b: SIMD2(1, 0)),
+            .line(id: axis, a: SIMD2(0, -1), b: SIMD2(0, 3)),
+        ])
+        if axisIsConstruction { sketch.setConstruction(true, forEntityIDs: [axis]) }
+        return (sketch, axis, [s1, s2, s3])
+    }
+
+    func testOneSelectedLineIsTheAxis() {
+        let circle = UUID(), axis = UUID()
+        let sketch = Sketch(plane: .ground, entities: [
+            .circle(id: circle, center: SIMD2(3, 2), radius: 1),
+            .line(id: axis, a: SIMD2(0, 0), b: SIMD2(0, 1)),
+        ])
+        let pick = sketch.mirrorAxisAndSources(selected: [circle, axis])
+        XCTAssertEqual(pick?.axis, axis)
+        XCTAssertEqual(pick?.sources, [circle])
+        XCTAssertNil(sketch.mirrorAxisAndSources(selected: [axis]), "nothing to mirror")
+        XCTAssertNil(sketch.mirrorAxisAndSources(selected: [circle]), "no axis")
+    }
+
+    func testShapeMadeOfLinesMirrorsAcrossTheOneConstructionLine() {
+        let (sketch, axis, sides) = triangleAndAxis(axisIsConstruction: true)
+        let pick = sketch.mirrorAxisAndSources(selected: Set(sides + [axis]))
+        XCTAssertEqual(pick?.axis, axis)
+        XCTAssertEqual(pick?.sources, sides)
+
+        var document = DesignDocument()
+        document.sketches.append(sketch)
+        guard let pick, let command = MirrorSketchEntitiesCommand(
+            sketchID: sketch.id, sourceEntityIDs: pick.sources, axisEntityID: pick.axis, sketch: sketch
+        ) else { return XCTFail("command should build") }
+        command.apply(to: &document)
+        XCTAssertEqual(document.sketches[0].entities.count, 7)
+        // The triangle's apex (2, 2) lands at (-2, 2).
+        let copies = document.sketches[0].entities.suffix(3)
+        let hasApex = copies.contains {
+            if case .line(_, let a, let b) = $0 {
+                return simd_distance(a, SIMD2(-2, 2)) < 1e-9 || simd_distance(b, SIMD2(-2, 2)) < 1e-9
+            }
+            return false
+        }
+        XCTAssertTrue(hasApex)
+    }
+
+    func testSeveralLinesWithoutOneConstructionLineHaveNoAxis() {
+        let (plain, axis, sides) = triangleAndAxis(axisIsConstruction: false)
+        XCTAssertNil(plain.mirrorAxisAndSources(selected: Set(sides + [axis])))
+
+        var (two, axis2, sides2) = triangleAndAxis(axisIsConstruction: true)
+        two.setConstruction(true, forEntityIDs: [sides2[0]])
+        XCTAssertNil(two.mirrorAxisAndSources(selected: Set(sides2 + [axis2])))
+    }
 }

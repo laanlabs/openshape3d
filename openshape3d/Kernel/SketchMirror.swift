@@ -122,3 +122,27 @@ nonisolated extension SketchEntity {
         }
     }
 }
+
+// MARK: - Which selected line is the mirror axis
+
+nonisolated extension Sketch {
+    /// From a selection, the line to mirror across and the entities to
+    /// reflect. A single selected line is the axis. With several lines
+    /// selected (a shape drawn from lines), the axis is the one selected
+    /// construction line, if there is exactly one. Nil when no axis can be
+    /// told apart or nothing is left to mirror.
+    func mirrorAxisAndSources(selected: Set<UUID>) -> (axis: UUID, sources: [UUID])? {
+        let chosen = entities.filter { selected.contains($0.id) }
+        let lines = chosen.filter { if case .line = $0 { return true } else { return false } }
+        let axis: UUID
+        if lines.count == 1 {
+            axis = lines[0].id
+        } else {
+            let construction = lines.filter { isConstruction($0.id) }
+            guard construction.count == 1 else { return nil }
+            axis = construction[0].id
+        }
+        let sources = chosen.map(\.id).filter { $0 != axis }
+        return sources.isEmpty ? nil : (axis, sources)
+    }
+}

@@ -39,6 +39,7 @@ extension CommandRegistry {
         "sketch.line", "sketch.rectangle", "sketch.circle", "sketch.arc",
         "sketch.ellipse", "sketch.polygon", "sketch.text", "sketch.trim",
         "sketch.offset", "sketch.construction", "sketch.onHoveredPlane", "sketch.spline",
+        "sketch.mirror",
 
         // Construct ▸ Plane / Axis.
         "plane.offset", "plane.midplane", "plane.threePoints", "plane.onCurve",
@@ -161,6 +162,11 @@ extension EditorViewModel {
         case "sketch.construction":
             guard mode.isSketching, !selectedSketchEntityIDs.isEmpty else { return false }
             toggleConstructionOnSelection()
+            return true
+
+        case "sketch.mirror":
+            guard canMirrorSketchSelection else { return false }
+            mirrorSketchSelection()
             return true
 
         // MARK: Creators — need a profile to act on, same as the palette

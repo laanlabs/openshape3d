@@ -15702,18 +15702,13 @@ final class EditorViewModel {
 
     // MARK: - Sketch mirror (plan §B, contract D)
 
-    /// The single selected `.line` that can serve as a mirror axis plus the
-    /// other selected entities to reflect across it, or nil when the selection
-    /// has no unambiguous axis (zero or ≥2 lines) or nothing to mirror.
+    /// The selected line that serves as the mirror axis plus the other
+    /// selected entities to reflect across it (`Sketch.mirrorAxisAndSources`):
+    /// the only selected line, or the only selected construction line when
+    /// the shape being mirrored is itself made of lines.
     private var sketchMirrorAxisAndSources: (axis: UUID, sources: [UUID])? {
         guard mode.isSketching, let sketch = activeSketch else { return nil }
-        let selected = sketch.entities.filter { selectedSketchEntityIDs.contains($0.id) }
-        let lines = selected.filter { if case .line = $0 { return true } else { return false } }
-        guard lines.count == 1 else { return nil } // need exactly one axis line
-        let axis = lines[0].id
-        let sources = selected.map(\.id).filter { $0 != axis }
-        guard !sources.isEmpty else { return nil }  // need something to mirror
-        return (axis, sources)
+        return sketch.mirrorAxisAndSources(selected: selectedSketchEntityIDs)
     }
 
     /// True when the sketch selection has a single line axis and ≥1 other

@@ -37,6 +37,11 @@ nonisolated struct CommandContext: Equatable, Sendable {
     var isPickingSketchPlane = false
     /// Selected entities in the open sketch.
     var sketchSelectionCount = 0
+    /// How many of those are lines: Mirror reflects across exactly one.
+    var sketchSelectedLineCount = 0
+    /// How many of those lines are construction lines: with several lines
+    /// selected, the one construction line is the mirror axis.
+    var sketchSelectedConstructionLineCount = 0
     /// Sketch entities selected from the model (no sketch open).
     var hasModelSketchSelection = false
     var bodyCount = 0
@@ -117,6 +122,23 @@ nonisolated enum CommandAvailability {
             }
             return context.sketchSelectionCount > 0 ? nil : CommandBlocker(
                 code: "needs_sketch_selection", message: L("Select the sketch entities to switch first."))
+        case "sketch.mirror":
+            if !context.isSketching {
+                return CommandBlocker(code: "needs_open_sketch",
+                                      message: L("Mirror reflects entities of an open sketch, and no sketch is open."))
+            }
+            if context.sketchSelectedLineCount == 1, context.sketchSelectionCount >= 2 { return nil }
+            if context.sketchSelectedLineCount >= 2 {
+                if context.sketchSelectedConstructionLineCount == 1 { return nil }
+                return CommandBlocker(
+                    code: "needs_mirror_axis",
+                    message: L("Several lines are selected, so Mirror cannot tell which one to mirror across. Make that one line a construction line (Construct) and select it with the shape."))
+            }
+            let have = context.sketchSelectedLineCount == 0 ? L("no line is selected")
+                : L("only the line is selected")
+            return CommandBlocker(
+                code: "needs_mirror_selection",
+                message: L("Select what to mirror together with exactly one line to mirror across (\(have))."))
         case "sketch.onHoveredPlane":
             if context.isSketching || context.isPickingSketchPlane {
                 return CommandBlocker(code: "already_sketching", message: L("A sketch is already open or being placed."))
@@ -184,6 +206,14 @@ extension EditorViewModel {
         context.isSketching = mode.isSketching
         if case .pickingSketchPlane = mode { context.isPickingSketchPlane = true }
         context.sketchSelectionCount = selectedSketchEntityIDs.count
+        if mode.isSketching, let sketch = activeSketch {
+            let selectedLines = sketch.entities.filter {
+                if case .line = $0 { return selectedSketchEntityIDs.contains($0.id) }
+                return false
+            }
+            context.sketchSelectedLineCount = selectedLines.count
+            context.sketchSelectedConstructionLineCount = selectedLines.count { sketch.isConstruction($0.id) }
+        }
         context.hasModelSketchSelection = hasModelSketchSelection
         context.bodyCount = session.document.bodies.count
         context.selectionCount = selection.count
