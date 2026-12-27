@@ -171,9 +171,13 @@ was wrongly told the button existed.
   keeps its colour when disabled, so the Transform ▸ Mirror label is now
   dimmed by hand. The other menu-backed palette items (Dimension, Axis,
   Constrain, Insert) have the same construction and were not changed.
-- **Not checked:** the button was not seen on a device or simulator screen,
-  and there is no UI test that taps it; unit tests cover the axis choice,
-  the availability rule and the command.
+- **Checks:** unit tests cover the axis choice, the availability rule and
+  the command; `SketchMirrorUITests` taps the button on the simulator
+  (#200). Not tried on a physical device.
+- **Released as 1.7.4 (build 14):** with the open-spline ends (#195) and the
+  Undo/Redo change (#196). Uploaded for iOS and Mac and submitted for review
+  on 2026-12-27; it releases automatically after approval. What's New is set
+  in nine languages.
 
 ## Mission log — 2026-12-23, in-app reports read; Undo no longer replays the history
 
