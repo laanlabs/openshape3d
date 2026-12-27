@@ -121,7 +121,12 @@ rebuild the framework from OCCT source instead, see `scripts/build_occt_ios.sh`.
   A **move/rotate gizmo** appears on sketch selections (double-tap selects
   the whole connected chain, Copy chip drags duplicates), and **Make
   Construction / Make Regular** toggles dashed reference geometry that is
-  excluded from profile fills and preferred as a revolve axis.
+  excluded from profile fills and preferred as a revolve axis. **Mirror**
+  (sketch palette, or Command Search): select what to mirror together with
+  one line to mirror across (to mirror a shape that is itself made of lines,
+  make the axis a construction line) and the copies
+  land in one undo step; lines, circles, arcs, ellipses and polygons stay
+  linked to their originals by symmetry, a spline's copy is free to edit.
 - **Constraints & dimensions (2D solver)** — a **pure-Swift** variational
   solver (Levenberg–Marquardt with a numeric Jacobian, SVD/eigen null-space
   DOF analysis) behind a `ConstraintSolver` facade — no C++ dependency.

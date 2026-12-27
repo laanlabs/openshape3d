@@ -152,6 +152,29 @@ give them to whoever translates new text so the terms stay the same.
   (the Mac never crashed). Both were submitted for review that day.
 - Traditional Chinese is not included.
 
+## Mission log — 2026-12-27, sketch Mirror is reachable (#197)
+
+Sketch mirroring existed as a command (`MirrorSketchEntitiesCommand`) and a
+view-model action, but 1.7.3 shipped with no way to reach it: no palette
+button, and `sketch.mirror` was registered but not dispatched. A reporter
+was wrongly told the button existed.
+
+- **Palette:** a Mirror item in the sketch palette, after Trim
+  (`SketchMirrorButton`), lit only when the selection can be mirrored.
+- **Command Search and assistants:** `sketch.mirror` dispatches, and
+  `CommandAvailability` says what is missing (`needs_open_sketch`,
+  `needs_mirror_selection`, `needs_mirror_axis`).
+- **Which line is the axis** (`Sketch.mirrorAxisAndSources`): the only
+  selected line; or, when several lines are selected because the shape is
+  drawn from lines, the one selected construction line.
+- **Body Mirror looked available with nothing selected:** a `Menu` label
+  keeps its colour when disabled, so the Transform ▸ Mirror label is now
+  dimmed by hand. The other menu-backed palette items (Dimension, Axis,
+  Constrain, Insert) have the same construction and were not changed.
+- **Not checked:** the button was not seen on a device or simulator screen,
+  and there is no UI test that taps it; unit tests cover the axis choice,
+  the availability rule and the command.
+
 ## Mission log — 2026-12-23, in-app reports read; Undo no longer replays the history
 
 Four reports since 2026-12-13 (`scripts/bug_reports.py list`), all on 1.7.2

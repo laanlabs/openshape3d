@@ -119,6 +119,7 @@ struct ToolPaletteView: View {
         // from outside a sketch, so it is absent from the body-mode group.
         + [.item(sketchTool(L("Offset"), "square.on.square.dashed", .offset)),
            .item(sketchTool(L("Trim"), "scissors", .trim)),
+           .item(mirrorSketchItem),
            .item(sketchTool(L("Project"), "square.on.square.dashed", .project)),
            .group(constrainGroup),
            .group(symbolGroup),
@@ -289,6 +290,17 @@ struct ToolPaletteView: View {
                  enabled: viewModel.mode.isSketching && !viewModel.selectedSketchEntityIDs.isEmpty,
                  active: viewModel.selectionIsConstruction, accessibilityID: "ConstructionButton",
                  run: { viewModel.toggleConstructionOnSelection() })
+    }
+
+    /// Mirror the selected sketch entities across the one selected line.
+    /// Lit only for that selection, like Construct: the copies land in one
+    /// undoable step, linked to their originals by symmetry where the solver
+    /// can hold it.
+    private var mirrorSketchItem: ToolItem {
+        ToolItem(id: "MirrorSketch", label: L("Mirror"), icon: "rectangle.on.rectangle",
+                 enabled: viewModel.canMirrorSketchSelection,
+                 accessibilityID: "SketchMirrorButton",
+                 run: { viewModel.mirrorSketchSelection() })
     }
 
     private var deleteItem: ToolItem {
@@ -508,8 +520,11 @@ struct ToolPaletteView: View {
                 }
             }
         } label: {
+            // A Menu label keeps its own colour when disabled, so dim it by
+            // hand: otherwise Mirror looks available with nothing selected.
             paletteIcon("rectangle.on.rectangle", label: L("Mirror"))
                 .foregroundStyle(Color.primary)
+                .opacity(viewModel.selection.count == 1 ? 1 : 0.35)
         }
         .disabled(viewModel.selection.count != 1)
     }

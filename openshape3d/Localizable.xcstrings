@@ -68679,7 +68679,242 @@
         }
       }
     },
-    "⌀" : {}
+    "⌀" : {},
+    "Mirror reflects entities of an open sketch, and no sketch is open." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simetría refleja las entidades de un boceto abierto, y no hay ningún boceto abierto."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La symétrie reflète les entités d’une esquisse ouverte, et aucune esquisse n’est ouverte."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ミラーは開いているスケッチのエンティティを反転コピーしますが、開いているスケッチがありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "미러는 열려 있는 스케치의 요소를 대칭 복사하는데, 열려 있는 스케치가 없습니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "镜像仅适用于已打开草图中的图元，而当前没有打开的草图。"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„Spiegeln“ spiegelt Elemente einer geöffneten Skizze, und es ist keine Skizze geöffnet."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Specchia riflette le entità di uno schizzo aperto, e nessuno schizzo è aperto."
+          }
+        }
+      }
+    },
+    "no line is selected" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "no hay ninguna línea seleccionada"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "aucune ligne n’est sélectionnée"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "直線が選択されていません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "선택된 선 없음"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未选择直线"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "keine Linie ausgewählt"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nessuna linea selezionata"
+          }
+        }
+      }
+    },
+    "only the line is selected" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "solo está seleccionada la línea"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "seule la ligne est sélectionnée"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "直線だけが選択されています"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "선만 선택됨"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只选择了直线"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nur die Linie ausgewählt"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "è selezionata solo la linea"
+          }
+        }
+      }
+    },
+    "Select what to mirror together with exactly one line to mirror across (%@)." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selecciona lo que quieres reflejar junto con exactamente una línea que sirva de eje (%@)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sélectionnez ce qu’il faut refléter ainsi qu’une seule ligne servant d’axe (%@)."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ミラーする対象と、軸にする直線を1本だけ一緒に選択してください（現在は%@）。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "미러할 대상과 축으로 쓸 선 하나만 함께 선택하세요(%@)."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请同时选择要镜像的对象和仅一条作为镜像轴的直线（%@）。"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die zu spiegelnden Elemente zusammen mit genau einer Linie als Spiegelachse auswählen (%@)."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seleziona ciò che vuoi specchiare insieme a esattamente una linea che faccia da asse (%@)."
+          }
+        }
+      }
+    },
+    "Several lines are selected, so Mirror cannot tell which one to mirror across. Make that one line a construction line (Construct) and select it with the shape." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mehrere Linien sind ausgewählt, daher ist unklar, an welcher gespiegelt werden soll. Diese eine Linie zur Konstruktionslinie machen (Konstruktion) und zusammen mit der Form auswählen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hay varias líneas seleccionadas, así que Simetría no sabe cuál usar como eje. Convierte esa línea en línea de construcción (Construir) y selecciónala junto con la forma."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plusieurs lignes sont sélectionnées : Symétrie ne peut pas savoir laquelle sert d’axe. Faites de cette ligne une ligne de construction (Construire) et sélectionnez-la avec la forme."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sono selezionate più linee, quindi Specchia non sa quale usare come asse. Rendi quella linea una linea di costruzione (Costruisci) e selezionala insieme alla forma."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "直線が複数選択されているため、どれを軸にするか判断できません。軸にする直線を補助線（構築）にして、形状と一緒に選択してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "선이 여러 개 선택되어 어느 선을 축으로 쓸지 알 수 없습니다. 축으로 쓸 선을 보조선(구성)으로 바꾼 뒤 도형과 함께 선택하세요."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已选择多条直线，镜像无法判断以哪一条为轴。请将那条直线设为构造线（构造），然后与形状一起选择。"
+          }
+        }
+      }
+    }
   },
   "version" : "1.0"
 }
