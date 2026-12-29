@@ -33,7 +33,11 @@ nonisolated struct CompatibleEndpoint: Equatable, Sendable {
     /// origin is never sent to another.
     var origin: String {
         guard let url = URL(string: address) else { return address }
-        return (url.scheme ?? "") + "://" + (url.host ?? "") + (url.port.map { ":\($0)" } ?? "")
+        // As a browser reads it: case does not matter, and a scheme's usual port is no port.
+        let scheme = (url.scheme ?? "").lowercased()
+        let usual = scheme == "https" ? 443 : 80
+        let port = url.port.flatMap { $0 == usual ? nil : ":\($0)" } ?? ""
+        return scheme + "://" + (url.host ?? "").lowercased() + port
     }
 
     /// Where requests go.
@@ -280,7 +284,7 @@ nonisolated struct CompatibleStream {
         guard let bytes = payload.data(using: .utf8),
               let chunk = try? JSONSerialization.jsonObject(with: bytes) as? [String: Any] else { return .nothing }
 
-        if chunk["choices"] == nil, chunk["error"] != nil {
+        if !(chunk["choices"] is [Any]), chunk["error"] != nil, !(chunk["error"] is NSNull) {
             let message = CompatibleWire.detail(in: bytes)
             failure = message.isEmpty ? L("The reply was interrupted.") : message
             return .failed(failure ?? "")
@@ -305,12 +309,14 @@ nonisolated struct CompatibleStream {
             calls[index] = call
             if isNew { update = .toolStarted(name: call.name) }
         }
-        if case .toolStarted = update { return update }
-
+        // Text is kept even when it shares a chunk with the start of a call;
+        // only one thing can be reported, and the call is the news.
         if let piece = delta["content"] as? String, !piece.isEmpty {
             text += piece
+            if case .toolStarted = update { return update }
             return .text(piece)
         }
+        if case .toolStarted = update { return update }
         // Models that think aloud send it apart from the answer; it is not kept.
         for key in ["reasoning_content", "reasoning"] {
             if let thought = delta[key] as? String, !thought.isEmpty { return .thinking }

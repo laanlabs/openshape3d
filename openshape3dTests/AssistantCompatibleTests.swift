@@ -75,6 +75,9 @@ final class AssistantCompatibleTests: XCTestCase {
         XCTAssertNil(CompatibleEndpoint.keyToKeep(typed: "", saved: "saved-key", from: nil, to: first))
         XCTAssertNil(CompatibleEndpoint.keyToKeep(typed: "", saved: nil, from: first, to: first))
         XCTAssertEqual(CompatibleEndpoint.keyToKeep(typed: "new-key", saved: "saved-key", from: first, to: other), "new-key")
+        // The same server written another way is still the same server.
+        XCTAssertEqual(endpoint("HTTPS://API.one.example:443/v1")?.origin, first.origin)
+        XCTAssertNotEqual(endpoint("http://localhost:8080/v1")?.origin, endpoint("http://localhost/v1")?.origin)
     }
 
     func testTheEndpointIsKeptInPreferencesAndRemoved() throws {
@@ -262,6 +265,18 @@ final class AssistantCompatibleTests: XCTestCase {
                        .failed("upstream model crashed"))
         XCTAssertEqual(stream.failure, "upstream model crashed")
         XCTAssertEqual(stream.consume(data: "not json"), .nothing)
+
+        var nulled = CompatibleStream()
+        XCTAssertEqual(nulled.consume(data: #"{"choices":null,"error":{"message":"quota exceeded"}}"#), .failed("quota exceeded"))
+    }
+
+    func testTextThatSharesAChunkWithACallIsKept() {
+        var stream = CompatibleStream()
+        let both: [String: Any] = ["content": "Starting. ",
+                                   "tool_calls": [["index": 0, "id": "c", "function": ["name": "os3d", "arguments": "{\"op\":\"state\"}"]]]]
+        XCTAssertEqual(stream.consume(data: chunk(both)), .toolStarted(name: "os3d"))
+        _ = stream.consume(data: chunk([:], finish: "tool_calls"))
+        XCTAssertEqual(stream.reply.history.first?["content"] as? String, "Starting. ")
     }
 
     // MARK: - Errors
