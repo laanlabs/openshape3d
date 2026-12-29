@@ -33,7 +33,8 @@ See [Geometry kernels](#geometry-kernels-occt--euclid).
   as exact solids; STL, 3MF, OBJ, GLB, DXF, and USDZ with AR preview.
 - **AI assistant:** a built-in panel on iPad, iPhone and Mac where you type
   what you want and an AI model builds it, on your own API key for Claude,
-  ChatGPT (OpenAI) or Gemini. On the Mac, an opt-in MCP server also lets
+  ChatGPT (OpenAI) or Gemini, or on any OpenAI-compatible server you name
+  (Mistral, DeepSeek, OpenRouter, a local model). On the Mac, an opt-in MCP server also lets
   Claude Desktop, ChatGPT or another MCP client build parts in the open
   design with no key at all (see below).
 - **Free:** no subscription, no account, no in-app purchases.

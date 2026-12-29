@@ -152,6 +152,33 @@ give them to whoever translates new text so the terms stay the same.
   (the Mac never crashed). Both were submitted for review that day.
 - Traditional Chinese is not included.
 
+## Mission log — 2026-12-29, the assistant on a server of the person's own (#203)
+
+A feature request: let the built-in assistant use any server that speaks
+OpenAI's Chat Completions format (Mistral, DeepSeek, OpenRouter, local
+models), not only Claude, ChatGPT and Gemini.
+
+- **Custom** is a fourth choice in the panel: server address, model name,
+  optional key. `Assistant/CompatibleWire.swift` is the wire and the address
+  rules; `AssistantProvider.compatible` plugs it into the same loop.
+- **Addresses:** https anywhere; plain http only for this device
+  (`localhost`). No Info.plist change was made, so a model on another machine
+  of the local network over plain http is not reachable. Allowing that means
+  `NSAllowsLocalNetworking` and the local-network permission prompt: an
+  owner's decision, not taken here.
+- **The key** is optional, lives in the Keychain, and is dropped when the
+  address moves to another origin with the key field left empty.
+- **What a server may refuse** is retried without it: the token-count option,
+  and pictures.
+- Tests: `AssistantCompatibleTests` (14), the stand-in server in
+  `AssistantPanelUITests` speaks the format and builds a block through it, and
+  the notice test opens the Custom form and has an unsafe address refused.
+- **Not tried:** a real server. Every check runs against the stand-in, so
+  quirks of a particular service (Mistral, DeepSeek, Ollama) are unproven.
+  Saving a server through the form and sending to it is not covered by a UI
+  test either; the build test starts from a test key.
+- Docs: `docs/BUILT_IN_ASSISTANT.md` ("A server of your own").
+
 ## Mission log — 2026-12-27, sketch Mirror is reachable (#197)
 
 Sketch mirroring existed as a command (`MirrorSketchEntitiesCommand`) and a

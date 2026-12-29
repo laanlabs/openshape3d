@@ -6,7 +6,9 @@
 //  provider they use (Claude, OpenAI, Gemini). Each is a credential, so it
 //  lives in this device's Keychain and nowhere else: not in preferences, not
 //  in a design file, not in iCloud (`ThisDeviceOnly`). A key is sent only to
-//  the provider it belongs to, in that provider's own header.
+//  the provider it belongs to, in that provider's own header. The key for a
+//  server of the person's own (#203) goes only to that server, and is dropped
+//  when the address is changed to another server (`CompatibleEndpoint.keyToKeep`).
 //
 
 import Foundation
@@ -21,6 +23,7 @@ nonisolated enum AssistantKeyStore {
         case .anthropic: return "anthropic-api-key"
         case .openai: return "openai-api-key"
         case .google: return "google-api-key"
+        case .compatible: return "compatible-api-key"
         }
     }
 
@@ -66,8 +69,8 @@ nonisolated enum AssistantKeyStore {
     /// Whether `key` looks like an API key at all: one printable ASCII word of
     /// a believable length. The real check is the provider accepting it;
     /// this only stops an obviously wrong paste from being stored.
-    static func isPlausible(_ key: String) -> Bool {
-        key.count >= 20 && key.count <= 512
+    static func isPlausible(_ key: String, minimumLength: Int = 20) -> Bool {
+        key.count >= minimumLength && key.count <= 512
             && key.unicodeScalars.allSatisfy { $0.value > 0x20 && $0.value < 0x7F }
     }
 }

@@ -4,7 +4,8 @@
 //
 //  Whose model the built-in assistant talks to. The person picks one and
 //  brings their own API key for it: Claude (Anthropic), ChatGPT's models
-//  (OpenAI) or Gemini (Google).
+//  (OpenAI) or Gemini (Google). A fourth choice is a server of their own
+//  that speaks OpenAI's Chat Completions format (`CompatibleWire.swift`).
 //
 //  The three APIs differ in everything but the idea: the request, the
 //  streamed reply, how a tool call and its answer are written, how a
@@ -54,10 +55,16 @@ nonisolated struct AssistantRequestOptions: Equatable {
     var retryDeclines = true
     /// Gemini: declare the tool's `args` as text instead of a free-form object.
     var argsAsText = false
+    /// A server of the person's own: leave out the request for a token count.
+    var withoutUsage = false
+    /// A server of the person's own: it does not take pictures, so send words in their place.
+    var withoutPictures = false
 }
 
 nonisolated enum AssistantProvider: String, CaseIterable, Identifiable, Sendable {
     case anthropic, openai, google
+    /// A server the person names that speaks OpenAI's Chat Completions format.
+    case compatible
 
     var id: String { rawValue }
 
@@ -67,8 +74,12 @@ nonisolated enum AssistantProvider: String, CaseIterable, Identifiable, Sendable
         case .anthropic: return "Claude"
         case .openai: return "ChatGPT"
         case .google: return "Gemini"
+        case .compatible: return CompatibleEndpoint.load()?.host ?? L("Custom")
         }
     }
+
+    /// The short name in the list of choices.
+    var pickerName: String { self == .compatible ? L("Custom") : name }
 
     /// Who receives the requests and bills the key.
     var company: String {
@@ -76,6 +87,7 @@ nonisolated enum AssistantProvider: String, CaseIterable, Identifiable, Sendable
         case .anthropic: return "Anthropic"
         case .openai: return "OpenAI"
         case .google: return "Google"
+        case .compatible: return name
         }
     }
 
@@ -84,15 +96,17 @@ nonisolated enum AssistantProvider: String, CaseIterable, Identifiable, Sendable
         case .anthropic: return L("Claude API key (sk-ant-…)")
         case .openai: return L("OpenAI API key (sk-…)")
         case .google: return L("Gemini API key (AIza…)")
+        case .compatible: return L("API key (leave empty if the server needs none)")
         }
     }
 
-    /// Where a key is made.
-    var keysPage: URL {
+    /// Where a key is made. A server of the person's own has no such page.
+    var keysPage: URL? {
         switch self {
         case .anthropic: return URL(string: "https://platform.claude.com/settings/keys")!
         case .openai: return URL(string: "https://platform.openai.com/api-keys")!
         case .google: return URL(string: "https://aistudio.google.com/apikey")!
+        case .compatible: return nil
         }
     }
 
@@ -101,6 +115,10 @@ nonisolated enum AssistantProvider: String, CaseIterable, Identifiable, Sendable
         case .anthropic: return AnthropicWire.models
         case .openai: return OpenAIWire.models
         case .google: return GeminiWire.models
+        case .compatible:
+            // One model: the name the person typed, as their server lists it.
+            let id = defaultModelID
+            return [AssistantModel(id: id, name: id, note: "", retriesDeclines: false)]
         }
     }
 
@@ -109,6 +127,8 @@ nonisolated enum AssistantProvider: String, CaseIterable, Identifiable, Sendable
         case .anthropic: return AnthropicWire.defaultModelID
         case .openai: return OpenAIWire.defaultModelID
         case .google: return GeminiWire.defaultModelID
+        // "model" only ever goes to the UI tests' stand-in: nothing is sent before a server is saved.
+        case .compatible: return CompatibleEndpoint.load()?.model ?? "model"
         }
     }
 
@@ -137,6 +157,12 @@ nonisolated enum AssistantProvider: String, CaseIterable, Identifiable, Sendable
             let tools = GeminiWire.tools(fromMCP: mcpTools, argsAsText: options.argsAsText)
             let body = GeminiWire.requestBody(system: system, tools: tools, contents: conversation)
             return (GeminiWire.endpoint(model: model), GeminiWire.headers(apiKey: apiKey), AnthropicWire.encode(body))
+        case .compatible:
+            let body = CompatibleWire.requestBody(model: model, system: system, tools: CompatibleWire.tools(fromMCP: mcpTools),
+                                                  messages: conversation, options: options)
+            // The session does not send before an address is saved.
+            let url = CompatibleEndpoint.load()?.requestURL ?? URL(string: "https://endpoint.invalid/v1/chat/completions")!
+            return (url, CompatibleWire.headers(apiKey: apiKey), AnthropicWire.encode(body))
         }
     }
 
@@ -147,6 +173,7 @@ nonisolated enum AssistantProvider: String, CaseIterable, Identifiable, Sendable
         case .anthropic: AnthropicWire.appendUserText(text, to: &conversation)
         case .openai: OpenAIWire.appendUserText(text, to: &conversation)
         case .google: GeminiWire.appendUserText(text, to: &conversation)
+        case .compatible: CompatibleWire.appendUserText(text, to: &conversation)
         }
     }
 
@@ -161,6 +188,7 @@ nonisolated enum AssistantProvider: String, CaseIterable, Identifiable, Sendable
             }
         case .openai: OpenAIWire.removePendingUserText(from: &conversation)
         case .google: GeminiWire.removePendingUserText(from: &conversation)
+        case .compatible: CompatibleWire.removePendingUserText(from: &conversation)
         }
     }
 
@@ -181,6 +209,8 @@ nonisolated enum AssistantProvider: String, CaseIterable, Identifiable, Sendable
             }
         case .google:
             conversation.append(GeminiWire.toolResults(results))
+        case .compatible:
+            conversation.append(contentsOf: CompatibleWire.toolResults(results))
         }
     }
 
@@ -191,6 +221,7 @@ nonisolated enum AssistantProvider: String, CaseIterable, Identifiable, Sendable
         case .anthropic: return AnthropicWire.errorMessage(status: status, body: body)
         case .openai: return OpenAIWire.errorMessage(status: status, body: body)
         case .google: return GeminiWire.errorMessage(status: status, body: body)
+        case .compatible: return CompatibleWire.errorMessage(status: status, body: body, host: name)
         }
     }
 
@@ -199,12 +230,14 @@ nonisolated enum AssistantProvider: String, CaseIterable, Identifiable, Sendable
         case .anthropic: return AnthropicWire.isWorthRetrying(status: status)
         case .openai: return OpenAIWire.isWorthRetrying(status: status)
         case .google: return GeminiWire.isWorthRetrying(status: status)
+        case .compatible: return CompatibleWire.isWorthRetrying(status: status)
         }
     }
 
     /// When the API refused the request for a reason another form of it
     /// avoids, switch `options` to that form and say so.
-    func adjust(_ options: inout AssistantRequestOptions, afterStatus status: Int, body: Data) -> Bool {
+    func adjust(_ options: inout AssistantRequestOptions, afterStatus status: Int, body: Data,
+                conversation: [[String: Any]] = []) -> Bool {
         switch self {
         case .anthropic:
             guard options.retryDeclines, AnthropicWire.isAboutDeclineRetry(status: status, body: body) else { return false }
@@ -216,6 +249,17 @@ nonisolated enum AssistantProvider: String, CaseIterable, Identifiable, Sendable
             guard !options.argsAsText, GeminiWire.isAboutToolSchema(status: status, body: body) else { return false }
             options.argsAsText = true
             return true
+        case .compatible:
+            if !options.withoutUsage, CompatibleWire.isAboutUsageOption(status: status, body: body) {
+                options.withoutUsage = true
+                return true
+            }
+            // Many of these models read no pictures, and each server says so
+            // in its own words: send the conversation once more without them.
+            guard !options.withoutPictures, CompatibleWire.refusedTheRequest(status: status),
+                  conversation.contains(where: CompatibleWire.carriesPicture) else { return false }
+            options.withoutPictures = true
+            return true
         }
     }
 }
@@ -226,12 +270,14 @@ nonisolated enum AssistantStream {
     case anthropic(AnthropicStream)
     case openai(OpenAIStream)
     case google(GeminiStream)
+    case compatible(CompatibleStream)
 
     init(_ provider: AssistantProvider) {
         switch provider {
         case .anthropic: self = .anthropic(AnthropicStream())
         case .openai: self = .openai(OpenAIStream())
         case .google: self = .google(GeminiStream())
+        case .compatible: self = .compatible(CompatibleStream())
         }
     }
 
@@ -249,6 +295,10 @@ nonisolated enum AssistantStream {
             let update = stream.consume(data: payload)
             self = .google(stream)
             return update
+        case .compatible(var stream):
+            let update = stream.consume(data: payload)
+            self = .compatible(stream)
+            return update
         }
     }
 
@@ -258,6 +308,7 @@ nonisolated enum AssistantStream {
         case .anthropic(let stream): return stream.failure
         case .openai(let stream): return stream.failure
         case .google(let stream): return stream.failure ?? stream.brokenReply
+        case .compatible(let stream): return stream.failure
         }
     }
 
@@ -267,6 +318,7 @@ nonisolated enum AssistantStream {
         case .anthropic(let stream): return stream.endedMidReply
         case .openai(let stream): return stream.endedMidReply
         case .google(let stream): return stream.endedMidReply
+        case .compatible(let stream): return stream.endedMidReply
         }
     }
 
@@ -276,6 +328,7 @@ nonisolated enum AssistantStream {
         case .anthropic(let stream): reply = AnthropicWire.reply(from: stream)
         case .openai(let stream): reply = stream.reply
         case .google(let stream): reply = stream.reply
+        case .compatible(let stream): reply = stream.reply
         }
         reply.calls = reply.calls.map(Self.withArgsAsObject)
         return reply

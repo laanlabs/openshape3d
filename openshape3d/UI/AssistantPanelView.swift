@@ -6,7 +6,8 @@
 //  person types what they want and an AI model builds it in the open design.
 //
 //  It runs on the person's own API key, for whichever provider they choose:
-//  Claude (Anthropic), ChatGPT's models (OpenAI) or Gemini (Google). Before a
+//  Claude (Anthropic), ChatGPT's models (OpenAI), Gemini (Google), or a server
+//  of their own that speaks OpenAI's Chat Completions format (#203). Before a
 //  key is saved the panel is the notice: what leaves this device, where it
 //  goes, who is billed. Saving a key is how they agree to it, and a line
 //  under the message box repeats it for as long as the panel is in use.
@@ -25,6 +26,10 @@ struct AssistantPanelView: View {
     @State private var draft = ""
     @State private var keyDraft = ""
     @State private var keyProblem: String?
+    @State private var addressDraft = ""
+    @State private var modelDraft = ""
+    /// The saved server's form is open again, to change it.
+    @State private var editingServer = false
     @State private var confirmRemoveKey = false
     @State private var showAssistantApps = false
     @FocusState private var messageFocused: Bool
@@ -49,7 +54,7 @@ struct AssistantPanelView: View {
         VStack(spacing: 0) {
             header
             Divider()
-            if session.hasKey {
+            if session.hasKey && !editingServer {
                 transcript
                 Divider()
                 composer
@@ -60,12 +65,20 @@ struct AssistantPanelView: View {
         .frame(width: 320)
         .frame(maxHeight: 640)
         .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18))
-        .confirmationDialog("Remove the \(session.provider.company) API key from this device?",
+        .confirmationDialog(session.provider == .compatible
+                                ? L("Remove \(session.provider.name) and its key from this device?")
+                                : L("Remove the \(session.provider.company) API key from this device?"),
                             isPresented: $confirmRemoveKey, titleVisibility: .visible) {
-            Button("Remove Key", role: .destructive) { session.removeKey() }
+            if session.provider == .compatible {
+                Button("Remove Server", role: .destructive) { session.removeKey() }
+            } else {
+                Button("Remove Key", role: .destructive) { session.removeKey() }
+            }
         } message: {
-            Text(L("\(session.provider.name) stops working here until a key is added again. The key itself is not "
-                 + "deleted from your \(session.provider.company) account."))
+            Text(session.provider == .compatible
+                 ? L("The address, the model name and the key are removed from this device. Nothing changes on the server.")
+                 : L("\(session.provider.name) stops working here until a key is added again. The key itself is not "
+                     + "deleted from your \(session.provider.company) account."))
         }
         .dismissibleSheet(isPresented: $showAssistantApps) {
             NavigationStack {
@@ -94,22 +107,29 @@ struct AssistantPanelView: View {
                 .font(.headline)
                 .accessibilityIdentifier("AssistantTitle")
             Spacer()
-            if session.hasKey {
+            if session.hasKey && !editingServer {
                 Menu {
                     // Changing provider starts a new chat; one without a key
                     // yet shows its key form.
                     Picker("Assistant", selection: $session.provider) {
                         ForEach(AssistantProvider.allCases) { provider in
-                            Text(provider.name).tag(provider)
+                            Text(provider.pickerName).tag(provider)
                         }
                     }
                     .disabled(session.isRunning)
-                    Picker("Model", selection: $session.modelID) {
-                        ForEach(session.provider.models) { model in
-                            Text("\(model.name) (\(model.note))").tag(model.id)
+                    if session.provider == .compatible {
+                        // One model, typed by the person: changing it is the form.
+                        Text(session.model.name)
+                        Button("Change Server or Model…", systemImage: "server.rack") { openServerForm() }
+                            .disabled(session.isRunning)
+                    } else {
+                        Picker("Model", selection: $session.modelID) {
+                            ForEach(session.provider.models) { model in
+                                Text("\(model.name) (\(model.note))").tag(model.id)
+                            }
                         }
+                        .disabled(session.isRunning)
                     }
-                    .disabled(session.isRunning)
                     Divider()
                     Button("New Chat", systemImage: "square.and.pencil") { session.newChat() }
                     if session.tokensIn + session.tokensOut > 0 {
@@ -122,8 +142,14 @@ struct AssistantPanelView: View {
                             showAssistantApps = true
                         }
                     }
-                    Button("Remove \(session.provider.company) API Key…", systemImage: "key.slash", role: .destructive) {
-                        confirmRemoveKey = true
+                    if session.provider == .compatible {
+                        Button("Remove This Server…", systemImage: "trash", role: .destructive) {
+                            confirmRemoveKey = true
+                        }
+                    } else {
+                        Button("Remove \(session.provider.company) API Key…", systemImage: "key.slash", role: .destructive) {
+                            confirmRemoveKey = true
+                        }
                     }
                 } label: {
                     Image(systemName: "ellipsis.circle")
@@ -161,56 +187,62 @@ struct AssistantPanelView: View {
 
                 Picker("Assistant", selection: $session.provider) {
                     ForEach(AssistantProvider.allCases) { provider in
-                        Text(provider.name).tag(provider)
+                        Text(provider.pickerName).tag(provider)
                     }
                 }
                 .pickerStyle(.segmented)
                 .accessibilityIdentifier("AssistantProviderPicker")
 
-                VStack(alignment: .leading, spacing: 6) {
-                    Label("Before you add a key", systemImage: "exclamationmark.triangle.fill")
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(.orange)
-                    Text(L("\(provider.name) runs here with an API key from your own \(provider.company) account. "
-                         + "When you use it, your messages and what it reads from this design to do the "
-                         + "work (sizes, sketches, and pictures of the viewport) are sent from this device "
-                         + "straight to \(provider.company), and \(provider.company) bills your key for the usage."))
-                    Text(L("Nothing passes through OpenShape 3D's servers. The key is kept in this device's "
-                         + "keychain and is sent only to \(provider.company)."))
-                }
-                .font(.footnote)
-                .padding(10)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .background(Color.orange.opacity(0.12), in: RoundedRectangle(cornerRadius: 10))
-                .accessibilityElement(children: .combine)
-                .accessibilityIdentifier("AssistantNotice")
-
-                SecureField(provider.keyPlaceholder, text: $keyDraft)
-                    .textFieldStyle(.roundedBorder)
-                    .textInputAutocapitalization(.never)
-                    .autocorrectionDisabled()
-                    // Return saves: on a phone the button below is under the keyboard.
-                    .submitLabel(.done)
-                    .onSubmit(saveKey)
-                    .accessibilityIdentifier("AssistantKeyField")
-
-                if let keyProblem {
-                    Text(keyProblem)
-                        .font(.footnote)
-                        .foregroundStyle(.red)
-                        .accessibilityIdentifier("AssistantKeyProblem")
-                }
-
-                Button(action: saveKey) {
-                    Text("Save Key and Start")
-                        .frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.borderedProminent)
-                .disabled(keyDraft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                .accessibilityIdentifier("AssistantSaveKey")
-
-                Link("Get an API key from \(provider.company)", destination: provider.keysPage)
+                if provider == .compatible {
+                    serverForm
+                } else {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Label("Before you add a key", systemImage: "exclamationmark.triangle.fill")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(.orange)
+                        Text(L("\(provider.name) runs here with an API key from your own \(provider.company) account. "
+                             + "When you use it, your messages and what it reads from this design to do the "
+                             + "work (sizes, sketches, and pictures of the viewport) are sent from this device "
+                             + "straight to \(provider.company), and \(provider.company) bills your key for the usage."))
+                        Text(L("Nothing passes through OpenShape 3D's servers. The key is kept in this device's "
+                             + "keychain and is sent only to \(provider.company)."))
+                    }
                     .font(.footnote)
+                    .padding(10)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(Color.orange.opacity(0.12), in: RoundedRectangle(cornerRadius: 10))
+                    .accessibilityElement(children: .combine)
+                    .accessibilityIdentifier("AssistantNotice")
+
+                    SecureField(provider.keyPlaceholder, text: $keyDraft)
+                        .textFieldStyle(.roundedBorder)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                        // Return saves: on a phone the button below is under the keyboard.
+                        .submitLabel(.done)
+                        .onSubmit(saveKey)
+                        .accessibilityIdentifier("AssistantKeyField")
+
+                    if let keyProblem {
+                        Text(keyProblem)
+                            .font(.footnote)
+                            .foregroundStyle(.red)
+                            .accessibilityIdentifier("AssistantKeyProblem")
+                    }
+
+                    Button(action: saveKey) {
+                        Text("Save Key and Start")
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .disabled(keyDraft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                    .accessibilityIdentifier("AssistantSaveKey")
+
+                    if let keysPage = provider.keysPage {
+                        Link("Get an API key from \(provider.company)", destination: keysPage)
+                            .font(.footnote)
+                    }
+                }
 
                 Divider()
 
@@ -241,6 +273,108 @@ struct AssistantPanelView: View {
         .onChange(of: session.provider) { _, _ in
             keyDraft = ""
             keyProblem = nil
+            editingServer = false
+            fillServerForm()
+        }
+        .onAppear(perform: fillServerForm)
+    }
+
+    // MARK: A server of the person's own
+
+    /// The form for an OpenAI-compatible server: its address, the model's
+    /// name there, and a key if it wants one. The notice says plainly that
+    /// the design goes to whoever runs that address.
+    @ViewBuilder private var serverForm: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Label("Before you add a server", systemImage: "exclamationmark.triangle.fill")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(.orange)
+            Text(L("Custom runs the assistant on a server you name: any service or local program that speaks "
+                 + "OpenAI's Chat Completions format, such as Mistral, DeepSeek, OpenRouter or a model on your own "
+                 + "computer. When you use it, your messages and what it reads from this design to do the work "
+                 + "(sizes, sketches, and pictures of the viewport) are sent from this device straight to that "
+                 + "address, with the key you enter."))
+            Text(L("Nothing passes through OpenShape 3D's servers, and OpenShape 3D cannot check who runs the "
+                 + "address you enter: use one you trust. The key is kept in this device's keychain and is sent "
+                 + "only to that server."))
+        }
+        .font(.footnote)
+        .padding(10)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color.orange.opacity(0.12), in: RoundedRectangle(cornerRadius: 10))
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("AssistantNotice")
+
+        TextField("Server address (https://…/v1)", text: $addressDraft)
+            .textFieldStyle(.roundedBorder)
+            .textInputAutocapitalization(.never)
+            .autocorrectionDisabled()
+            .keyboardType(.URL)
+            .accessibilityIdentifier("AssistantServerAddress")
+
+        TextField("Model name, as the server lists it", text: $modelDraft)
+            .textFieldStyle(.roundedBorder)
+            .textInputAutocapitalization(.never)
+            .autocorrectionDisabled()
+            .accessibilityIdentifier("AssistantServerModel")
+
+        SecureField(session.compatibleHasKey && editingServer
+                        ? L("API key (leave empty to keep the saved key)")
+                        : session.provider.keyPlaceholder, text: $keyDraft)
+            .textFieldStyle(.roundedBorder)
+            .textInputAutocapitalization(.never)
+            .autocorrectionDisabled()
+            .submitLabel(.done)
+            .onSubmit(saveServer)
+            .accessibilityIdentifier("AssistantKeyField")
+
+        Text("The model has to support tool calling. One that reads pictures works best.")
+            .font(.caption)
+            .foregroundStyle(.secondary)
+
+        if let keyProblem {
+            Text(keyProblem)
+                .font(.footnote)
+                .foregroundStyle(.red)
+                .accessibilityIdentifier("AssistantKeyProblem")
+        }
+
+        Button(action: saveServer) {
+            Text("Save and Start")
+                .frame(maxWidth: .infinity)
+        }
+        .buttonStyle(.borderedProminent)
+        .disabled(addressDraft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                  || modelDraft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+        .accessibilityIdentifier("AssistantSaveServer")
+
+        if editingServer {
+            Button("Cancel") { editingServer = false }
+                .font(.footnote)
+                .frame(maxWidth: .infinity)
+                .accessibilityIdentifier("AssistantServerCancel")
+        }
+    }
+
+    private func fillServerForm() {
+        let saved = session.compatibleEndpoint
+        addressDraft = saved?.address ?? ""
+        modelDraft = saved?.model ?? ""
+    }
+
+    private func openServerForm() {
+        fillServerForm()
+        keyDraft = ""
+        keyProblem = nil
+        editingServer = true
+    }
+
+    private func saveServer() {
+        keyProblem = session.saveCompatible(address: addressDraft, model: modelDraft, key: keyDraft)
+        if keyProblem == nil {
+            keyDraft = ""
+            editingServer = false
+            messageFocused = true
         }
     }
 
@@ -406,7 +540,9 @@ struct AssistantPanelView: View {
                     .accessibilityIdentifier("AssistantSend")
                 }
             }
-            Text("Your messages and details of this design go to \(session.provider.company) under your API key.")
+            Text(session.provider == .compatible
+                 ? L("Your messages and details of this design go to \(session.provider.company).")
+                 : L("Your messages and details of this design go to \(session.provider.company) under your API key."))
                 .font(.caption2)
                 .foregroundStyle(.secondary)
                 .accessibilityIdentifier("AssistantFootnote")
