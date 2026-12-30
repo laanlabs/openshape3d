@@ -38,17 +38,19 @@ final class AssistantProviderTests: XCTestCase {
     // MARK: - The three providers
 
     func testEachProviderHasItsOwnNamesModelsAndKeyPage() {
-        XCTAssertEqual(AssistantProvider.allCases.map(\.name), ["Claude", "ChatGPT", "Gemini"])
-        XCTAssertEqual(AssistantProvider.allCases.map(\.company), ["Anthropic", "OpenAI", "Google"])
+        XCTAssertEqual(AssistantProvider.allCases.prefix(3).map(\.name), ["Claude", "ChatGPT", "Gemini"])
+        XCTAssertEqual(AssistantProvider.allCases.prefix(3).map(\.company), ["Anthropic", "OpenAI", "Google"])
+        XCTAssertEqual(AssistantProvider.allCases.last, .compatible, "a server of the person's own comes last")
+        XCTAssertNil(AssistantProvider.compatible.keysPage, "it has no page where a key is made")
         for provider in AssistantProvider.allCases {
             XCTAssertFalse(provider.models.isEmpty)
             XCTAssertTrue(provider.models.contains { $0.id == provider.defaultModelID }, "\(provider) default is offered")
             XCTAssertEqual(Set(provider.models.map(\.id)).count, provider.models.count)
             XCTAssertEqual(provider.model("no-such-model").id, provider.defaultModelID)
             XCTAssertEqual(provider.model(nil).id, provider.defaultModelID)
-            XCTAssertEqual(provider.keysPage.scheme, "https")
+            if provider != .compatible { XCTAssertEqual(provider.keysPage?.scheme, "https") }
         }
-        XCTAssertEqual(Set(AssistantProvider.allCases.map(AssistantKeyStore.account(for:))).count, 3,
+        XCTAssertEqual(Set(AssistantProvider.allCases.map(AssistantKeyStore.account(for:))).count, 4,
                        "each provider's key is filed apart")
         XCTAssertEqual(AssistantKeyStore.account(for: .anthropic), "anthropic-api-key",
                        "a key saved before there were other providers is still found")

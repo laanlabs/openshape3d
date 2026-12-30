@@ -44,7 +44,8 @@ final class AssistantSession {
     private(set) var isRunning = false
     /// "Thinking…" and the like, while a reply is on its way.
     private(set) var status: String?
-    /// Whether there is a key for `provider`.
+    /// Whether `provider` is ready to use: there is a key for it, or, for a
+    /// server of the person's own, an address and a model (a key is optional there).
     private(set) var hasKey: Bool
     /// Tokens this conversation has used so far, as the API reported them.
     private(set) var tokensIn = 0
@@ -117,13 +118,22 @@ final class AssistantSession {
         urlSession = URLSession(configuration: configuration)
         self.provider = provider
         modelID = Self.storedModel(for: provider)
-        hasKey = fixedKey != nil || AssistantKeyStore.load(provider) != nil
+        hasKey = fixedKey != nil || Self.isSetUp(provider)
+    }
+
+    private static func isSetUp(_ provider: AssistantProvider) -> Bool {
+        provider == .compatible ? CompatibleEndpoint.load() != nil : AssistantKeyStore.load(provider) != nil
     }
 
     // MARK: Keys
 
     private func key(for provider: AssistantProvider) -> String? {
-        fixedKey ?? AssistantKeyStore.load(provider)
+        if let fixedKey { return fixedKey }
+        // A server of the person's own may need no key: ready means it has an address.
+        if provider == .compatible {
+            return CompatibleEndpoint.load() == nil ? nil : AssistantKeyStore.load(provider) ?? ""
+        }
+        return AssistantKeyStore.load(provider)
     }
 
     private var apiKey: String? { key(for: provider) }
@@ -142,11 +152,58 @@ final class AssistantSession {
         return nil
     }
 
-    /// Remove the chosen provider's key from this device.
+    /// Remove the chosen provider's key from this device, and for a server
+    /// of the person's own its address and model too.
     func removeKey() {
         stop()
         AssistantKeyStore.remove(provider)
+        if provider == .compatible {
+            CompatibleEndpoint.remove()
+            newChat()
+        }
         hasKey = fixedKey != nil
+    }
+
+    // MARK: A server of the person's own
+
+    /// The saved address and model, to show in the form.
+    var compatibleEndpoint: CompatibleEndpoint? { CompatibleEndpoint.load() }
+    var compatibleHasKey: Bool { AssistantKeyStore.load(.compatible) != nil }
+
+    /// Save the server the person typed. Nil on success, else what to tell
+    /// them. A changed server or model starts a new chat.
+    func saveCompatible(address: String, model: String, key pasted: String) -> String? {
+        let endpoint: CompatibleEndpoint
+        switch CompatibleEndpoint.parse(address: address, model: model) {
+        case .success(let parsed): endpoint = parsed
+        case .failure(.notAnAddress):
+            return L("That does not look like a server address. It should start with https://.")
+        case .failure(.notSecure):
+            return L("Use an https:// address. Plain http:// is only allowed for a server on this device (localhost).")
+        case .failure(.carriesCredentials):
+            return L("Leave the user name and password out of the address. Put the key in the key field.")
+        case .failure(.noModel):
+            return L("Enter the model's name as the server lists it.")
+        }
+        let typed = AssistantKeyStore.tidy(pasted)
+        if !typed.isEmpty, !AssistantKeyStore.isPlausible(typed, minimumLength: 8) {
+            return L("That does not look like an API key. Paste the whole key, or leave the field empty.")
+        }
+        let old = CompatibleEndpoint.load()
+        if let key = CompatibleEndpoint.keyToKeep(typed: typed, saved: AssistantKeyStore.load(.compatible),
+                                                  from: old, to: endpoint) {
+            guard AssistantKeyStore.save(key, for: .compatible) else {
+                return L("The key could not be saved to this device's keychain.")
+            }
+        } else {
+            AssistantKeyStore.remove(.compatible)
+        }
+        endpoint.save()
+        if old != endpoint { newChat() }
+        options = AssistantRequestOptions()
+        modelID = endpoint.model
+        hasKey = true
+        return nil
     }
 
     // MARK: Conversation
@@ -304,7 +361,7 @@ final class AssistantSession {
                 entries.removeSubrange(mark...)
                 // The API refused this form of the request and another form
                 // avoids the reason: carry on with that one.
-                if provider.adjust(&options, afterStatus: failure.status, body: failure.body) { continue }
+                if provider.adjust(&options, afterStatus: failure.status, body: failure.body, conversation: conversation) { continue }
                 let wait: Double?
                 if provider.isWorthRetrying(status: failure.status) {
                     wait = Double(attempt) * 2

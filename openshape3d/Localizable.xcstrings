@@ -47788,6 +47788,1087 @@
         }
       }
     },
+    "API key (leave empty if the server needs none)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clave de API (déjala vacía si el servidor no la necesita)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clé API (laissez vide si le serveur n’en demande pas)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "APIキー（サーバーが不要な場合は空欄）"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API 키(서버에 필요 없으면 비워 두세요)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API 密钥（服务器不需要时留空）"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API-Schlüssel (leer lassen, wenn der Server keinen braucht)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chiave API (lascia vuoto se il server non la richiede)"
+          }
+        }
+      }
+    },
+    "API key (leave empty to keep the saved key)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clave de API (déjala vacía para conservar la guardada)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clé API (laissez vide pour garder la clé enregistrée)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "APIキー（空欄で保存済みのキーを保持）"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API 키(비워 두면 저장된 키 유지)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API 密钥（留空则保留已存储的密钥）"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API-Schlüssel (leer lassen, um den gesicherten zu behalten)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chiave API (lascia vuoto per mantenere quella salvata)"
+          }
+        }
+      }
+    },
+    "%@ did not accept this API key. Check the key in the assistant's settings." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ no aceptó esta clave de API. Comprueba la clave en los ajustes del asistente."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ n’a pas accepté cette clé API. Vérifiez la clé dans les réglages de l’assistant."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@がこのAPIキーを受け付けませんでした。アシスタントの設定でキーを確認してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@에서 이 API 키를 받아들이지 않았습니다. 어시스턴트 설정에서 키를 확인하세요."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 未接受此 API 密钥。请在助手设置中检查密钥。"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ hat diesen API-Schlüssel nicht akzeptiert. Den Schlüssel in den Einstellungen des Assistenten prüfen."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ non ha accettato questa chiave API. Controlla la chiave nelle impostazioni dell’assistente."
+          }
+        }
+      }
+    },
+    "%@ has no such model or address. Check the server address and the model name." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ no tiene ese modelo o esa dirección. Comprueba la dirección del servidor y el nombre del modelo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ne connaît pas ce modèle ou cette adresse. Vérifiez l’adresse du serveur et le nom du modèle."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@にそのモデルまたはアドレスがありません。サーバーアドレスとモデル名を確認してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@에 해당 모델이나 주소가 없습니다. 서버 주소와 모델 이름을 확인하세요."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 上没有这个模型或地址。请检查服务器地址和模型名称。"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ kennt dieses Modell oder diese Adresse nicht. Serveradresse und Modellnamen prüfen."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ non ha questo modello o indirizzo. Controlla l’indirizzo del server e il nome del modello."
+          }
+        }
+      }
+    },
+    "%@ is busy or had a problem. Try again in a moment." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ está ocupado o tuvo un problema. Vuelve a intentarlo en un momento."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ est occupé ou a rencontré un problème. Réessayez dans un instant."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@が混み合っているか、問題が発生しました。しばらくしてからもう一度お試しください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@이(가) 혼잡하거나 문제가 발생했습니다. 잠시 후 다시 시도하세요."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 正忙或出现问题。请稍后再试。"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ist ausgelastet oder hatte ein Problem. Gleich noch einmal versuchen."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ è occupato o ha avuto un problema. Riprova tra un momento."
+          }
+        }
+      }
+    },
+    "That does not look like a server address. It should start with https://." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eso no parece una dirección de servidor. Debe empezar por https://."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cela ne ressemble pas à une adresse de serveur. Elle doit commencer par https://."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サーバーアドレスではないようです。https:// で始まる必要があります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "서버 주소가 아닌 것 같습니다. https://로 시작해야 합니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这看起来不像服务器地址。地址应以 https:// 开头。"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das sieht nicht nach einer Serveradresse aus. Sie sollte mit https:// beginnen."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non sembra un indirizzo di server. Deve iniziare con https://."
+          }
+        }
+      }
+    },
+    "Use an https:// address. Plain http:// is only allowed for a server on this device (localhost)." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa una dirección https://. El http:// sin cifrar solo se permite para un servidor en este dispositivo (localhost)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utilisez une adresse https://. Le http:// non chiffré n’est autorisé que pour un serveur sur cet appareil (localhost)."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "https:// のアドレスを使用してください。暗号化されない http:// は、このデバイス上のサーバー（localhost）にのみ使用できます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "https:// 주소를 사용하세요. 암호화되지 않은 http://는 이 기기의 서버(localhost)에만 허용됩니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请使用 https:// 地址。未加密的 http:// 仅允许用于本设备上的服务器（localhost）。"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine https://-Adresse verwenden. Unverschlüsseltes http:// ist nur für einen Server auf diesem Gerät (localhost) erlaubt."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa un indirizzo https://. L’http:// non cifrato è consentito solo per un server su questo dispositivo (localhost)."
+          }
+        }
+      }
+    },
+    "Leave the user name and password out of the address. Put the key in the key field." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No incluyas el nombre de usuario ni la contraseña en la dirección. Escribe la clave en el campo de la clave."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "N’incluez ni nom d’utilisateur ni mot de passe dans l’adresse. Saisissez la clé dans le champ de la clé."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アドレスにユーザー名とパスワードを含めないでください。キーはキーの欄に入力してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "주소에 사용자 이름과 암호를 넣지 마세요. 키는 키 입력란에 입력하세요."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "地址中不要包含用户名和密码。请将密钥填在密钥栏中。"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Benutzername und Passwort nicht in die Adresse schreiben. Den Schlüssel in das Schlüsselfeld eingeben."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non inserire nome utente e password nell’indirizzo. Metti la chiave nel campo della chiave."
+          }
+        }
+      }
+    },
+    "Enter the model's name as the server lists it." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escribe el nombre del modelo tal como lo indica el servidor."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saisissez le nom du modèle tel que le serveur l’indique."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サーバーに表示されているとおりのモデル名を入力してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "서버에 표시된 그대로 모델 이름을 입력하세요."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请按服务器列出的名称输入模型名称。"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Den Namen des Modells so eingeben, wie der Server ihn führt."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inserisci il nome del modello come lo elenca il server."
+          }
+        }
+      }
+    },
+    "That does not look like an API key. Paste the whole key, or leave the field empty." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eso no parece una clave de API. Pega la clave completa o deja el campo vacío."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cela ne ressemble pas à une clé API. Collez la clé entière ou laissez le champ vide."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "APIキーではないようです。キー全体をペーストするか、欄を空のままにしてください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API 키가 아닌 것 같습니다. 키 전체를 붙여넣거나 입력란을 비워 두세요."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这看起来不像 API 密钥。请粘贴完整的密钥，或将此栏留空。"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das sieht nicht nach einem API-Schlüssel aus. Den ganzen Schlüssel einsetzen oder das Feld leer lassen."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non sembra una chiave API. Incolla la chiave intera o lascia il campo vuoto."
+          }
+        }
+      }
+    },
+    "Remove %@ and its key from this device?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Eliminar %@ y su clave de este dispositivo?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer %@ et sa clé de cet appareil ?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@とそのキーをこのデバイスから削除しますか？"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 기기에서 %@ 및 해당 키를 제거하겠습니까?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要从此设备移除 %@ 及其密钥吗？"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ und den zugehörigen Schlüssel von diesem Gerät entfernen?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rimuovere %@ e la sua chiave da questo dispositivo?"
+          }
+        }
+      }
+    },
+    "The address, the model name and the key are removed from this device. Nothing changes on the server." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La dirección, el nombre del modelo y la clave se eliminan de este dispositivo. En el servidor no cambia nada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’adresse, le nom du modèle et la clé sont supprimés de cet appareil. Rien ne change sur le serveur."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アドレス、モデル名、キーがこのデバイスから削除されます。サーバー側は何も変わりません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "주소, 모델 이름, 키가 이 기기에서 제거됩니다. 서버에서는 아무것도 바뀌지 않습니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "地址、模型名称和密钥将从此设备移除。服务器上不会有任何变化。"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adresse, Modellname und Schlüssel werden von diesem Gerät entfernt. Auf dem Server ändert sich nichts."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’indirizzo, il nome del modello e la chiave vengono rimossi da questo dispositivo. Sul server non cambia nulla."
+          }
+        }
+      }
+    },
+    "Custom runs the assistant on a server you name: any service or local program that speaks OpenAI's Chat Completions format, such as Mistral, DeepSeek, OpenRouter or a model on your own computer. When you use it, your messages and what it reads from this design to do the work (sizes, sketches, and pictures of the viewport) are sent from this device straight to that address, with the key you enter." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personalizado ejecuta el asistente en un servidor que tú indicas: cualquier servicio o programa local que use el formato Chat Completions de OpenAI, como Mistral, DeepSeek, OpenRouter o un modelo en tu propio ordenador. Cuando lo usas, tus mensajes y lo que lee de este diseño para hacer el trabajo (medidas, bocetos e imágenes del visor) se envían desde este dispositivo directamente a esa dirección, con la clave que introduzcas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personnalisé fait fonctionner l’assistant sur un serveur que vous indiquez : tout service ou programme local qui utilise le format Chat Completions d’OpenAI, comme Mistral, DeepSeek, OpenRouter ou un modèle sur votre propre ordinateur. Lorsque vous l’utilisez, vos messages et ce qu’il lit de cette conception pour faire le travail (dimensions, esquisses et images de la vue) sont envoyés depuis cet appareil directement à cette adresse, avec la clé que vous saisissez."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カスタムでは、指定したサーバーでアシスタントを動かします。Mistral、DeepSeek、OpenRouter、自分のコンピュータ上のモデルなど、OpenAIのChat Completions形式に対応するサービスやローカルプログラムが使えます。使用すると、メッセージと、作業のためにこのデザインから読み取る内容（寸法、スケッチ、ビューポートの画像）が、入力したキーとともに、このデバイスからそのアドレスへ直接送信されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "사용자 지정은 사용자가 지정한 서버에서 어시스턴트를 실행합니다. Mistral, DeepSeek, OpenRouter 또는 내 컴퓨터의 모델처럼 OpenAI의 Chat Completions 형식을 사용하는 서비스나 로컬 프로그램이면 됩니다. 사용하면 메시지와 작업을 위해 이 디자인에서 읽는 내용(치수, 스케치, 뷰포트 이미지)이 입력한 키와 함께 이 기기에서 해당 주소로 직접 전송됩니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“自定义”会在你指定的服务器上运行助手：任何使用 OpenAI Chat Completions 格式的服务或本地程序都可以，例如 Mistral、DeepSeek、OpenRouter 或你自己电脑上的模型。使用时，你的消息以及助手为完成工作从此设计中读取的内容（尺寸、草图和视口图片）会连同你输入的密钥，从此设备直接发送到该地址。"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„Eigener“ lässt den Assistenten auf einem Server laufen, den du angibst: jeder Dienst oder jedes lokale Programm, das das Chat-Completions-Format von OpenAI spricht, etwa Mistral, DeepSeek, OpenRouter oder ein Modell auf deinem eigenen Computer. Bei der Nutzung werden deine Nachrichten und das, was er für die Arbeit aus diesem Entwurf liest (Maße, Skizzen und Bilder der Ansicht), von diesem Gerät direkt an diese Adresse gesendet, zusammen mit dem eingegebenen Schlüssel."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personalizzato esegue l’assistente su un server indicato da te: qualsiasi servizio o programma locale che usa il formato Chat Completions di OpenAI, come Mistral, DeepSeek, OpenRouter o un modello sul tuo computer. Quando lo usi, i tuoi messaggi e ciò che legge da questo progetto per svolgere il lavoro (misure, schizzi e immagini della vista) vengono inviati da questo dispositivo direttamente a quell’indirizzo, con la chiave che inserisci."
+          }
+        }
+      }
+    },
+    "Nothing passes through OpenShape 3D's servers, and OpenShape 3D cannot check who runs the address you enter: use one you trust. The key is kept in this device's keychain and is sent only to that server." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nada pasa por los servidores de OpenShape 3D, y OpenShape 3D no puede comprobar quién gestiona la dirección que introduces: usa una de confianza. La clave se guarda en el llavero de este dispositivo y solo se envía a ese servidor."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rien ne passe par les serveurs d’OpenShape 3D, et OpenShape 3D ne peut pas vérifier qui gère l’adresse que vous saisissez : utilisez-en une de confiance. La clé est conservée dans le trousseau de cet appareil et n’est envoyée qu’à ce serveur."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenShape 3Dのサーバーは一切経由しません。また、入力したアドレスを誰が運営しているかをOpenShape 3Dは確認できません。信頼できるものを使用してください。キーはこのデバイスのキーチェーンに保管され、そのサーバーにのみ送信されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "어떤 것도 OpenShape 3D 서버를 거치지 않으며, OpenShape 3D는 입력한 주소를 누가 운영하는지 확인할 수 없습니다. 신뢰할 수 있는 주소를 사용하세요. 키는 이 기기의 키체인에 보관되며 해당 서버로만 전송됩니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "任何内容都不会经过 OpenShape 3D 的服务器，OpenShape 3D 也无法核实你输入的地址由谁运营：请使用你信任的地址。密钥保存在此设备的钥匙串中，只会发送到该服务器。"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nichts läuft über die Server von OpenShape 3D, und OpenShape 3D kann nicht prüfen, wer die eingegebene Adresse betreibt: eine vertrauenswürdige verwenden. Der Schlüssel liegt im Schlüsselbund dieses Geräts und wird nur an diesen Server gesendet."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nulla passa dai server di OpenShape 3D, e OpenShape 3D non può verificare chi gestisce l’indirizzo che inserisci: usane uno di cui ti fidi. La chiave è conservata nel portachiavi di questo dispositivo e viene inviata solo a quel server."
+          }
+        }
+      }
+    },
+    "Your messages and details of this design go to %@." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus mensajes y los detalles de este diseño se envían a %@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos messages et les détails de cette conception sont envoyés à %@."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "メッセージとこのデザインの詳細は%@に送信されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "메시지와 이 디자인의 세부 정보가 %@(으)로 전송됩니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的消息和此设计的详细信息会发送到 %@。"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Nachrichten und Details dieses Entwurfs gehen an %@."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I tuoi messaggi e i dettagli di questo progetto vengono inviati a %@."
+          }
+        }
+      }
+    },
+    "Remove Server" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eliminar servidor"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer le serveur"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サーバーを削除"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "서버 제거"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移除服务器"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Server entfernen"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rimuovi server"
+          }
+        }
+      }
+    },
+    "Change Server or Model…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambiar servidor o modelo…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Changer de serveur ou de modèle…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サーバーまたはモデルを変更…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "서버 또는 모델 변경…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更改服务器或模型…"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Server oder Modell ändern …"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambia server o modello…"
+          }
+        }
+      }
+    },
+    "Remove This Server…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eliminar este servidor…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer ce serveur…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このサーバーを削除…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 서버 제거…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移除此服务器…"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diesen Server entfernen …"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rimuovi questo server…"
+          }
+        }
+      }
+    },
+    "Before you add a server" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antes de añadir un servidor"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avant d’ajouter un serveur"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サーバーを追加する前に"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "서버를 추가하기 전에"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "添加服务器之前"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bevor du einen Server hinzufügst"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prima di aggiungere un server"
+          }
+        }
+      }
+    },
+    "Server address (https://…/v1)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dirección del servidor (https://…/v1)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adresse du serveur (https://…/v1)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サーバーアドレス（https://…/v1）"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "서버 주소(https://…/v1)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "服务器地址（https://…/v1）"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serveradresse (https://…/v1)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indirizzo del server (https://…/v1)"
+          }
+        }
+      }
+    },
+    "Model name, as the server lists it" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nombre del modelo, tal como lo indica el servidor"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nom du modèle, tel que le serveur l’indique"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "モデル名（サーバーの表記どおり）"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모델 이름(서버에 표시된 그대로)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "模型名称（按服务器列出的名称）"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modellname, wie der Server ihn führt"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nome del modello, come lo elenca il server"
+          }
+        }
+      }
+    },
+    "The model has to support tool calling. One that reads pictures works best." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El modelo debe admitir llamadas a herramientas. Uno que lea imágenes funciona mejor."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le modèle doit prendre en charge l’appel d’outils. Un modèle qui lit les images fonctionne mieux."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "モデルはツール呼び出しに対応している必要があります。画像を読めるモデルが最適です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모델이 도구 호출을 지원해야 합니다. 이미지를 읽을 수 있는 모델이 가장 잘 작동합니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "模型必须支持工具调用。能读取图片的模型效果最好。"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Modell muss Tool-Aufrufe unterstützen. Eines, das Bilder liest, funktioniert am besten."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il modello deve supportare la chiamata di strumenti. Uno che legge le immagini funziona meglio."
+          }
+        }
+      }
+    },
+    "Save and Start" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar y empezar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrer et commencer"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存して開始"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "저장 후 시작"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "存储并开始"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sichern und starten"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salva e inizia"
+          }
+        }
+      }
+    },
     "Save the selected sketch entities as a reusable symbol." : {
       "localizations" : {
         "es" : {

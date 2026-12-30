@@ -11,7 +11,8 @@ There are two ways to give it a model, and the panel offers both:
 - **An API key of your own**, for whichever provider you use: Claude
   (Anthropic), ChatGPT's models (OpenAI) or Gemini (Google). The model then
   answers in the panel. The app has no key of its own and no server of its
-  own in between.
+  own in between. A fourth choice, **Custom**, is a server you name that
+  speaks OpenAI's Chat Completions format (below).
 - **An assistant app you already have**, over MCP, with no key: Claude Desktop
   or ChatGPT on the same Mac connects to OpenShape 3D and builds in the open
   design from its own window. This is the Mac app only. The panel's
@@ -39,6 +40,36 @@ The "…" menu in the panel switches provider, picks the model, starts a new
 chat, shows the tokens the chat has used, and removes the provider's key. You
 can keep a key for each provider. Switching provider starts a new chat,
 because a conversation cannot be handed from one provider to another.
+
+## A server of your own (Custom)
+
+For a model none of the three providers offers: Mistral, DeepSeek, OpenRouter,
+or a model running on your own computer (Ollama, LM Studio, llama.cpp). Any
+server that speaks OpenAI's Chat Completions format works.
+
+1. Open the panel and choose **Custom**.
+2. Enter the **server address**, e.g. `https://openrouter.ai/api/v1` or
+   `http://localhost:11434/v1`. The app adds `/chat/completions` (and `/v1`
+   when the address has no path).
+3. Enter the **model name** exactly as that server lists it.
+4. Enter an **API key** if the server wants one; leave it empty if not.
+5. Tap **Save and Start**.
+
+What to know:
+
+- The model has to support tool calling; the assistant works only through its
+  one tool. A model that reads pictures works best. If the server refuses a
+  picture, the app sends the conversation again with words in its place.
+- The address must be `https://`. Plain `http://` is accepted only for a
+  server on the same device (`localhost`, `127.0.0.1`), which in practice
+  means the Mac app with a local model. A server on another machine of your
+  network needs https; the app does not ask for local-network access.
+- Your messages and what the assistant reads from the design go to whoever
+  runs that address. The app cannot check who that is.
+- The key is kept in the Keychain and sent only to that server. Change the
+  address to a different server and leave the key field empty, and the saved
+  key is removed, so it never follows the address somewhere else.
+- **Change Server or Model…** and **Remove This Server…** are in the "…" menu.
 
 ## What is sent, and where
 
@@ -141,6 +172,18 @@ Per provider:
   API (its Interactions API is the default for new work); it is still
   supported, and is what this uses.
 
+- **Custom** (`POST <address>/chat/completions`, `CompatibleWire.swift`). Only
+  what the format's many implementations agree on: a `system` message,
+  function tools, streamed deltas, `role: tool` answers. A tool message holds
+  only text, so a picture follows in a user message of its own. Tool-call
+  arguments arrive as fragments keyed by `index`; a call with no id gets
+  `call_<index>`. What a model thinks aloud (`reasoning_content`) is shown as
+  "Thinking…" and never sent back. `stream_options.include_usage` asks for the
+  token count; a server that refuses the field gets the request again without
+  it (`AssistantProvider.adjust`), and so does one that refuses pictures.
+  Arguments that did not parse go back as `{}` so a strict server still
+  accepts the conversation; the call's answer says what was wrong.
+
 The model lists and request shapes were taken from each provider's reference
 on 2026-11-26. Model names change; when one is retired, update the list in its
 wire file and in the web app's matching file.
@@ -174,6 +217,8 @@ where it lives.
 - `openshape3dTests/AssistantWireTests.swift`: Claude's wire layer.
 - `openshape3dTests/AssistantProviderTests.swift`: OpenAI's and Gemini's wire
   layers and the switchboard. Both without a network or an editor.
+- `openshape3dTests/AssistantCompatibleTests.swift`: a server of the person's
+  own: which addresses are accepted, where a key may go, the wire.
 - `openshape3dUITests/AssistantPanelUITests.swift`: the panel in the live app
   against a stand-in for the provider's API that runs inside the test. It
   speaks each provider's real streaming shape, builds a block through the

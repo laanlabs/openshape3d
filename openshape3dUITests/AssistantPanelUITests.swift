@@ -71,6 +71,26 @@ final class AssistantPanelUITests: XCTestCase {
         picker.buttons["Gemini"].tap()
         XCTAssertTrue(notice.label.contains("straight to Google"), notice.label)
         XCTAssertFalse(notice.label.contains("Anthropic"))
+        // A server of the person's own: the notice says the design goes to
+        // whatever address they name, and an address that is not safe is refused.
+        picker.buttons["Custom"].tap()
+        XCTAssertTrue(notice.label.contains("a server you name"), notice.label)
+        XCTAssertTrue(notice.label.contains("cannot check who runs"), notice.label)
+        let saveServer = app.buttons["AssistantSaveServer"]
+        XCTAssertTrue(saveServer.exists)
+        XCTAssertFalse(saveServer.isEnabled, "nothing to save yet")
+        let address = app.textFields["AssistantServerAddress"]
+        address.tap()
+        address.typeText("http://api.example.com/v1")
+        let modelName = app.textFields["AssistantServerModel"]
+        modelName.tap()
+        modelName.typeText("some-model\n")
+        saveServer.tap()
+        let refused = app.staticTexts["AssistantKeyProblem"]
+        XCTAssertTrue(refused.waitForExistence(timeout: 3), "plain http to another machine is refused")
+        XCTAssertTrue(refused.label.contains("https://"), refused.label)
+        XCTAssertFalse(app.textFields["AssistantInput"].exists)
+        keepScreenshot("assistant-custom-server-form")
         picker.buttons["Claude"].tap()
 
         // The way in without a key, an assistant app over MCP, is offered too.
@@ -98,6 +118,7 @@ final class AssistantPanelUITests: XCTestCase {
     func testARequestBuildsABlock() throws { try buildABlock(.anthropic) }
     func testARequestBuildsABlockWithOpenAI() throws { try buildABlock(.openai) }
     func testARequestBuildsABlockWithGemini() throws { try buildABlock(.google) }
+    func testARequestBuildsABlockWithACompatibleServer() throws { try buildABlock(.compatible) }
 
     private func buildABlock(_ dialect: StandInAPI.Dialect) throws {
         let server = try StandInAPI(dialect) { request, _ in
@@ -336,13 +357,14 @@ final class StandInAPI: @unchecked Sendable {
 extension StandInAPI {
 
     enum Dialect: String {
-        case anthropic, openai, google
+        case anthropic, openai, google, compatible
 
         var company: String {
             switch self {
             case .anthropic: return "Anthropic"
             case .openai: return "OpenAI"
             case .google: return "Google"
+            case .compatible: return "Custom"   // no server is saved in a test, so it has no host to name
             }
         }
 
@@ -365,6 +387,10 @@ extension StandInAPI {
                     } else {
                         out.append((item["output"] as? [[String: Any]] ?? []).compactMap { $0["text"] as? String }.joined())
                     }
+                }
+            case .compatible:
+                for message in request["messages"] as? [[String: Any]] ?? [] where message["role"] as? String == "tool" {
+                    out.append(message["content"] as? String ?? "")
                 }
             case .google:
                 for content in request["contents"] as? [[String: Any]] ?? [] {
@@ -393,6 +419,12 @@ extension StandInAPI {
             case .openai:
                 return (request["input"] as? [[String: Any]] ?? []).contains {
                     $0["type"] as? String == "reasoning" && $0["encrypted_content"] as? String == marker
+                }
+            case .compatible:
+                // This format has no model state to carry; what must come
+                // back is the assistant's own message with its call.
+                return (request["messages"] as? [[String: Any]] ?? []).contains {
+                    $0["role"] as? String == "assistant" && ($0["tool_calls"] as? [[String: Any]])?.first?["id"] as? String == "call_1"
                 }
             case .google:
                 return (request["contents"] as? [[String: Any]] ?? []).contains { content in
@@ -484,6 +516,25 @@ extension StandInAPI {
                                             "usage": ["input_tokens": 100, "output_tokens": 25, "total_tokens": 125]]])
                 return .events(events)
 
+            case .compatible:
+                func chunk(_ delta: [String: Any], finish: String? = nil) -> [String: Any] {
+                    ["id": "chatcmpl-test", "object": "chat.completion.chunk",
+                     "choices": [["index": 0, "delta": delta, "finish_reason": finish as Any? ?? NSNull()] as [String: Any]]]
+                }
+                var chunks: [[String: Any]] = [chunk(["role": "assistant", "content": ""])]
+                if let text { for piece in halves(text) { chunks.append(chunk(["content": piece])) } }
+                if let call {
+                    chunks.append(chunk(["tool_calls": [["index": 0, "id": call.id, "type": "function",
+                                                         "function": ["name": "os3d", "arguments": ""]]]]))
+                    for piece in halves(StandInAPI.string(call.input)) {
+                        chunks.append(chunk(["tool_calls": [["index": 0, "function": ["arguments": piece]]]]))
+                    }
+                }
+                chunks.append(chunk([:], finish: call == nil ? "stop" : "tool_calls"))
+                chunks.append(["id": "chatcmpl-test", "choices": [Any](),
+                               "usage": ["prompt_tokens": 100, "completion_tokens": 25, "total_tokens": 125]])
+                return .events(chunks)
+
             case .google:
                 var chunks: [[String: Any]] = []
                 func chunk(_ parts: [[String: Any]], finish: String? = nil) -> [String: Any] {
@@ -572,6 +623,41 @@ extension StandInAPI {
                         if let at = pending.firstIndex(of: id) { pending.remove(at: at) } else { out.append("an answer to \(id), which was not called") }
                         if !(item["output"] is String) && !(item["output"] is [[String: Any]]) { out.append("an answer is neither text nor parts") }
                     default: break
+                    }
+                }
+                if !pending.isEmpty { out.append("calls \(pending) were never answered") }
+
+            case .compatible:
+                if !(headers["authorization"] ?? "").hasPrefix("Bearer ") { out.append("no bearer key") }
+                if body["stream"] as? Bool != true { out.append("not a streaming request") }
+                if (body["model"] as? String ?? "").isEmpty { out.append("no model") }
+                let tools = body["tools"] as? [[String: Any]] ?? []
+                if tools.count != 1 || (tools.first?["function"] as? [String: Any])?["parameters"] == nil { out.append("the tool list is wrong") }
+                let messages = body["messages"] as? [[String: Any]] ?? []
+                if messages.first?["role"] as? String != "system" || (messages.first?["content"] as? String ?? "").isEmpty {
+                    out.append("no system message first")
+                }
+                if messages.dropFirst().first?["role"] as? String != "user" { out.append("the second message is not the user's") }
+                var pending: [String] = []
+                for (index, message) in messages.enumerated() {
+                    switch message["role"] as? String {
+                    case "assistant":
+                        if !pending.isEmpty { out.append("calls \(pending) were not answered before message \(index)") }
+                        for call in message["tool_calls"] as? [[String: Any]] ?? [] {
+                            pending.append(call["id"] as? String ?? "")
+                            let arguments = (call["function"] as? [String: Any])?["arguments"] as? String ?? ""
+                            if !(StandInAPI.json(arguments).count > 0 || arguments == "{}") { out.append("a call's arguments are not JSON text") }
+                        }
+                    case "tool":
+                        let id = message["tool_call_id"] as? String ?? ""
+                        if let at = pending.firstIndex(of: id) { pending.remove(at: at) } else { out.append("an answer to \(id), which was not called") }
+                        if !(message["content"] is String) { out.append("a tool answer is not text") }
+                    case "user":
+                        if !pending.isEmpty { out.append("a user message before calls \(pending) were answered") }
+                    case "system":
+                        if index != 0 { out.append("a system message at \(index)") }
+                    default:
+                        out.append("message \(index) has no known role")
                     }
                 }
                 if !pending.isEmpty { out.append("calls \(pending) were never answered") }
